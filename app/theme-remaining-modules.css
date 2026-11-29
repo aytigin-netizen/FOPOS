@@ -1,0 +1,204 @@
+/*
+ * FOPOS 2026 tema katmanı — kalan modüller ve koyu tema düzeltmeleri.
+ * theme-module-overrides.css'ten sonra yüklenir. Yalnız renk/yüzey belirteçlerini
+ * değiştirir; sınıf adları, içerik, veri ve akışlar aynı kalır (TYMM içeriğine dokunulmaz).
+ * Kapsam: Sınıf ve Şubeler, FOPOS Yapay Zekâ, Gizlilik Merkezi, Profil ve Ayarlar,
+ * Kayıt Arşivi, Sınıf/Performans koyu tema, Stüdyo adım rozetleri, Kaynak Merkezi koyu tema.
+ */
+
+/* ---------- Ortak: hero içi metin ve rozet renkleri (eski yeşil/bronz → indigo/güneş) ---------- */
+.class-workspaces-hero p,
+.fopos-ai-hero p,
+.privacy-center-hero p,
+.profile-settings-hero p,
+.record-archive-hero p { color: #e4e2ff; }
+.fopos-ai-hero h1 em,
+.privacy-center-hero h1 em { color: var(--m-sun); }
+.class-privacy-seal svg,
+.archive-security-seal svg { color: var(--m-sun); }
+.class-privacy-seal span,
+.archive-security-seal span,
+.ai-privacy-seal span { color: #d9d6ff; }
+
+/* ---------- Ortak: kart yüzeyleri ---------- */
+.class-workspace-grid article,
+.ai-empty-state, .privacy-action-card,
+.ai-metric-grid article, .privacy-principle-grid article,
+.privacy-lifecycle-card,
+.local-import-card,
+.profile-edit-card, .academic-rollover-card, .profile-history-card,
+.archive-summary-grid article,
+.archive-record-card {
+  border-color: var(--line);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  box-shadow: var(--m-shadow-sm);
+}
+.class-workspace-grid article.archived svg { color: var(--m-coral-ink); }
+
+/* Sıcak tonlu (eski krem) vurgu kartları */
+.class-workspace-create,
+.academic-year-archive-filter,
+.academic-rollover-card.active {
+  border-color: var(--m-indigo-200);
+  border-radius: var(--radius-card);
+  background: var(--m-indigo-50);
+}
+.ai-governance-note,
+.archive-message {
+  border-color: #f1d98a;
+  border-radius: 16px;
+  color: #6b4a00;
+  background: var(--m-sun-100);
+}
+.ai-decision-card,
+.account-export-card {
+  border-color: #b8e5d2;
+  border-radius: var(--radius-card);
+  background: var(--m-mint-100);
+}
+.ai-decision-card { border-left: 6px solid var(--m-mint-700); }
+
+/* Küçük metinler ve durum rozetleri */
+.local-import-card small,
+.archive-record-card summary { color: var(--m-coral-ink); }
+.profile-edit-card label { color: var(--muted); }
+.archive-status.draft { color: #6b4a00; background: var(--m-sun-100); }
+.archive-status.approved { color: var(--m-mint-700); background: var(--m-mint-100); }
+
+/* Stüdyo iş akışı adım rozetleri ve tamamlanan adım */
+.studio-workflow li.complete { color: var(--m-mint-700); background: var(--m-mint-100); }
+
+/* ---------- Koyu tema: indigo gece ---------- */
+html[data-theme="dark"] .class-workspace-grid article,
+html[data-theme="dark"] .ai-empty-state, html[data-theme="dark"] .privacy-action-card,
+html[data-theme="dark"] .ai-metric-grid article, html[data-theme="dark"] .privacy-principle-grid article,
+html[data-theme="dark"] .privacy-lifecycle-card,
+html[data-theme="dark"] .local-import-card,
+html[data-theme="dark"] .retention-policy-card,
+html[data-theme="dark"] .profile-edit-card, html[data-theme="dark"] .academic-rollover-card, html[data-theme="dark"] .profile-history-card,
+html[data-theme="dark"] .archive-summary-grid article,
+html[data-theme="dark"] .archive-record-card,
+html[data-theme="dark"] .performance-results, html[data-theme="dark"] .performance-card,
+html[data-theme="dark"] .skill-map, html[data-theme="dark"] .support-planner,
+html[data-theme="dark"] .roster-list > article,
+html[data-theme="dark"] .builder-card, html[data-theme="dark"] .annual-fields,
+html[data-theme="dark"] .meeting-preview {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--line);
+}
+html[data-theme="dark"] .class-workspace-create,
+html[data-theme="dark"] .academic-year-archive-filter,
+html[data-theme="dark"] .academic-rollover-card.active,
+html[data-theme="dark"] .profile-history-list article,
+html[data-theme="dark"] .archive-empty {
+  background: #22205a;
+  border-color: var(--line);
+}
+html[data-theme="dark"] .ai-decision-card,
+html[data-theme="dark"] .account-export-card { background: #12312b; border-color: #1f5a49; }
+html[data-theme="dark"] .ai-governance-note,
+html[data-theme="dark"] .archive-message { background: #3a3118; border-color: #6d5a1f; color: #ffe9a8; }
+html[data-theme="dark"] .archive-status.draft { background: #3a3118; color: #ffe9a8; }
+html[data-theme="dark"] .archive-status.approved { background: #12312b; color: #9de0c2; }
+html[data-theme="dark"] .local-import-card small,
+html[data-theme="dark"] .archive-record-card summary { color: #ffb4a6; }
+html[data-theme="dark"] .profile-edit-card label,
+html[data-theme="dark"] .class-workspace-create p,
+html[data-theme="dark"] .ai-metric-grid article span { color: var(--muted); }
+html[data-theme="dark"] .archive-summary-grid strong,
+html[data-theme="dark"] .local-import-card h2, html[data-theme="dark"] .account-export-card h2,
+html[data-theme="dark"] .retention-policy-card h2, html[data-theme="dark"] .archive-list-heading h2,
+html[data-theme="dark"] .archive-record-title strong,
+html[data-theme="dark"] .profile-edit-card h2, html[data-theme="dark"] .academic-rollover-card h2,
+html[data-theme="dark"] .profile-history-card h2, html[data-theme="dark"] .profile-history-list strong,
+html[data-theme="dark"] .academic-year-archive-filter h2,
+html[data-theme="dark"] .class-workspace-create h2,
+html[data-theme="dark"] .class-workspace-grid article strong { color: #f1f0ff; }
+html[data-theme="dark"] .profile-edit-card input,
+html[data-theme="dark"] .rollover-confirmation input:not([type="checkbox"]),
+html[data-theme="dark"] .academic-year-archive-filter select,
+html[data-theme="dark"] .field > input, html[data-theme="dark"] .field > select,
+html[data-theme="dark"] .select-wrap {
+  color: #f1f0ff;
+  background: #11103a;
+  border-color: #3b3984;
+}
+html[data-theme="dark"] .hero h1, html[data-theme="dark"] .annual-hero h1,
+html[data-theme="dark"] .meeting-hero h1, html[data-theme="dark"] .exam-hero h1,
+html[data-theme="dark"] .analysis-hero h1, html[data-theme="dark"] .performance-hero h1 { color: #fff; }
+html[data-theme="dark"] .studio-workflow li.complete { background: #12312b; color: #9de0c2; }
+html[data-theme="dark"] .studio-workflow li > span { background: #25235f; border-color: var(--line); color: #d9d6ff; }
+
+/* Kaynak Merkezi: koyu temada açık zeminli rozet ve boş durum kartı */
+html[data-theme="dark"] .resource-empty { background: #22205a; border-color: var(--line); color: #d9d6ff; }
+html[data-theme="dark"] .resource-keywords span,
+html[data-theme="dark"] .resource-unit-heading > strong { background: #25235f; color: #e5e2ff; border-color: var(--line); }
+
+/* Zihin Deneyleri: doğrulanmamış etiket — AA kontrastı için koyu mercan */
+.thought-unverified-label { color: var(--m-coral-ink); }
+html[data-theme="dark"] .thought-unverified-label { color: #ffb4a6; }
+
+/* =====================================================================
+ * Açılış başlığı illüstrasyonu (HeaderArt) — "Günaydın" karşılama alanı
+ * ===================================================================== */
+.today-header.has-art::after { display: none; }
+.today-header-art {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.today-header-art svg {
+  width: auto;
+  height: min(100%, 440px);
+  max-width: 54%;
+  margin-right: clamp(0px, 3vw, 44px);
+  margin-bottom: -4px;
+}
+.today-header-art .art-halo { fill: rgba(255, 210, 94, .34); }
+.today-header-art .art-orb { fill: var(--m-sun); }
+.today-header-art .art-ray { stroke: #f5a524; stroke-width: 5; stroke-linecap: round; opacity: .85; }
+.today-header-art[data-daypart="evening"] .art-halo { fill: rgba(47, 42, 158, .12); }
+.today-header-art .art-moon { fill: var(--m-indigo-700); }
+.today-header-art .art-star { fill: var(--m-indigo-600); opacity: .7; }
+.today-header-art .art-col { fill: rgba(47, 42, 158, .14); }
+.today-header-art .art-cap { fill: rgba(47, 42, 158, .26); }
+.today-header-art .art-line { stroke: rgba(47, 42, 158, .4); stroke-width: 2; stroke-linejoin: round; }
+.today-header-art .art-flute { stroke: rgba(47, 42, 158, .28); stroke-width: 2; stroke-linecap: round; }
+.today-header-art .art-book { fill: var(--m-coral); stroke: var(--m-coral-ink); stroke-width: 2; stroke-linejoin: round; }
+.today-header-art .art-book-right { fill: #ff8f7f; }
+.today-header-art .art-spine { stroke: var(--m-coral-ink); stroke-width: 2.5; stroke-linecap: round; }
+.today-header-art .art-dot { fill: var(--m-sky); stroke: #0b5c8e; stroke-width: 2; }
+.today-header-art .art-dot-2 { fill: var(--m-sun); stroke: #8a5a00; }
+.today-header-art .art-dot-3 { fill: var(--m-indigo-100); stroke: var(--m-indigo-700); }
+@media (prefers-reduced-motion: no-preference) {
+  .today-header-art .art-dot { animation: art-float 5s ease-in-out infinite; }
+  .today-header-art .art-dot-2 { animation-delay: -1.6s; }
+  .today-header-art .art-dot-3 { animation-delay: -3.2s; }
+}
+@keyframes art-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+
+html[data-theme="dark"] .today-header-art .art-halo { fill: rgba(191, 231, 251, .16); }
+html[data-theme="dark"] .today-header-art[data-daypart="evening"] .art-halo { fill: rgba(255, 243, 196, .12); }
+html[data-theme="dark"] .today-header-art .art-moon { fill: #fff3c4; }
+html[data-theme="dark"] .today-header-art .art-star { fill: #fff; opacity: .8; }
+html[data-theme="dark"] .today-header-art .art-col { fill: rgba(217, 214, 255, .1); }
+html[data-theme="dark"] .today-header-art .art-cap { fill: rgba(217, 214, 255, .2); }
+html[data-theme="dark"] .today-header-art .art-line { stroke: rgba(217, 214, 255, .38); }
+html[data-theme="dark"] .today-header-art .art-flute { stroke: rgba(217, 214, 255, .24); }
+
+/* Dar ekranlarda metnin üstüne binmemesi için illüstrasyonu geriye çek */
+@media (max-width: 900px) {
+  .today-header-art svg { max-width: 78%; height: min(78%, 360px); opacity: .4; }
+}
+@media (max-width: 640px) {
+  .today-header-art svg { max-width: 100%; height: 62%; opacity: .26; margin-right: -8%; }
+}
+@media (forced-colors: active), print { .today-header-art { display: none; } }
