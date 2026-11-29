@@ -1,0 +1,19 @@
+/*
+ * Açılış başlığı illüstrasyonu düzeltmesi.
+ * Sorun: theme-modern.css'teki `.today-header > div:first-child` kuralı, HeaderArt (#290)
+ * başlığın ilk çocuğu olunca metin yerine illüstrasyon kabına uygulanıyordu; özgüllüğü
+ * `.today-header-art`tan yüksek olduğu için kabı position:relative yapıp sayfa akışına
+ * sokuyordu (inset:0 çalışmıyor, çizim görünmüyordu) ve metin kapsayıcısı z-index/max-width
+ * kuralını kaybediyordu. Yalnız sunum katmanı; içerik ve TYMM metinleri değişmez.
+ */
+.today-header > .today-header-art {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  max-width: none;
+}
+.today-header > .today-header-art + div {
+  position: relative;
+  z-index: 1;
+  max-width: 760px;
+}
