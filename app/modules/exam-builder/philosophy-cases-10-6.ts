@@ -1,4 +1,5 @@
 import type { PhilosophyCase } from './philosophy-exam-case.ts';
+import { grade10Unit61Pool } from './philosophy-grade10-unit6-pool-2026.ts';
 
 // FEL.10.6.1 — Estetik ve sanat felsefesi. Özgün vaka: güzelliğin nesnel mi öznel mi olduğu ve ortak estetik yargının
 // imkânı (nesnelci ↔ öznelci) ile “sanat nedir?” sorusu (taklit ölçütü, üçüncü ses). Düşünür adı ve alıntı yok.
@@ -11,6 +12,7 @@ const hiddenPremise = 'Gizli öncül: Güzelliği nesnenin niteliklerinden gelen
 const opposing = 'Arkadaşın görüşü (güzelliği izleyenin hoşlanmasına bağlayan görüş): Güzel yargısı izleyenin hoşlanmasına dayanır; hoşlanma kişiden kişiye değiştiği için herkesi bağlayan bir yargı olamaz. Gerekçesi: insanların beğenilerinin farklı olması; ancak bu farkın somut örnekleri metinde gösterilmemiştir ve “hoşlanma” ile “güzel bulma”nın aynı şey olduğu varsayımı gerekçelendirilmemiştir; bunların ayrı olduğu iddiası da aynı ölçüde gerekçe ister. Öğrencinin görüşü ise gerekçesini resmin niteliklerinden alır; ikisinin dayandığı varsayımlar farklıdır.';
 
 export const case1061: PhilosophyCase = {
+  pool: grade10Unit61Pool,
   context: 'Okulun sanat sergisinde, bir manzara resminin önünde öğrenciler tartışır. Bir öğrenci şöyle der: “Bu resmin oranları ve renk uyumu ona güzellik veriyor; güzellik resmin kendisindedir, bu yüzden herkesin ona güzel demesi gerekir.” Sınıf arkadaşı karşı çıkar: “Güzellik izleyenin gözündedir; bana hoş gelen şey güzeldir, sana hoş gelmeyebilir. Herkesi bağlayan bir güzellik yargısı olamaz.” Üçüncü bir öğrenci yan duvardaki soyut tabloyu göstererek şunu söyler: “Bu tabloda gerçek hiçbir şey taklit edilmemiş; bu yüzden bu bir sanat eseri değildir.” Öğretmen, güzelliğin nesnenin kendisinde mi yoksa izleyende mi olduğu sorusu ile bir şeyin sanat eseri sayılmasının ölçütü sorusunun ayrı felsefi problemler olduğunu belirtir.',
   concepts: 'estetik, hoş, güzellik, sanat, sanat eseri, taklit',
   roles: ['concept', 'problem', 'evaluate', 'inspect'],
