@@ -1,0 +1,49 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { readdirSync, readFileSync } from 'node:fs';
+import { resolveExamContentEngine } from '../app/modules/exam-builder/exam-content-engine.ts';
+import { grade10CaseContentApproval, grade10PoolContentApproval } from '../app/modules/exam-builder/philosophy-early-units-2026.ts';
+
+const production = resolveExamContentEngine('philosophy');
+const unitCodeFor = (outcomeCode) => {
+  const [, grade, unit] = outcomeCode.split('.');
+  return `F${grade}_U${unit}`;
+};
+
+// 8 Aralık 2026: FEL.10.4.1 ve FEL.10.6.1 vakaları incelendi ve onaylandı. Vaka onayı, görev havuzu
+// onayından ayrı bir kayıttır: grade10PoolContentApproval havuzu açar, bu harita vaka metnini onaylar.
+test('vaka onay kaydı FEL.10.4.1 ve FEL.10.6.1 için yazılıdır', () => {
+  assert.deepEqual(grade10CaseContentApproval['FEL.10.4.1'], { approvedBy: 'Aytekin YILMAZ', approvedAt: '2026-12-08' });
+  assert.deepEqual(grade10CaseContentApproval['FEL.10.6.1'], { approvedBy: 'Aytekin YILMAZ', approvedAt: '2026-12-08' });
+  assert.deepEqual(Object.keys(grade10CaseContentApproval).sort(), ['FEL.10.4.1', 'FEL.10.6.1']);
+});
+
+test('onaylanan her vaka üretimde kapsanır ve içerik üretir', () => {
+  for (const code of Object.keys(grade10CaseContentApproval)) {
+    assert.equal(production.covers(code, '2026.1'), true, code);
+    const question = production.generate({ unitCode: unitCodeFor(code), outcomeCode: code, ordinal: 0, level: 'analyze', points: 10, kind: 'text', datasetVersion: '2026.1', mode: 'standard', profile: 'reading' });
+    assert.ok(question.text.length > 0, code);
+    assert.ok(question.answer.length > 0, code);
+    assert.ok(question.criterion.length > 0, code);
+  }
+});
+
+test('hiçbir vaka dosyası "ÖĞRETMEN İNCELEMESİ BEKLİYOR" notu taşımaz', () => {
+  const dir = new URL('../app/modules/exam-builder/', import.meta.url);
+  const files = readdirSync(dir).filter((name) => /^philosophy-cases-.*\.ts$/.test(name));
+  const pending = files.filter((name) => readFileSync(new URL(name, dir), 'utf8').includes('ÖĞRETMEN İNCELEMESİ BEKLİYOR'));
+  assert.deepEqual(pending, [], 'İnceleme bekleyen vaka notu kalmamalı; her vaka onay kaydına bağlanmalı');
+});
+
+test('havuz kapısı yalnız havuz onay haritasıyla açılır; vaka onayı onun yerine geçmez', () => {
+  assert.equal(Object.hasOwn(grade10PoolContentApproval, 'FEL.10.3.1'), true);
+  assert.equal(production.variantPoolFor(['FEL.10.3.1']), 8);
+  const saved = grade10PoolContentApproval['FEL.10.3.1'];
+  delete grade10PoolContentApproval['FEL.10.3.1'];
+  try {
+    assert.equal(production.variantPoolFor(['FEL.10.3.1']), 2, 'Havuz onayı kalkınca kapasite düşmeli');
+  } finally {
+    grade10PoolContentApproval['FEL.10.3.1'] = saved;
+  }
+  assert.equal(production.variantPoolFor(['FEL.10.3.1']), 8);
+});

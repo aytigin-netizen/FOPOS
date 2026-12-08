@@ -68,6 +68,14 @@ export const pendingPhilosophyOutcomes: readonly string[] = [];
 export const grade10PoolContentApproval: Readonly<Record<string, { approvedBy: string; approvedAt: string }>> = {
   'FEL.10.3.1': { approvedBy: 'Aytekin YILMAZ', approvedAt: '2026-10-17' },
 };
+// Vaka (çıktı metni) onayı, görev havuzu onayından AYRI bir kayıttır: vaka üretime bağlıdır, havuz
+// görevleri ise yukarıdaki kapıya tabidir. İkisi birbirinin yerine geçmez; ikisi de açıkça onaylanır.
+// 8 Aralık 2026: FEL.10.4.1 (bilgi felsefesi) ve FEL.10.6.1 (estetik ve sanat felsefesi) vakaları,
+// dosya başındaki "ÖĞRETMEN İNCELEMESİ BEKLİYOR" notuyla birlikte incelendi ve onaylandı.
+export const grade10CaseContentApproval: Readonly<Record<string, { approvedBy: string; approvedAt: string }>> = {
+  'FEL.10.4.1': { approvedBy: 'Aytekin YILMAZ', approvedAt: '2026-12-08' },
+  'FEL.10.6.1': { approvedBy: 'Aytekin YILMAZ', approvedAt: '2026-12-08' },
+};
 // Mevcut görevlerin düzeyleri ve konumları korunur; ortak metinde iki etki yönü açıklaştırılır; havuz görevleri sona eklenir.
 function withExtraTasks(focuses: Focus[], extras: Task[][]): Focus[] {
   return focuses.map((focus, i) => ({ ...focus, tasks: [...earlyUnitTasks(focus), ...(extras[i] ?? [])] }));

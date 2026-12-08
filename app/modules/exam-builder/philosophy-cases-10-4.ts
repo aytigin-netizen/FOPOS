@@ -1,7 +1,8 @@
 import type { PhilosophyCase } from './philosophy-exam-case.ts';
 
 // FEL.10.4.1 — Bilgi felsefesi. Özgün vaka: doğruluk ölçütü tartışması (tümel uzlaşım ↔ uygunluk) ve
-// bilginin imkânına ilişkin kuşkucu bir söz. Alıntı ve düşünür adı yoktur. ÖĞRETMEN İNCELEMESİ BEKLİYOR.
+// bilginin imkânına ilişkin kuşkucu bir söz. Alıntı ve düşünür adı yoktur.
+// Vaka onayı: 8 Aralık 2026 — kayıt grade10CaseContentApproval içindedir.
 const causal = 'Haberin çok kişi tarafından kabul edilmesi, haberin doğru olduğunun göstergesi sayılabilir; çünkü pek çok kişinin aynı yanlışa kapılma ihtimali düşük görünür. Bu görüş, doğruluğu kabulün yaygınlığıyla ilişkilendiren tümel uzlaşım ölçütüne dayanır.';
 const answerFit = 'Haberin doğruluğu, kaç kişinin kabul ettiğine değil, haberin anlattığı durumla gerçekte olan arasındaki örtüşmeye bağlıdır; bu durumda doğruluğu belirleyen şey haberin gerçeklikle uygunluğudur.';
 const alternative = 'Çok kişinin kabulü tek başına doğruluğun ölçütü değildir, ama değersiz de değildir: kabul, ancak bağımsız kişilerin kanıta dayanarak aynı sonuca varması durumunda haberin gerçekte olanla örtüştüğüne dair güçlü bir ipucu sayılır. Bu durumda uzlaşım, uygunluğu sınamak için kullanılan yardımcı bir ölçüt olur.';

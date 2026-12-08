@@ -3,7 +3,7 @@ import type { PhilosophyCase } from './philosophy-exam-case.ts';
 // FEL.10.6.1 — Estetik ve sanat felsefesi. Özgün vaka: güzelliğin nesnel mi öznel mi olduğu ve ortak estetik yargının
 // imkânı (nesnelci ↔ öznelci) ile “sanat nedir?” sorusu (taklit ölçütü, üçüncü ses). Düşünür adı ve alıntı yok.
 // Kapsam notu: güzelliğin hakikat/iyilik/yüce ile ilişkisi ile yaratım ve oyun olarak sanat kuramları bu vakanın dışındadır.
-// ÖĞRETMEN İNCELEMESİ BEKLİYOR.
+// Vaka onayı: 8 Aralık 2026 — kayıt grade10CaseContentApproval içindedir.
 const causal = 'Resmin oranları ve renk uyumu gibi ölçülebilir nitelikler güzelliğin kaynağı sayılırsa, bu nitelikler herkes için aynı olduğundan güzellik yargısı da herkes için aynı olmalıdır; bu görüş güzelliği nesnenin niteliği sayar.';
 const subjective = 'Güzellik, izleyenin nesneye verdiği tepkiye bağlıdır; farklı kişilerin farklı tepki vermesi doğaldır. Bu görüş güzel yargısını kişinin hoşlanmasına dayandırır ve herkesi bağlayan bir yargıyı gereksiz kılar.';
 const alternative = 'Güzel yargısı ne yalnızca nesnenin ölçülebilir niteliklerine ne de yalnızca kişinin hazzına bağlıdır: güzel diyen kişi, yargısının başkaları için de geçerli olmasını bekler; ama bu beklentiyi ölçülebilir bir kurala bağlamak ya da herkesin onaylayacağını göstermek zorunda değildir. Bu durumda ortak yargı bir kanıt değil, başkalarına yöneltilen bir beklentidir.';

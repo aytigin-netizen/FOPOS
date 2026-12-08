@@ -1,9 +1,9 @@
 # Görev yuvası envanteri — jenerik kök ile bileşene özgü kök ayrımı
 
 Tarih: 20261208
-Kaynak commit: bd67f4ec5bf071707e362c640f15421bf65ef332
+Kaynak commit: 8516331cbbd13d91ffd00d5c69640bca053f9ff4
 Kaynak: `app/modules/exam-builder/philosophy-early-units-2026.ts`
-Kaynak SHA-256: `d4efa965a6c0e0e446770d5afc3086c11b6d58d54fa005d799dd33a0f31313d1`
+Kaynak SHA-256: `19aa49476c340d5a350d03dcaa30d2c28dc4768e536a2f6df78bc47214eea3ab`
 
 ## Sonuç
 
