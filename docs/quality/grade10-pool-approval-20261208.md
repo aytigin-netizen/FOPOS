@@ -85,7 +85,19 @@ Onaylı havuzla banka 10 şablon + 30 havuz görevi = bileşen başına 40 göre
 Canlı işaret kaydı (`scripts/live-deployment-markers.mjs`) artık **çoklu** onay dönemini taşıyor:
 `APPROVAL_MARKERS` dizisinde 17 Ekim (#238) ve 9 Aralık (#301) kayıtları ayrı ayrı durur. Yeni onay
 işareti `Aytekin YILMAZ` + `2026-12-09` çiftini arar; bu tarih kaynakta yalnız onay kaydında geçtiği
-için canlıdaki varlığı doğrudan kanıttır. Canlı ölçüm sonucu PR kapanışında kayda geçti.
+için canlıdaki varlığı doğrudan kanıttır.
+
+## Canlı ölçüm (PR #301 sonrası)
+
+| Ölçüm | Sonuç |
+| --- | --- |
+| PR | #301 → squash merge `3691871` (main) |
+| Deploy (Cloudflare Workers) | başarılı, otomatik (main push) |
+| `https://foposophos.com` | **200** |
+| `https://www.foposophos.com` | **200** |
+| Canlı işaret doğrulaması | 18/18 işaret **VAR** + 2 onay işareti **VAR** (#238 2026-10-17, #301 2026-12-09); çıkış kodu 0 |
+| Kapasite (FEL.10.4.1, FEL.10.6.1) | 2 → **8** (sözleşmeyle ölçülür; canlıdaki onay işareti dağıtılan paketin bu kaydı taşıdığını kanıtlar) |
+
 
 ## Açık kalan (bu kaydın kapsamı dışında)
 
