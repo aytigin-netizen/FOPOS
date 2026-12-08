@@ -96,3 +96,18 @@ geride.** İki commit: `23abf3f` (8 Eylül, "enforce canonical capability at per
 **Sonuç:** Dal 167 commit geride olduğu için "birleştir/rebase" yolu anlamlı değildir. Doğru yol **seçici
 port**: yalnızca eksik güven zinciri testi (2 dosya) alınır; silinmiş belgeler ve 2024 müfredatı
 getirilmez; ardından dal kapatılır. Karar öğretmene aittir.
+
+### 9 Aralık 2026 — karar: eksik güven zinciri testi port edilir, dal kapatılır
+
+Öğretmen kararı: **yalnız eksik güven zinciri testi (2 dosya) port edilir, dal kapatılır.** Port edilenler:
+`tests/trust-chain-closure.test.mjs` + `tests/fixtures/trust-chain-closure-matrix.json` (OPUS güven zinciri
+3.0–3.3 kapanış sözleşmesi). Main'in **güncel** fikstürleriyle **5/5 geçiyor**; `package.json` →
+`test:contracts` satırına eklendi (yeni test dosyası sözleşmeye bağlanır).
+
+Port edilmeyenler (bilinçli): 11 `docs/felsefe-mufredati-2026-gecis-*` + runtime/live-acceptance belgesi
+(main'den #167 `be0fbeb` ile silinmişti) ve 2024 müfredatı dosyaları (`felsefe_curriculum_2024.json`,
+`src/curriculum-packages/philosophy-2024.ts`) — AGENTS.md'ye aykırı. Dalın kalan kısmı main'in 167 commit
+gerideki eski anlık görüntüsüdür; özgün değeri yoktur.
+
+Dal bu port merge edildikten sonra kapatılacaktır; uç commit `214f33f` (24 Eylül 2026) kayıtta kalır ve
+gerekirse `git fetch origin 214f33f` ile geri getirilebilir.
