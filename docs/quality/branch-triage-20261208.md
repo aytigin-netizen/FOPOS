@@ -67,7 +67,7 @@ dosyalarından gelir ve şablon bankası kullanmaz → onların eksiği *derinli
 | Dal | Son commit | İçerik | Öneri |
 | --- | --- | --- | --- |
 | `feature/v47-secure-teacher-workspace` | `09d81b4` | 23 dosya, 31 commit: doğrulanmış kimlik, oturum güvenliği, kişiye özel çalışma alanı, veri izolasyonu, migration | Gerçek bir özellik; 400 commit geride. Rebase (yeni iş paketi) ya da roadmap (kapsam dışı) kararı gerekiyor. |
-| `codespace-potential-capybara-xrwwgg9g6v6vh9979` | `214f33f` | "Pending changes exported from your codespace": 2024 müfredatı dosyaları + 7 adet `docs/felsefe-mufredati-2026-gecis-1-*.md` geçiş belgesi | Geçiş belgeleri arşiv değeri taşıyor; 2024 müfredatı dosyaları AGENTS.md'ye aykırı. Belgeler ayrı bir PR'da port edilebilir. |
+| `codespace-potential-capybara-xrwwgg9g6v6vh9979` | `214f33f` | 2024 müfredatı dosyaları + 11 geçiş/runtime/live-acceptance belgesi + **eksik OPUS güven zinciri testi** | ✅ **9 Aralık 2026: karar verildi ve uygulandı** — yalnız güven zinciri testi (2 dosya) **#304** ile port edildi (5/5, `test:contracts`'a eklendi); silinmiş belgeler ve 2024 müfredatı getirilmedi; **dal kapatıldı** (uç `214f33f` ve `23abf3f` kayıtta, API'den erişilebilir). |
 
 ## Bu dal triyajının ölçtüğü düzeltmeler
 
@@ -109,5 +109,6 @@ Port edilmeyenler (bilinçli): 11 `docs/felsefe-mufredati-2026-gecis-*` + runtim
 `src/curriculum-packages/philosophy-2024.ts`) — AGENTS.md'ye aykırı. Dalın kalan kısmı main'in 167 commit
 gerideki eski anlık görüntüsüdür; özgün değeri yoktur.
 
-Dal bu port merge edildikten sonra kapatılacaktır; uç commit `214f33f` (24 Eylül 2026) kayıtta kalır ve
-gerekirse `git fetch origin 214f33f` ile geri getirilebilir.
+Dal, port merge edildikten sonra **kapatıldı** (PR #304 → `49186d3`, dal silme 204). Uç commit `214f33f`
+(24 Eylül 2026) ve önceki commit `23abf3f` (8 Eylül 2026) kayıtta kalır; GitHub API üzerinden hâlâ
+erişilebilir ve `git fetch origin 214f33f` ile geri getirilebilir.

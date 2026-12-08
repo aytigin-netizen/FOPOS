@@ -2,7 +2,7 @@
 
 ## 9 Aralık 2026 — güven zinciri testi port edildi (gönderen: MCode)
 
-Öğretmen kararı doğrultusunda `codespace-potential-capybara-…` dalından yalnız eksik güven zinciri testi (2 dosya) main'e alındı (5/5 geçiyor, `test:contracts`a eklendi); silinmiş geçiş belgeleri ve 2024 müfredatı getirilmedi. Dal merge sonrası kapatılacak (uç `214f33f` kayıtta). Sıra: 10.5 → 10.7 → 10.8 → 10.9 havuzları.
+Öğretmen kararı doğrultusunda `codespace-potential-capybara-…` dalından yalnız eksik güven zinciri testi (2 dosya) main'e alındı (5/5 geçiyor, `test:contracts`a eklendi); silinmiş geçiş belgeleri ve 2024 müfredatı getirilmedi. Dal merge sonrası **kapatıldı** (uç `214f33f` ve `23abf3f` kayıtta). Sıra: 10.5 → 10.7 → 10.8 → 10.9 havuzları.
 
 ## 9 Aralık 2026 — `codespace-potential-capybara-…` dalı ölçüldü (gönderen: MCode)
 
