@@ -1,5 +1,9 @@
 # FOPOS — Güncel Devir Kaydı
 
+## 8 Aralık 2026 — P2 ön koşulu: havuz inceleme paketi (gönderen: MCode)
+
+`docs/quality/grade10-pool-review-20261208.md` hazır: 10.4 ve 10.6 vakalarının inceleme özeti (kapsam ayrımı, üçüncü sesin örtük öncülü, A/B çeşitliliği) + P2'nin ünite ünite dört adımlı planı + havuz yazım kuralları + onay kaydı biçimi. Sıra: 10.4 → 10.6 → 10.5 → 10.7 → 10.8 → 10.9 → (10.1.1/10.2.1/10.2.2 jenerik yuvalar). Her adım: vaka incelemesi ve onayı → ~30 özgün görevlik havuz taslağı (PR) → öğretmen havuz onayı (`grade10PoolContentApproval`) → merge + deploy + canlı ölçüm. Vaka onayı ile havuz onayı ayrı kayıtlardır.
+
 ## 8 Aralık 2026 — canlı doğrulama işaretleri genişletildi, modern tema sözleşmesi tamamlandı
 
 Canlı doğrulama betiği artık #291'e kadar 18 işaret arıyor (JS parçası + stil dosyası + basılan HTML): #268–#271, #272–#278, #279, #284 (ana sayfa TYMM çerçevesi), #285, #288, #289, #290, #291. İşaret kaydı `scripts/live-deployment-markers.mjs` içinde; kayma koruması `tests/live-deployment-markers.test.mjs` ile sözleşmeye bağlandı (mutasyonla kanıtlandı). P1-2 kapsamı aynı PR'da kapandı: modern tema testi artık `theme-remaining-modules.css` ve `theme-header-art-fix.css` katmanlarını da denetliyor. 977/977 sözleşme yeşil.
