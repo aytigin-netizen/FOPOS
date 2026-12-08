@@ -1,5 +1,11 @@
 # FOPOS — Güncel Devir Kaydı
 
+## 8 Aralık 2026 — canlı doğrulama işaretleri genişletildi, modern tema sözleşmesi tamamlandı
+
+Canlı doğrulama betiği artık #291'e kadar 18 işaret arıyor (JS parçası + stil dosyası + basılan HTML): #268–#271, #272–#278, #279, #284 (ana sayfa TYMM çerçevesi), #285, #288, #289, #290, #291. İşaret kaydı `scripts/live-deployment-markers.mjs` içinde; kayma koruması `tests/live-deployment-markers.test.mjs` ile sözleşmeye bağlandı (mutasyonla kanıtlandı). P1-2 kapsamı aynı PR'da kapandı: modern tema testi artık `theme-remaining-modules.css` ve `theme-header-art-fix.css` katmanlarını da denetliyor. 977/977 sözleşme yeşil.
+
+Sıradaki iş: FEL.10.4.1–FEL.10.9.1 görev havuzları. Önce 10.4 ve 10.6 vakaları "ÖĞRETMEN İNCELEMESİ BEKLİYOR" notunu taşıyor → öğretmen incelemesi ve onayı; sonra ünite ünite ~30 görevlik havuz taslakları, her biri TYMM izi (alan becerisi, değer, okuryazarlık, süreç bileşeni) ve dağılmış bilişsel düzeylerle. Jenerik yuva ölçümü: `npm run measure:task-templates` → 100 jenerik yuva (FEL.10.1.1, 10.2.1, 10.2.2).
+
 ## 8 Aralık 2026 — düşünce deneyleri görseli, token checksum koruması, dal triyajı
 
 Dal triyajı tamamlandı; kanıt `docs/quality/branch-triage-20261208.md`. 19 dal kapatıldı, 2 dal karar bekliyor: `feature/v47-secure-teacher-workspace` (23 dosyalık gerçek özellik; rebase mi roadmap mi) ve `codespace-potential-capybara-…` (7 geçiş belgesi arşiv değerli). Silinen dal uçlarının SHA listesi triyaj belgesindedir.

@@ -167,3 +167,84 @@ test("Kaynak Merkezi ve Düşünce Deneyleri yeşil ağırlıklı eski paletten 
   assert.match(thought, /className="thought-lab-hero"/);
   assert.match(layout, /import "\.\/theme-module-overrides\.css"/);
 });
+
+
+test("kalan modül tema katmanı: sınıf, yapay zekâ, gizlilik, profil, arşiv ve performans yüzeyleri yenilenir", async () => {
+  const remaining = await read("../app/theme-remaining-modules.css");
+  const classWorkspaces = await read("../app/modules/class-workspaces/ClassWorkspacesModule.tsx");
+  const foposAi = await read("../app/modules/fopos-ai/FoposAiModule.tsx");
+  const privacy = await read("../app/modules/privacy/PrivacyCenterModule.tsx");
+  const profile = await read("../app/modules/profile-settings/ProfileSettingsModule.tsx");
+  const archive = await read("../app/modules/record-archive/RecordArchiveModule.tsx");
+  for (const selector of [
+    ".class-workspaces-hero", ".fopos-ai-hero", ".privacy-center-hero",
+    ".profile-settings-hero", ".record-archive-hero", ".class-workspace-create",
+    ".ai-decision-card", ".account-export-card", ".local-import-card",
+    ".profile-edit-card", ".academic-rollover-card", ".archive-record-card",
+    ".archive-summary-grid", ".retention-policy-card", ".academic-year-archive-filter",
+    ".studio-workflow li.complete", ".studio-workflow li > span", ".thought-unverified-label",
+    "html[data-theme=\"dark\"] .class-workspace-grid article",
+    "html[data-theme=\"dark\"] .ai-decision-card",
+    "html[data-theme=\"dark\"] .studio-workflow li.complete",
+    "html[data-theme=\"dark\"] .thought-unverified-label",
+    "html[data-theme=\"dark\"] .resource-empty"
+  ]) assert.ok(remaining.includes(selector), `eksik kalan modül stili: ${selector}`);
+  // İşlev sözleşmesi: yalnız renk değişir, sınıf adları ve akışlar korunur.
+  assert.match(classWorkspaces, /className="class-workspaces-hero"/);
+  assert.match(classWorkspaces, /className="class-workspace-create"/);
+  assert.match(foposAi, /ai-decision-card/);
+  assert.match(privacy, /className="privacy-center-hero"/);
+  assert.match(profile, /className="profile-settings-hero"/);
+  assert.match(profile, /academic-rollover-card/);
+  assert.match(archive, /className="record-archive-hero"/);
+  assert.match(archive, /account-export-card/);
+  assert.match(archive, /local-import-card/);
+  assert.match(archive, /archive-summary-grid/);
+  assert.match(archive, /retention-policy-card/);
+  // Katman sırası: kalan modüller, modül geçersiz kılmalarından sonra yüklenir.
+  assert.ok(
+    layout.indexOf('import "./theme-remaining-modules.css"') > layout.indexOf('import "./theme-module-overrides.css"'),
+    "theme-remaining-modules.css, theme-module-overrides.css sonrasında yüklenmeli",
+  );
+});
+
+
+test("başlık illüstrasyonu: gün saatine göre değişen çizim ve öncelik çakışması düzeltmesi", async () => {
+  const fix = await read("../app/theme-header-art-fix.css");
+  const remaining = await read("../app/theme-remaining-modules.css");
+  const headerArt = await read("../app/components/dashboard/HeaderArt.tsx");
+  const dashboard = await read("../app/components/dashboard/Dashboard.tsx");
+  // Düzeltme katmanı en son yüklenir: öncelik çakışması ancak böyle çözülür.
+  assert.match(layout, /import "\.\/theme-header-art-fix\.css"/);
+  assert.ok(
+    layout.indexOf('import "./theme-header-art-fix.css"') > layout.indexOf('import "./theme-remaining-modules.css"'),
+    "theme-header-art-fix.css en son yüklenmeli",
+  );
+  assert.match(fix, /\.today-header > \.today-header-art \{/);
+  assert.match(fix, /\.today-header > \.today-header-art \+ div \{/);
+  assert.match(fix, /position: absolute;/);
+  assert.match(fix, /inset: 0;/);
+  assert.match(fix, /z-index: 0;/);
+  assert.match(fix, /max-width: none;/);
+  assert.match(fix, /z-index: 1;/);
+  assert.match(fix, /max-width: 760px;/);
+  // İllüstrasyon katmanı
+  assert.match(remaining, /\.today-header-art \{/);
+  assert.match(remaining, /\.today-header-art svg \{/);
+  assert.match(remaining, /\.today-header-art\[data-daypart="evening"\]/);
+  assert.match(remaining, /@keyframes art-float/);
+  assert.match(remaining, /prefers-reduced-motion/);
+  assert.match(remaining, /forced-colors: active/);
+  // Bileşen: gün saatine göre güneş/ay, erişilebilirlik ağacının dışında
+  assert.match(headerArt, /export type Daypart = "morning" \| "day" \| "evening"/);
+  assert.match(headerArt, /aria-hidden="true"/);
+  assert.match(headerArt, /data-daypart=\{daypart\}/);
+  assert.match(headerArt, /className="art-moon"/);
+  assert.match(headerArt, /className="art-orb"/);
+  assert.match(dashboard, /import \{ HeaderArt, type Daypart \}/);
+  assert.match(dashboard, /<HeaderArt daypart=/);
+  // Sunum katmanı: TYMM bölümüne dokunulmaz (yorum metni TYMM'den söz edebilir,
+  // ama TYMM bölümüne ait bir kural bulunamaz).
+  assert.ok(!fix.includes(".today-tymm"), "düzeltme katmanı TYMM bölümüne dokunmamalı");
+  assert.ok(!/\.tymm[^\n]*\{/i.test(fix), "düzeltme katmanında TYMM kuralı olmamalı");
+});
