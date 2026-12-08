@@ -1,5 +1,9 @@
 # FOPOS — Güncel Devir Kaydı
 
+## 8 Aralık 2026 — 10.4 ve 10.6 vaka onayı kapandı (gönderen: MCode)
+
+Öğretmen, FEL.10.4.1 (bilgi felsefesi) ve FEL.10.6.1 (estetik ve sanat felsefesi) vakalarının içeriğini onayladı. Kayıt `grade10CaseContentApproval` içinde; "ÖĞRETMEN İNCELEMESİ BEKLİYOR" notları kaldırıldı. Vaka onayı ile havuz onayı ayrı kayıtlardır: havuz kapısı açılmadan A/B kapasitesi 2'de kalır. Sıradaki adım FEL.10.4.1 havuz taslağının (4 bileşen × 30 özgün görev) öğretmen onayı; onay kaydı eklendiğinde kapasite 8 olur ve merge + deploy + canlı ölçüm yapılır.
+
 ## 8 Aralık 2026 — P2 ön koşulu: havuz inceleme paketi (gönderen: MCode)
 
 `docs/quality/grade10-pool-review-20261208.md` hazır: 10.4 ve 10.6 vakalarının inceleme özeti (kapsam ayrımı, üçüncü sesin örtük öncülü, A/B çeşitliliği) + P2'nin ünite ünite dört adımlı planı + havuz yazım kuralları + onay kaydı biçimi. Sıra: 10.4 → 10.6 → 10.5 → 10.7 → 10.8 → 10.9 → (10.1.1/10.2.1/10.2.2 jenerik yuvalar). Her adım: vaka incelemesi ve onayı → ~30 özgün görevlik havuz taslağı (PR) → öğretmen havuz onayı (`grade10PoolContentApproval`) → merge + deploy + canlı ölçüm. Vaka onayı ile havuz onayı ayrı kayıtlardır.

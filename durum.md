@@ -1,5 +1,9 @@
 # FOPOS — Güncel düzeltme durumu
 
+## 8 Aralık 2026 — FEL.10.4.1 ve FEL.10.6.1 vakaları öğretmen onayıyla kapandı (gönderen: MCode)
+
+İnceleme paketi (`docs/quality/grade10-pool-review-20261208.md`) iki vakayı onaya sundu; 8 Aralık 2026'da ikisi de onaylandı. Dosya başındaki "ÖĞRETMEN İNCELEMESİ BEKLİYOR" notları kaldırıldı ve kayıt havuz onayından ayrı bir haritaya yazıldı: `grade10CaseContentApproval` (FEL.10.4.1 ve FEL.10.6.1 → Aytekin YILMAZ, 8 Aralık 2026). İncelemede üç nokta ölçüldü: kapsam ayrımı korunuyor (2026 programı dışına çıkılmıyor), üçüncü sesin örtük öncülü sınanan önsel olarak sunuluyor, A/B çeşitliliği korunuyor. Vaka onayı havuz kapısını açmaz: havuz yalnız `grade10PoolContentApproval` ile üretime girer. Sözleşme: `tests/philosophy-grade10-case-approval.test.mjs` (4 test); kayıt: `docs/quality/grade10-case-approval-20261208.md`.
+
 ## 8 Aralık 2026 — FEL.10.4.1–FEL.10.9.1 havuz inceleme paketi hazırlandı (gönderen: MCode)
 
 10. sınıf 4–9. ünite havuzları için P2 ön koşulu tamamlandı: FEL.10.4.1 ve FEL.10.6.1 vakaları (dosya başındaki "ÖĞRETMEN İNCELEMESİ BEKLİYOR" notunu taşıyan iki vaka) incelendi ve öğretmen için karar özeti çıkarıldı; P2'nin ünite ünite yürütme planı ve havuz yazım kuralları kayda geçti. Ölçülen durum: bu çıktıların her biri tek vakaya bağlı (A/B kapasitesi 2); `grade10PoolContentApproval` içinde tek kayıt var (FEL.10.3.1); görev yuvası envanteri 1270 yuvadan 870 havuz ve 100 jenerik yuva gösteriyor. Yazım kuralları: aynı kalıbın çoğaltılmaması, her görevin TYMM izi (alan becerisi, değer, okuryazarlık, süreç bileşeni) taşıması, beş bilişsel düzeyin dengeli dağılımı, her PR sonrası ölçüm karşılaştırması ve onay kapısının korunması. Ayrıntı: `docs/quality/grade10-pool-review-20261208.md`.
