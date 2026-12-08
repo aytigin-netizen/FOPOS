@@ -1,0 +1,83 @@
+import assert from "node:assert/strict";
+import { readdir, readFile } from "node:fs/promises";
+import { extname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import test from "node:test";
+
+import { MARKERS, APPROVAL_MARKER } from "../scripts/live-deployment-markers.mjs";
+
+const ROOT = fileURLToPath(new URL("..", import.meta.url));
+
+const walk = async (dir, extensions) => {
+  const found = [];
+  let entries = [];
+  try { entries = await readdir(dir, { withFileTypes: true }); } catch { return found; }
+  for (const entry of entries) {
+    const full = join(dir, entry.name);
+    if (entry.isDirectory()) found.push(...(await walk(full, extensions)));
+    else if (extensions.includes(extname(entry.name))) found.push(full);
+  }
+  return found;
+};
+
+const cssFiles = await walk(join(ROOT, "app"), [".css"]);
+// İşaret kaydının kendisi korpusa girmez: aksi hâlde her işaret "kaynakta bulundu"
+// sayılır ve kayma koruması anlamsızlaşır.
+const REGISTRY = ["live-deployment-markers.mjs", "verify-live-deployment.mjs"];
+const scriptFiles = [
+  ...(await walk(join(ROOT, "app"), [".ts", ".tsx", ".mjs"])),
+  ...(await walk(join(ROOT, "src"), [".ts", ".tsx"])),
+  ...(await walk(join(ROOT, "scripts"), [".mjs"])),
+].filter((file) => !REGISTRY.some((name) => file.endsWith(name)));
+const readAll = async (files) => (await Promise.all(files.map((file) => readFile(file, "utf8")))).join("\n");
+const cssCorpus = await readAll(cssFiles);
+const scriptCorpus = await readAll(scriptFiles);
+
+// Minify ve kaynak yazımı arasındaki tek fark: tırnak ve boşluk. Karşılaştırma
+// bu yüzden yalnız anlamlı karakterlere bakar.
+const squeeze = (text) => text.replace(/["']/g, "").replace(/\s+/g, "");
+
+test("canlı doğrulama işaretlerinin tamamı kaynakta gerçekten bulunur (kayma koruması)", () => {
+  assert.ok(MARKERS.length >= 18, `işaret sayısı ${MARKERS.length} — modern arayüz dalgası kapsamı daralmış`);
+  for (const marker of MARKERS) {
+    const corpus = marker.target === "css" ? cssCorpus : scriptCorpus;
+    assert.ok(
+      squeeze(corpus).includes(squeeze(marker.text)),
+      `${marker.pr} işareti kaynakta yok (hedef: ${marker.target}): ${JSON.stringify(marker.text)}`,
+    );
+  }
+});
+
+test("işaretlerin hedef türü kaynaktaki dosya türüyle uyuşur", () => {
+  for (const marker of MARKERS) {
+    assert.ok(["js", "css", "html"].includes(marker.target), `geçersiz hedef: ${marker.target}`);
+    if (marker.target === "css") {
+      assert.ok(squeeze(cssCorpus).includes(squeeze(marker.text)), `css işareti .css dosyasında yok: ${marker.text}`);
+    } else {
+      assert.ok(squeeze(scriptCorpus).includes(squeeze(marker.text)), `js işareti betik kaynağında yok: ${marker.text}`);
+    }
+  }
+});
+
+test("modern arayüz dalgasının her dilimi canlı doğrulamada temsil edilir", () => {
+  const covered = new Set(MARKERS.map((marker) => marker.pr));
+  for (const pr of ["#268–#271", "#272–#278", "#279", "#284", "#285", "#288", "#289", "#290", "#291"]) {
+    assert.ok(covered.has(pr), `${pr} dilimi için canlı işareti yok — dönem kör kalmış`);
+  }
+});
+
+test("öğretmen onay kaydı işaretinin metni kaynakta bulunur", () => {
+  assert.ok(squeeze(scriptCorpus).includes(squeeze(APPROVAL_MARKER.who)));
+  assert.ok(squeeze(scriptCorpus).includes(squeeze(APPROVAL_MARKER.date)));
+});
+
+test("işaret metinleri boş değildir ve tekrarlanmaz", () => {
+  const seen = new Set();
+  for (const marker of MARKERS) {
+    assert.ok(marker.text.length > 6, `işaret metni çok kısa: ${marker.text}`);
+    assert.ok(marker.pr.startsWith("#"), `PR etiketi eksik: ${marker.pr}`);
+    const key = `${marker.pr}|${marker.text}`;
+    assert.ok(!seen.has(key), `tekrarlanan işaret: ${key}`);
+    seen.add(key);
+  }
+});

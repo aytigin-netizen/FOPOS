@@ -1,0 +1,47 @@
+// Canlı dağıtım doğrulama işaretleri.
+//
+// Her işaret, canlıda o işin KENDİSININ bulunduğunu gösteren metindir.
+// İşaret üç ayrı yerde aranır:
+//   js  → derlenmiş JS parçalarında (içerik metni)
+//   css → derlenmiş stil dosyasında (minify edilmiş seçici)
+//   html→ sunucuda basılan ana sayfa HTML'inde
+//
+// KURAL: İşaret metni, kaynakta gerçekten bulunan bir metin olmalıdır; ilgisiz
+// bir metin "canlıda var" sonucu üretir ama eksikliği gizler. Kayma koruması:
+// tests/live-deployment-markers.test.mjs her işaretin kaynakta bulunduğunu ve
+// hedef türünün doğru olduğunu (css işareti yalnız .css dosyasında) denetler.
+//
+// Not: chunk hash'i sürüm kimliği değildir; kimlik, içerik işaretleridir.
+
+export const MARKERS = [
+  // --- Önceki dönem (sınav havuzu, TYMM izi) ---
+  { pr: "#234", text: "Önceki sorularla sınav oluştur", target: "js" },
+  { pr: "#235/#238", text: "Sadelik", target: "js" },
+  { pr: "#235/#238", text: "Taş, su ve hava madde midir?", target: "js" },
+  { pr: "#241", text: "TYMM ÇERÇEVE İZİ", target: "js" },
+  { pr: "#242", text: "Sınav aktarımındaki süreç bileşeni boş olamaz.", target: "js" },
+  { pr: "#246", text: "Beceriler arası ilişkiler", target: "js" },
+  { pr: "#246", text: "Okuryazarlık becerileri", target: "js" },
+
+  // --- 21 Kasım: Ödev Takibi entegrasyonu ---
+  { pr: "#268–#271", text: "Ödev Takip Uygulaması", target: "js" },
+
+  // --- 23–24 Kasım: Düşünce Deneyleri Laboratuvarı ---
+  { pr: "#272–#278", text: "Düşünce Deneyleri Laboratuvarı", target: "js" },
+
+  // --- 26 Kasım: modern tema belirteçleri ve ana sayfa TYMM çerçevesi ---
+  { pr: "#279", text: "--m-indigo-800:#25217a", target: "css" },
+  { pr: "#284", text: "today-tymm-title", target: "js" },
+  { pr: "#285", text: "html[data-theme=dark] .studio-hero", target: "css" },
+  { pr: "#288", text: "html[data-theme=dark] .meeting-results", target: "css" },
+  { pr: "#289", text: "html[data-theme=dark] .thought-lab", target: "css" },
+  { pr: "#289", text: "html[data-theme=dark] .resource-center", target: "css" },
+
+  // --- 29 Kasım: başlık illüstrasyonu ve kalan modül katmanı ---
+  { pr: "#290", text: ".studio-workflow li.complete", target: "css" },
+  { pr: "#290", text: ".thought-unverified-label", target: "css" },
+  { pr: "#291", text: ".today-header>.today-header-art+div", target: "css" },
+];
+
+// Öğretmen onay kaydı: tek parçada hem ad hem tarih aranır (kapasite 2→8 onayı).
+export const APPROVAL_MARKER = { pr: "#238", who: "Aytekin YILMAZ", date: "2026-10-17" };
