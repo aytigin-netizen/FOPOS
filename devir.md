@@ -1,6 +1,8 @@
 # FOPOS — Güncel Devir Kaydı
 
 ## 8 Aralık 2026 — v47 roadmap kararı (gönderen: MCode)
+## 8 Aralık 2026 — FEL.10.4.1 havuz taslağı hazır (gönderen: MCode)
+
 
 `feature/v47-secure-teacher-workspace` roadmap olarak karara bağlandı: merge/rebase yok, dal korunuyor (uç `09d81b4`, taban v46 `8affbeb`). Yeniden açma koşulları: v47 kapsam planı, migration planı, güncel main üzerine tabanlama ve test uyarlaması, kimlik/gizlilik incelemesi, CI + canlı ölçüm kapısı. Ayrıntı: `docs/quality/branch-decision-v47-20261208.md`. Hâlâ karar bekleyen tek dal: `codespace-potential-capybara-…` (7 geçiş belgesi port edilsin mi).
 

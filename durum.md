@@ -1,6 +1,8 @@
 # FOPOS — Güncel düzeltme durumu
 
 ## 8 Aralık 2026 — v47 dalı roadmap olarak karara bağlandı (gönderen: MCode)
+## 8 Aralık 2026 — FEL.10.4.1 görev havuzu taslağı hazırlandı (gönderen: MCode)
+
 
 `feature/v47-secure-teacher-workspace` için karar **roadmap**: dal şimdilik birleştirilmez, yeniden tabanlanmaz; gelecekteki bir v47 sürümüne referans uygulama olarak saklanır. Ölçülen durum: uç commit `09d81b4` (24 Temmuz 2026), taban `8affbeb` (v46), 23 dosya, +2090 satır, 7 test dosyası, 1 migration SQL. Şimdi birleştirmeme gerekçeleri: migration v46 şemasına göre yazılmış (D1 tarafı o günden bu yana değişti), oturum/kimlik katmanı birlikte gözden geçirilmeli, test tabanı güncel main ile uyumsuz olabilir, çalışma alanı izolasyonu öğrenci verisine dokunuyor. Yeniden açma koşulları ve kapsam dışı bırakılanlar kayda geçti. Kayıt: `docs/quality/branch-decision-v47-20261208.md`.
 
