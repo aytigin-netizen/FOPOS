@@ -9,7 +9,10 @@
 
 export type Level = 'understand' | 'apply' | 'analyze' | 'evaluate' | 'create';
 export type Role = 'concept' | 'problem' | 'evaluate' | 'inspect';
-export type PoolTask = { level: Level; stem: string; key: string };
+// Havuz görevinin TYMM izi: alan becerisi ünite düzeyindedir; eğilim, değer ve okuryazarlık
+// görev düzeyinde seçilir; süreç bileşeni görevin ait olduğu bileşenin adımıdır (a/b/c/ç).
+export type PoolTaskTrace = { fieldSkill: string; tendency: string; value: string; literacy: string; processStep: string };
+export type PoolTask = { level: Level; stem: string; key: string; trace?: PoolTaskTrace };
 export type ConceptDef = { term: string; meaning: string; inText: string };
 
 export type PhilosophyCase = {
