@@ -1,5 +1,9 @@
 # FOPOS — Güncel düzeltme durumu
 
+## 8 Aralık 2026 — v47 dalı roadmap olarak karara bağlandı (gönderen: MCode)
+
+`feature/v47-secure-teacher-workspace` için karar **roadmap**: dal şimdilik birleştirilmez, yeniden tabanlanmaz; gelecekteki bir v47 sürümüne referans uygulama olarak saklanır. Ölçülen durum: uç commit `09d81b4` (24 Temmuz 2026), taban `8affbeb` (v46), 23 dosya, +2090 satır, 7 test dosyası, 1 migration SQL. Şimdi birleştirmeme gerekçeleri: migration v46 şemasına göre yazılmış (D1 tarafı o günden bu yana değişti), oturum/kimlik katmanı birlikte gözden geçirilmeli, test tabanı güncel main ile uyumsuz olabilir, çalışma alanı izolasyonu öğrenci verisine dokunuyor. Yeniden açma koşulları ve kapsam dışı bırakılanlar kayda geçti. Kayıt: `docs/quality/branch-decision-v47-20261208.md`.
+
 ## 8 Aralık 2026 — FEL.10.4.1 ve FEL.10.6.1 vakaları öğretmen onayıyla kapandı (gönderen: MCode)
 
 İnceleme paketi (`docs/quality/grade10-pool-review-20261208.md`) iki vakayı onaya sundu; 8 Aralık 2026'da ikisi de onaylandı. Dosya başındaki "ÖĞRETMEN İNCELEMESİ BEKLİYOR" notları kaldırıldı ve kayıt havuz onayından ayrı bir haritaya yazıldı: `grade10CaseContentApproval` (FEL.10.4.1 ve FEL.10.6.1 → Aytekin YILMAZ, 8 Aralık 2026). İncelemede üç nokta ölçüldü: kapsam ayrımı korunuyor (2026 programı dışına çıkılmıyor), üçüncü sesin örtük öncülü sınanan önsel olarak sunuluyor, A/B çeşitliliği korunuyor. Vaka onayı havuz kapısını açmaz: havuz yalnız `grade10PoolContentApproval` ile üretime girer. Sözleşme: `tests/philosophy-grade10-case-approval.test.mjs` (4 test); kayıt: `docs/quality/grade10-case-approval-20261208.md`.
