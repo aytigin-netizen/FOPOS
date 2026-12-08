@@ -1,5 +1,11 @@
 # FOPOS — Güncel Devir Kaydı
 
+## 8 Aralık 2026 — düşünce deneyleri görseli, token checksum koruması, dal triyajı
+
+Dal triyajı tamamlandı; kanıt `docs/quality/branch-triage-20261208.md`. 19 dal kapatıldı, 2 dal karar bekliyor: `feature/v47-secure-teacher-workspace` (23 dosyalık gerçek özellik; rebase mi roadmap mi) ve `codespace-potential-capybara-…` (7 geçiş belgesi arşiv değerli). Silinen dal uçlarının SHA listesi triyaj belgesindedir.
+
+Çin Odası deneyine yerel SVG eklendi → 16/16 deney yerel görselle görselleşiyor. Deploy iş akışı artık token checksum'unu doğruluyor (`npm run measure:task-templates` ile görev yuvası envanteri ölçülüyor: 100 jenerik yuva, FEL.10.1.1/10.2.1/10.2.2). Sıradaki iş: bu üç çıktı için bileşene özgü görev yazımı, sonra FEL.10.4.1–FEL.10.9.1 havuz derinliği (ölçüm aracı kapsamı dışında, vaka dosyalarından gelir).
+
 ## 8 Aralık 2026 — denetim tekrarı ve yönetişim kaydı
 
 Denetim tekrarı yapıldı; kanıt `docs/quality/live-deployment-audit-20261208.md`. Durum: tip kontrolü temiz, sözleşme 963/963, Workers derlemesi başarılı, canlı `main`'de (#291, `067836c`) — canlı artık geride değil. GitHub PAT yenilendi (üç depoda admin); Actions secret'ları hâlâ panelden yönetiliyor. Sıradaki üç iş: **(1)** `scripts/verify-live-deployment.mjs` işaretlerini #272–#291'e taşı, **(2)** sürüm temeli sabitlerini (kabul commit'i, canlı sürüm, sözleşme tabanı) güncelle, **(3)** FEL.10.4.1–FEL.10.9.1 görev havuzlarını yaz ve öğretmen onayını kaydet. Psikoloji ve Mantık hâlâ yalnız yıllık plan düzeyinde; AGENTS.md kapısı gereği doğrulanmadan etkinleştirilmez. Alan adında MX yok; posta teslimi açık madde.
