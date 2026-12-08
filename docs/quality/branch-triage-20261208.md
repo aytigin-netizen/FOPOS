@@ -79,3 +79,20 @@ dosyalarından gelir ve şablon bankası kullanmaz → onların eksiği *derinli
   doğruluyor; hata halinde eksik karakterin konumu bildiriliyor (sır loglanmıyor).
 - **Ölçüm aracı:** "hangi yuva hâlâ jenerik" sorusu artık tek komutla yanıtlanıyor ve
   bugünün sayısı kayıt altında.
+
+## 9 Aralık 2026 — `codespace-potential-capybara-…` dalının ölçümü
+
+Dal: `codespace-potential-capybara-xrwwgg9g6v6vh9979`, uç `214f33f` (24 Eylül 2026). **main'den 167 commit
+geride.** İki commit: `23abf3f` (8 Eylül, "enforce canonical capability at persistence boundaries") ve
+`214f33f` (24 Eylül, "Pending changes exported from your codespace").
+
+| Ölçüm | Sonuç |
+| --- | --- |
+| Kapasite sözleşmesi testi (`tests/ad-03-persistence-capability.test.mjs`) | **main'de var ve 6/6 geçiyor** → commit'in değeri korunmuş |
+| Yalnızca dalda kalan kalıcı içerik | `tests/trust-chain-closure.test.mjs` + `tests/fixtures/trust-chain-closure-matrix.json` (OPUS güven zinciri 3.0–3.3 kapanış sözleşmesi). Main'in **güncel** fikstürleriyle **5/5 geçiyor** → 2 dosyalık seçici port mümkün |
+| Port edilmemesi gerekenler | 11 `docs/felsefe-mufredati-2026-gecis-*` + runtime/live-acceptance belgesi: main'den **#167** (`be0fbeb`, "Make 2026 the sole official curriculum source and remove obsolete references") ile **silindi**; geri getirmek o temizliği geri alır |
+| Port edilmemesi gerekenler (2) | `app/data/felsefe_curriculum_2024.json` ve `src/curriculum-packages/philosophy-2024.ts` → **2024 müfredatı**; AGENTS.md'ye aykırı, main'den bilinçli çıkarıldı |
+
+**Sonuç:** Dal 167 commit geride olduğu için "birleştir/rebase" yolu anlamlı değildir. Doğru yol **seçici
+port**: yalnızca eksik güven zinciri testi (2 dosya) alınır; silinmiş belgeler ve 2024 müfredatı
+getirilmez; ardından dal kapatılır. Karar öğretmene aittir.
