@@ -2,7 +2,7 @@
 
 ## 9 Aralık 2026 — eksik güven zinciri testi port edildi, kod uzayı dalı kapatılacak (gönderen: MCode)
 
-Karar: `codespace-potential-capybara-…` dalından yalnız **eksik güven zinciri testi** (2 dosya: `tests/trust-chain-closure.test.mjs` + matris fikstürü) port edildi; main'in güncel fikstürleriyle **5/5 geçiyor** ve `package.json` → `test:contracts` satırına eklendi. Port edilmeyenler bilinçli: main'den #167 ile silinmiş 11 geçiş belgesi ve **2024 müfredatı** dosyaları (AGENTS.md'ye aykırı). Dal merge sonrası kapatılacak; uç commit `214f33f` kayıtta. Kayıt: `docs/quality/branch-triage-20261208.md`.
+Karar: `codespace-potential-capybara-…` dalından yalnız **eksik güven zinciri testi** (2 dosya: `tests/trust-chain-closure.test.mjs` + matris fikstürü) port edildi; main'in güncel fikstürleriyle **5/5 geçiyor** ve `package.json` → `test:contracts` satırına eklendi. Port edilmeyenler bilinçli: main'den #167 ile silinmiş 11 geçiş belgesi ve **2024 müfredatı** dosyaları (AGENTS.md'ye aykırı). Dal merge sonrası **kapatıldı** (silme 204); uç commit `214f33f` ve `23abf3f` kayıtta. Kayıt: `docs/quality/branch-triage-20261208.md`.
 
 ## 9 Aralık 2026 — bekleyen `codespace-potential-capybara-…` dalı ölçüldü (gönderen: MCode)
 
