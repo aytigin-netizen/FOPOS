@@ -10,3 +10,12 @@
 - Kaynak kaydı, çalışma zamanı paketi ve tamamlanmış üretim modülü farklı durumlardır. Psikoloji ve Mantık PDF'leri kayıtlıdır; modüller doğrulanmadan etkinleştirme.
 - Eski belge ve denetim kayıtlarının sürüm kimliğini topluca 2026 olarak değiştirme. Bu kimlikler geçmiş üretimi tanımlar; yeni üretim için müfredat yetkisi vermez.
 - Başka bir yapay zekânın açık dalındaki çalışmayı değiştirme. Main'den ayrı düzeltme dalında çalış; commit, push, PR, merge ve dağıtım kapılarını kullanıcının yetkisine göre yürüt.
+
+## Çalışma kuralları (ekip koordinasyonu)
+
+- Her çalışma turundan sonra `durum.md` (anlık durum) ve `devir.md` (devir teslimi) dosyalarını güncelle; gönderenin adını ve tarihi yaz.
+- Çalışmaya başlamadan önce bu iki dosyayı ve son commit'leri oku; önceki turun bıraktığı yeri esas al.
+- Değişiklikleri PR üzerinden geçir; main dalına doğrudan push edilmez.
+- Sözleşme testleri, typecheck, lint ve build yerelde çalıştırılmadan PR açma.
+- Yeni bir test dosyası eklediğinde `package.json` → `test:contracts` satırına da ekle; aksi hâlde CI onu çalıştırmaz.
+- Öğrenci kişisel verisi harici yapay zekâya gönderilmez; gerçek öğrenci verisi test fixture'ı yapılmaz; geçmiş kayıtlar ve denetim izleri asla yeniden yazılmaz.

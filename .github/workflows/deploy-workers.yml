@@ -84,6 +84,17 @@ jobs:
             exit 1
           fi
 
+          # Checksum denetimi: Cloudflare token'ı `cfut_` + 40 karakter gövde +
+          # 8 karakter CRC32 checksum biçimindedir (toplam 53). Panele yapıştırma
+          # sırasında kaybolan ya da bozulan karakter checksum'u düşürür; hata
+          # YAYINDAN ÖNCE, kaynağında yakalanır. Token stdin'den verilir: komut
+          # satırında görünmez. --quiet: sırrın hiçbir parçası loglanmaz.
+          if ! printf '%s' "${CLOUDFLARE_API_TOKEN}" | node scripts/verify-cloudflare-token.mjs --quiet --stdin; then
+            echo "::error::Token checksum'u doğrulanamadı; panoya yapıştırılan değer eksik ya da bozuk olabilir."
+            echo "::error::Betik çıktısı (yukarıda) eksik karakterin konumunu gösterir; token'ın tamamını panoya yeniden yapıştır."
+            exit 1
+          fi
+
           code="$(curl -s -o /tmp/cf-check.json -w '%{http_code}' \
             -H "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}" \
             "https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/workers/scripts")" || {
