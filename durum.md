@@ -1,5 +1,9 @@
 # FOPOS — Güncel düzeltme durumu
 
+## 9 Aralık 2026 — eksik güven zinciri testi port edildi, kod uzayı dalı kapatılacak (gönderen: MCode)
+
+Karar: `codespace-potential-capybara-…` dalından yalnız **eksik güven zinciri testi** (2 dosya: `tests/trust-chain-closure.test.mjs` + matris fikstürü) port edildi; main'in güncel fikstürleriyle **5/5 geçiyor** ve `package.json` → `test:contracts` satırına eklendi. Port edilmeyenler bilinçli: main'den #167 ile silinmiş 11 geçiş belgesi ve **2024 müfredatı** dosyaları (AGENTS.md'ye aykırı). Dal merge sonrası kapatılacak; uç commit `214f33f` kayıtta. Kayıt: `docs/quality/branch-triage-20261208.md`.
+
 ## 9 Aralık 2026 — bekleyen `codespace-potential-capybara-…` dalı ölçüldü (gönderen: MCode)
 
 Karar bekleyen tek dalın ölçümü yapıldı: dal **main'den 167 commit geride**, iki commit (8 ve 24 Eylül 2026). Kapasite sözleşmesi testi main'de **var ve 6/6 geçiyor** → o commit'in değeri korunmuş. Yalnızca dalda kalan kalıcı içerik iki dosya: OPUS güven zinciri 3.0–3.3 kapanış sözleşmesi (`tests/trust-chain-closure.test.mjs` + matris fikstürü); main'in güncel fikstürleriyle **5/5 geçiyor** → seçici port mümkün. Port edilmemesi gerekenler: main'den #167 ile **silinmiş** 11 geçiş belgesi ve **2024 müfredatı** dosyaları (`felsefe_curriculum_2024.json`, `src/curriculum-packages/philosophy-2024.ts`) — AGENTS.md'ye aykırı. Doğru yol merge/rebase değil **seçici port**; karar öğretmene aittir. Kayıt: `docs/quality/branch-triage-20261208.md`.
