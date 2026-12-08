@@ -1,5 +1,9 @@
 # FOPOS — Güncel düzeltme durumu
 
+## 8 Aralık 2026 — FEL.10.6.1 görev havuzu taslağı hazırlandı (gönderen: MCode)
+
+P2'nin ikinci havuzu yazıldı: FEL.10.6.1 (estetik ve sanat felsefesi) için dört bileşen (kavram · problem · değerlendirme · inceleme) × 30 özgün görev = **120 görev**; düzey başına 6, toplam düzey başına 8. Görevler vakaya bağlıdır (sergideki manzara resmi üzerine güzellik tartışması, taklit ölçütünü esas alan üçüncü ses, hoş ile güzel ayrımını sınayan düşünce deneyi); kapsam dışı bırakılan konular işlenmez. Her görev TYMM izi taşır (SBAB14 + dört eğilim + beş değer + iki okuryazarlık + süreç bileşeni) ve iz kanonik F10_U6 program verisiyle karşılaştırılır. Sözleşme `tests/philosophy-grade10-unit6-pool.test.mjs` (9 test): ilk yazımda altı gerçek alan hatası (eğilim/değer/okuryazarlık karışması) yakalandı ve düzeltildi. Kapı kapalı: onay kaydı eklenene kadar havuz üretime girmez, A/B kapasitesi 2'de kalır. Kayıt: `docs/quality/grade10-unit6-1-pool-20261208.md`.
+
 ## 8 Aralık 2026 — v47 dalı roadmap olarak karara bağlandı (gönderen: MCode)
 ## 8 Aralık 2026 — FEL.10.4.1 görev havuzu taslağı hazırlandı (gönderen: MCode)
 
