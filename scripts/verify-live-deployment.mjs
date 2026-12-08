@@ -5,7 +5,7 @@
 // Kullanım: node scripts/verify-live-deployment.mjs <canlı-adres>   (ör. https://foposophos.com)
 // Not: chunk hash'i sürüm kimliği değildir (aynı commit farklı hash üretir);
 // yalnız içerik işaretleri kanıttır.
-import { MARKERS, APPROVAL_MARKER } from './live-deployment-markers.mjs';
+import { MARKERS, APPROVAL_MARKERS } from './live-deployment-markers.mjs';
 
 const base = (process.argv[2] || '').replace(/\/+$/, '');
 if (!/^https?:\/\//.test(base)) { console.error('Kullanım: node scripts/verify-live-deployment.mjs https://<canlı-adres>'); process.exit(2); }
@@ -62,9 +62,11 @@ for (const marker of MARKERS) {
 }
 
 // Onay kaydı: aynı parçada hem öğretmen adı hem tarih aranır.
-const approval = [...texts].find(([, t]) => t.includes(APPROVAL_MARKER.who) && t.includes(APPROVAL_MARKER.date));
-console.log(`${approval ? 'VAR  ' : 'YOK  '} ${APPROVAL_MARKER.pr.padEnd(12)} [js]       onay kaydı (${APPROVAL_MARKER.who} + ${APPROVAL_MARKER.date})${approval ? '  ← ' + approval[0] : ''}`);
-if (!approval) missing++;
+for (const marker of APPROVAL_MARKERS) {
+  const approval = [...texts].find(([, t]) => t.includes(marker.who) && t.includes(marker.date));
+  console.log(`${approval ? 'VAR  ' : 'YOK  '} ${marker.pr.padEnd(12)} [js]       onay kaydı (${marker.who} + ${marker.date})${approval ? '  ← ' + approval[0] : ''}`);
+  if (!approval) missing++;
+}
 
 console.log(missing
   ? `\nSONUÇ: ${missing} işaret eksik — canlı main'in gerisinde.`

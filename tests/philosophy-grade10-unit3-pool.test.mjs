@@ -77,8 +77,9 @@ test('FEL.10.3.1 havuzu: onaylı olduğu için üretim kapasitesi 8’dir', () =
   // Onay kaydı grade10PoolContentApproval içindedir (17 Ekim 2026); kapı mekanizması
   // tests/philosophy-grade10-pool-approval-gate.test.mjs içinde onay kaldırılarak sınanır.
   assert.equal(production.variantPoolFor(['FEL.10.3.1']), 8);
-  assert.equal(production.variantPoolFor(['FEL.10.4.1']), 2);
-  assert.equal(production.variantPoolFor(['FEL.10.3.1', 'FEL.10.4.1']), 2);
+  // FEL.10.4.1 havuzu 9 Aralık 2026'da onaylandı; kapasitesi de 2'den 8'e çıktı.
+  assert.equal(production.variantPoolFor(['FEL.10.4.1']), 8);
+  assert.equal(production.variantPoolFor(['FEL.10.3.1', 'FEL.10.4.1']), 8);
   // İnceleme üreticisi 40 benzersiz görevi gösterir.
   const stems = new Set();
   for (let component = 0; component < n; component++) for (const level of LEVELS) for (let v = 0; v < 8; v++) stems.add(engine.generate(input(v * n + component, level)).text);

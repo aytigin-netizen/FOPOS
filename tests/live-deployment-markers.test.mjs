@@ -4,7 +4,7 @@ import { extname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
 
-import { MARKERS, APPROVAL_MARKER } from "../scripts/live-deployment-markers.mjs";
+import { MARKERS, APPROVAL_MARKERS } from "../scripts/live-deployment-markers.mjs";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 
@@ -66,9 +66,20 @@ test("modern arayüz dalgasının her dilimi canlı doğrulamada temsil edilir",
   }
 });
 
-test("öğretmen onay kaydı işaretinin metni kaynakta bulunur", () => {
-  assert.ok(squeeze(scriptCorpus).includes(squeeze(APPROVAL_MARKER.who)));
-  assert.ok(squeeze(scriptCorpus).includes(squeeze(APPROVAL_MARKER.date)));
+test("öğretmen onay kaydı işaretlerinin metni kaynakta bulunur", () => {
+  for (const marker of APPROVAL_MARKERS) {
+    assert.ok(squeeze(scriptCorpus).includes(squeeze(marker.who)), marker.date);
+    assert.ok(squeeze(scriptCorpus).includes(squeeze(marker.date)), marker.date);
+  }
+});
+
+test("onay kaydı tarihleri birbirinden ayrıdır (canlı işareti hangi onayı göstereceğini bilir)", () => {
+  const dates = APPROVAL_MARKERS.map((marker) => marker.date);
+  assert.equal(new Set(dates).size, dates.length, 'onay tarihleri çakışıyor');
+  for (const marker of APPROVAL_MARKERS) {
+    const others = APPROVAL_MARKERS.filter((other) => other !== marker);
+    for (const other of others) assert.notEqual(marker.date, other.date);
+  }
 });
 
 test("işaret metinleri boş değildir ve tekrarlanmaz", () => {

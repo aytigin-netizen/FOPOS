@@ -1,5 +1,9 @@
 # FOPOS — Güncel Devir Kaydı
 
+## 9 Aralık 2026 — FEL.10.4.1 ve FEL.10.6.1 havuz onayı (gönderen: MCode)
+
+Öğretmen havuz onayını verdi; `grade10PoolContentApproval` içine iki kayıt yazıldı (Aytekin YILMAZ, 2026-12-09) ve FEL.10.4.1 ile FEL.10.6.1 çıktılarının A/B kapasitesi 2'den 8'e çıktı. Kapı açılınca üç gerçek içerik hatası çıktı ve düzeltildi: 96 alıntı sadakati ihlali (10.4: 48, 10.6: 48 → 0), uygulama görevlerinin kanonik-bağlam kuralı ile havuz görevlerinin kendi durumunun karıştırılması (kural iki aileye ayrıldı, mutasyonla kanıtlandı) ve 40 → 160 ordinal kapasite beklentileri. Yerel ölçüm: 1006/1006 sözleşme, typecheck ve lint temiz, build başarılı. Sıra: PR + merge + deploy + canlı ölçüm sonrası 10.5 → 10.7 → 10.8 → 10.9 havuzları; açık kalan dal kararı: `codespace-potential-capybara-…` (7 geçiş belgesi). Ayrıntı: `docs/quality/grade10-pool-approval-20261208.md`.
+
 ## 8 Aralık 2026 — FEL.10.6.1 havuz taslağı hazır (gönderen: MCode)
 
 P2'nin ikinci ünite adımı tamamlandı: FEL.10.6.1 için 4 bileşen × 30 özgün görev (120 görev) yazıldı, vakaya bağlandı, TYMM izi eklendi, 9 sözleşme testi yeşil. PR taslak olarak açıldı; öğretmen havuz onayından sonra grade10PoolContentApproval kaydı eklenir, merge + deploy + canlı ölçüm yapılır. Sıra: 10.5 → 10.7 → 10.8 → 10.9 → (10.1.1 / 10.2.1 / 10.2.2 jenerik yuvalar).

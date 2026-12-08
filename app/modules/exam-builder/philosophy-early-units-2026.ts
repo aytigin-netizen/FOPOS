@@ -67,6 +67,10 @@ export const pendingPhilosophyOutcomes: readonly string[] = [];
 // Aytekin YILMAZ, 17 Ekim 2026: FEL.10.3.1 havuzunu (4 bileşen × 30 görev, #235) #237 düzeltmelerinin ardından açıkça onayladı.
 export const grade10PoolContentApproval: Readonly<Record<string, { approvedBy: string; approvedAt: string }>> = {
   'FEL.10.3.1': { approvedBy: 'Aytekin YILMAZ', approvedAt: '2026-10-17' },
+  // 9 Aralık 2026: FEL.10.4.1 ve FEL.10.6.1 havuzları (her biri 4 bileşen × 30 özgün görev) öğretmen
+  // tarafından incelendi ve onaylandı. Kayıt açılınca bu çıktılarda A/B kapasitesi 2'den 8'e çıkar.
+  'FEL.10.4.1': { approvedBy: 'Aytekin YILMAZ', approvedAt: '2026-12-09' },
+  'FEL.10.6.1': { approvedBy: 'Aytekin YILMAZ', approvedAt: '2026-12-09' },
 };
 // Vaka (çıktı metni) onayı, görev havuzu onayından AYRI bir kayıttır: vaka üretime bağlıdır, havuz
 // görevleri ise yukarıdaki kapıya tabidir. İkisi birbirinin yerine geçmez; ikisi de açıkça onaylanır.

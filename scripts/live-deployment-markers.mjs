@@ -44,4 +44,9 @@ export const MARKERS = [
 ];
 
 // Öğretmen onay kaydı: tek parçada hem ad hem tarih aranır (kapasite 2→8 onayı).
-export const APPROVAL_MARKER = { pr: "#238", who: "Aytekin YILMAZ", date: "2026-10-17" };
+// Her onay dönemi kendi tarihiyle ayrılır; tarih kaynakta yalnız o onay kaydında geçtiği için
+// canlıdaki varlığı doğrudan kanıttır.
+export const APPROVAL_MARKERS = [
+  { pr: "#238", who: "Aytekin YILMAZ", date: "2026-10-17" },
+  { pr: "#301", who: "Aytekin YILMAZ", date: "2026-12-09" },
+];
