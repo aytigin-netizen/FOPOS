@@ -1,4 +1,5 @@
 import type { PhilosophyCase } from './philosophy-exam-case.ts';
+import { grade10Unit41Pool } from './philosophy-grade10-unit4-pool-2026.ts';
 
 // FEL.10.4.1 — Bilgi felsefesi. Özgün vaka: doğruluk ölçütü tartışması (tümel uzlaşım ↔ uygunluk) ve
 // bilginin imkânına ilişkin kuşkucu bir söz. Alıntı ve düşünür adı yoktur.
@@ -10,6 +11,7 @@ const hiddenPremise = 'Gizli öncül: Bir şeyin çok kişi tarafından kabul ed
 const opposing = 'Arkadaşın görüşü (uygunluk ölçütü): Doğruluk, haberin gerçekte olanla örtüşmesidir; kaç kişinin kabul ettiği bu örtüşmeyi değiştirmez. Gerekçesi: yaygın biçimde kabul edilen bir şeyin yanlış çıkabilmesi mümkündür; ancak bu gerekçe metinde gösterilmemiştir. Öğrencinin görüşü ise gerekçesini kabulün yaygınlığından alır (tümel uzlaşım); ikisinin dayandığı varsayımlar farklıdır.';
 
 export const case1041: PhilosophyCase = {
+  pool: grade10Unit41Pool,
   context: 'Sınıfta bir haberin doğruluğu tartışılır. Bir öğrenci şöyle der: “Bu haberi binlerce kişi paylaşıyor; bu kadar insan kabul ettiğine göre haber doğrudur.” Sınıf arkadaşı karşı çıkar: “Çok kişinin kabul etmesi haberin doğru olduğunu göstermez; önemli olan haberin gerçekte olanla örtüşüp örtüşmediğidir.” Üçüncü bir öğrenci ise şunu söyler: “Hiçbir haberin doğruluğunu kesin olarak bilemeyiz; elimizdeki her şey sanıdan ibarettir.” Öğretmen, doğru bilginin mümkün olup olmadığı sorusu ile doğruyu yanlıştan hangi ölçütle ayıracağımız sorusunun ayrı felsefi problemler olduğunu belirtir.',
   concepts: 'bilgi, sanı, doğruluk, gerçeklik, uygunluk, tümel uzlaşım',
   roles: ['concept', 'problem', 'evaluate', 'inspect'],
