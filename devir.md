@@ -1,5 +1,9 @@
 # FOPOS — Güncel Devir Kaydı
 
+## 8 Aralık 2026 — v47 roadmap kararı (gönderen: MCode)
+
+`feature/v47-secure-teacher-workspace` roadmap olarak karara bağlandı: merge/rebase yok, dal korunuyor (uç `09d81b4`, taban v46 `8affbeb`). Yeniden açma koşulları: v47 kapsam planı, migration planı, güncel main üzerine tabanlama ve test uyarlaması, kimlik/gizlilik incelemesi, CI + canlı ölçüm kapısı. Ayrıntı: `docs/quality/branch-decision-v47-20261208.md`. Hâlâ karar bekleyen tek dal: `codespace-potential-capybara-…` (7 geçiş belgesi port edilsin mi).
+
 ## 8 Aralık 2026 — 10.4 ve 10.6 vaka onayı kapandı (gönderen: MCode)
 
 Öğretmen, FEL.10.4.1 (bilgi felsefesi) ve FEL.10.6.1 (estetik ve sanat felsefesi) vakalarının içeriğini onayladı. Kayıt `grade10CaseContentApproval` içinde; "ÖĞRETMEN İNCELEMESİ BEKLİYOR" notları kaldırıldı. Vaka onayı ile havuz onayı ayrı kayıtlardır: havuz kapısı açılmadan A/B kapasitesi 2'de kalır. Sıradaki adım FEL.10.4.1 havuz taslağının (4 bileşen × 30 özgün görev) öğretmen onayı; onay kaydı eklendiğinde kapasite 8 olur ve merge + deploy + canlı ölçüm yapılır.
