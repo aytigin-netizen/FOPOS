@@ -1,5 +1,17 @@
 # FOPOS — Güncel Devir Kaydı
 
+## 8 Aralık 2026 — denetim tekrarı ve yönetişim kaydı
+
+Denetim tekrarı yapıldı; kanıt `docs/quality/live-deployment-audit-20261208.md`. Durum: tip kontrolü temiz, sözleşme 963/963, Workers derlemesi başarılı, canlı `main`'de (#291, `067836c`) — canlı artık geride değil. GitHub PAT yenilendi (üç depoda admin); Actions secret'ları hâlâ panelden yönetiliyor. Sıradaki üç iş: **(1)** `scripts/verify-live-deployment.mjs` işaretlerini #272–#291'e taşı, **(2)** sürüm temeli sabitlerini (kabul commit'i, canlı sürüm, sözleşme tabanı) güncelle, **(3)** FEL.10.4.1–FEL.10.9.1 görev havuzlarını yaz ve öğretmen onayını kaydet. Psikoloji ve Mantık hâlâ yalnız yıllık plan düzeyinde; AGENTS.md kapısı gereği doğrulanmadan etkinleştirilmez. Alan adında MX yok; posta teslimi açık madde.
+
+## 29 Kasım 2026 — modern arayüz dalgası
+
+#268–#271 (Ödev Takibi iframe entegrasyonu) ve #272–#291 (Düşünce Deneyleri Laboratuvarı + 14 modülün 2026 arayüz diline taşınması + başlık illüstrasyonu) birleşti. Canlı #291'i taşıyor. Bu dalganın doküman kaydı eksikti; `durum.md`/`devir.md` bu kayıtla kapatıldı. Tema kapsamı `tests/modern-theme.test.mjs` ile korunuyor; düşünce deneyleri görsel eşleşmesi (katalog 16, yerel görsel 15) sözleşmeye bağlanmalı.
+
+## 3 Kasım 2026 — alan adı
+
+`foposophos.com` + `www` Worker custom domain; `www` kalıcılığı `wrangler.workers.jsonc → routes` içindeki tanıma bağlı (API ile eklenen alan adı deploy'da silinir). Zone probu ve takma ad onarımı betikleri eklendi. MX kaydı yok → alan adına bağlı posta teslim edilemez.
+
 ## 20 Ekim 2026 — depo denetimi sonucu
 
 Denetim tamamlandı; ayrıntılı rapor ve kanıt matrisi `docs/quality/live-deployment-gap-20261020.md` ile `docs/quality/` altındaki kalite kayıtlarında. Özet: içerik kapsamı tamamlanmış (22/22 çıktı, onay bekleyen 0, 1034/1034 test, tip kontrolü temiz). Üç sistemik boşluk açık: CI tip kontrolü çalıştırmıyordu (düzeltme #243'te), canlı sürüm #234'tür (main'in 6 PR gerisinde; 17 Ekim FEL.10.3.1 onayı canlıda etkisiz), ve FEL.10.4.1–FEL.10.9.1 çıktılarında A/B kapasitesi düzey başına 2'dir. Sıradaki en yüksek etkili iş: 10.4–10.9 vaka havuzlarının bileşen başına 30 ek görevle yazılması.
