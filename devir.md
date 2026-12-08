@@ -1,5 +1,9 @@
 # FOPOS — Güncel Devir Kaydı
 
+## 9 Aralık 2026 — `codespace-potential-capybara-…` dalı ölçüldü (gönderen: MCode)
+
+Bekleyen dal kararı artık ölçümle destekleniyor: dal 167 commit geride; kapasite sözleşmesi testi main'de geçiyor; yalnızca 2 dosyalık güven zinciri testi eksik ve main'in fikstürleriyle 5/5 geçiyor (seçici port mümkün). Silinmiş geçiş belgeleri ve 2024 müfredatı port edilmeyecek. Karar öğretmene aittir. Kayıt: `docs/quality/branch-triage-20261208.md`.
+
 ## 9 Aralık 2026 — FEL.10.4.1 ve FEL.10.6.1 havuz onayı (gönderen: MCode)
 
 Öğretmen havuz onayını verdi; `grade10PoolContentApproval` içine iki kayıt yazıldı (Aytekin YILMAZ, 2026-12-09) ve FEL.10.4.1 ile FEL.10.6.1 çıktılarının A/B kapasitesi 2'den 8'e çıktı. Kapı açılınca üç gerçek içerik hatası çıktı ve düzeltildi: 96 alıntı sadakati ihlali (10.4: 48, 10.6: 48 → 0), uygulama görevlerinin kanonik-bağlam kuralı ile havuz görevlerinin kendi durumunun karıştırılması (kural iki aileye ayrıldı, mutasyonla kanıtlandı) ve 40 → 160 ordinal kapasite beklentileri. Yerel ölçüm: 1006/1006 sözleşme, typecheck ve lint temiz, build başarılı. PR **#301** merge (`3691871`) → deploy başarılı → canlı ölçüm: 200 + 18/18 işaret + 2 onay işareti. Sıra: 10.5 → 10.7 → 10.8 → 10.9 havuzları; açık kalan dal kararı: `codespace-potential-capybara-…` (7 geçiş belgesi); açık kalan içerik maddesi: FEL.10.3.1 havuzunda 74 benzer tırnak deseni (onaylı içerik — ayrı inceleme gerekir). Ayrıntı: `docs/quality/grade10-pool-approval-20261208.md`.
