@@ -859,15 +859,16 @@ test('F7c: FEL.10.4.1 inceleme düzeltmeleri — doğruluk tanımı, klasik bilg
  assert.ok(skeptic.answer.includes('Örtük öncül') && skeptic.answer.includes('klasik tanımla çatışır'));
 });
 
-test('F8: FEL.10.4.1 — 10 varyant × 4 bileşen = 40 farklı soru ve anahtar; 41. kapasite hatası; düzey sıralaması ve bileşen ayrımı', () => {
+test('F8: FEL.10.4.1 — 40 varyant × 4 bileşen = 160 farklı soru ve anahtar; 161. kapasite hatası; düzey sıralaması ve bileşen ayrımı', () => {
+ // 9 Aralık 2026 onayıyla havuz üretime girdi: banka 10 şablon + 30 havuz görevi (bileşen başına 40).
  for (const level of ['understand', 'apply', 'analyze', 'evaluate', 'create']) {
   const texts = new Set(), answers = new Set();
-  for (let i = 0; i < 40; i++) { const q = philosophyEngine.generate(input41(i, { level })); texts.add(q.text); answers.add(q.answer); }
-  assert.equal(texts.size, 40, `${level}: 40 farklı soru kökü`);
-  assert.equal(answers.size, 40, `${level}: 40 farklı cevap anahtarı`);
+  for (let i = 0; i < 160; i++) { const q = philosophyEngine.generate(input41(i, { level })); texts.add(q.text); answers.add(q.answer); }
+  assert.equal(texts.size, 160, `${level}: 160 farklı soru kökü`);
+  assert.equal(answers.size, 160, `${level}: 160 farklı cevap anahtarı`);
   for (let v = 0; v < 10; v++) assert.equal(new Set([0, 1, 2, 3].map(c => philosophyEngine.generate(input41(v * 4 + c, { level })).text)).size, 4);
  }
- assert.throws(() => philosophyEngine.generate(input41(40)), /kapasite/);
+ assert.throws(() => philosophyEngine.generate(input41(160)), /kapasite/);
  for (let component = 0; component < 4; component++) {
   const firsts = new Set(['understand', 'apply', 'analyze', 'evaluate', 'create'].map(level => philosophyEngine.generate(input41(component, { level })).text));
   assert.equal(firsts.size, 5, `bileşen ${component}: her düzey kendi ilk görevini almalı`);
@@ -908,6 +909,8 @@ test('F10: Felsefe üreticisi kapsanan çıktıları doğru bildirir; kapsanmaya
 
 // ---- Felsefe: genel vaka testleri (yeni ünite = bu listeye bir satır) ----
 const caseModules = { 'FEL.10.5.1': ['philosophy-cases-10-5.ts', 'case1051'], 'FEL.10.6.1': ['philosophy-cases-10-6.ts', 'case1061'], 'FEL.10.7.1': ['philosophy-cases-10-7.ts', 'case1071'], 'FEL.10.8.1': ['philosophy-cases-10-8.ts', 'case1081'], 'FEL.10.9.1': ['philosophy-cases-10-9.ts', 'case1091'] };
+// Onaylı havuzu olan çıktının kapasitesi büyür: 10 şablon + 30 havuz görevi × 4 bileşen = 160 ordinal.
+const poolCapacity = { 'FEL.10.6.1': 160 };
 // Her vakanın ayırt edici ifadesi: başka bir ünitenin çıktısına sızmamalı.
 const caseMarkers = { 'FEL.10.3.1': /buz küpü/i, 'FEL.10.4.1': /binlerce kişi|haberi doğru bulan/i, 'FEL.10.5.1': /ahlak yasası/i, 'FEL.10.6.1': /oranları ve renk uyumu|soyut tablo/i, 'FEL.10.7.1': /kar fırtınası|dinlenme tesisi/i, 'FEL.10.8.1': /gökyüzünü izleyen|düzenli hareketi/i, 'FEL.10.9.1': /bilim şenliği|dolunayda/i };
 for (const [code, [file, exportName]] of Object.entries(caseModules)) {
@@ -947,18 +950,19 @@ for (const [code, [file, exportName]] of Object.entries(caseModules)) {
   }
  });
 
- test(`G ${code}: 40 farklı soru ve anahtar, 41. kapasite hatası, düzey sıralaması, bileşenler farklı`, () => {
+ test(`G ${code}: kapasite sınırına kadar farklı soru ve anahtar, sonrasında kapasite hatası, düzey sıralaması, bileşenler farklı`, () => {
+  const capacity = poolCapacity[code] ?? 40;
   for (const level of levelsAll) {
    const texts = new Set(), answers = new Set();
-   for (let i = 0; i < 40; i++) {
+   for (let i = 0; i < capacity; i++) {
     const q = philosophyEngine.generate(gin(i, { level }));
     assert.ok(!/undefined|\[object|NaN/.test(q.text + q.answer + q.criterion + q.passage), `${level}/${i}`);
     texts.add(q.text); answers.add(q.answer);
    }
-   assert.equal(texts.size, 40); assert.equal(answers.size, 40);
+   assert.equal(texts.size, capacity); assert.equal(answers.size, capacity);
    for (let v = 0; v < 10; v++) assert.equal(new Set([0, 1, 2, 3].map(c => philosophyEngine.generate(gin(v * 4 + c, { level })).text)).size, 4);
   }
-  assert.throws(() => philosophyEngine.generate(gin(40)), /kapasite/);
+  assert.throws(() => philosophyEngine.generate(gin(capacity)), /kapasite/);
   for (let component = 0; component < 4; component++) assert.equal(new Set(levelsAll.map(level => philosophyEngine.generate(gin(component, { level })).text)).size, 5);
  });
 

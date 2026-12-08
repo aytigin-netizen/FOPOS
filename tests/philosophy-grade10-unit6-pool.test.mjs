@@ -64,6 +64,29 @@ test('FEL.10.6.1 havuzu: düşünür adı, program cümlesi ve bilimsel bulgu id
   }
 });
 
+// Uygulama görevleri kendi malzemesini kökte taşır: ya "uygula/ayır" kalıbıyla kendi durumunu yazar
+// (kalıptan sonra en az iki içerik kelimesi), ya da metne açıkça atıf yapar. Kural boş bir güvence değildir:
+// görevin durumu silinirse kural kırılır (mutasyonla sınandı).
+const APPLY_VERB = /uygulay[ıi]n[ıi]z|ayır[ıi]n[ıi]z/u;
+const APPLY_FILLER = /^(kavram(larını)?|problem(leri)?|ölçüt(ü|ünü)?|görüş(ü|ünü)?|sonucunu|sorunu|şu|bu|ve|ile|için|olarak|şöyle|neye|örneğe|durum(da|uma)?|metindeki|uygulayınız|ayırınız|şeklinde|nasıl|ne|veya)$/u;
+const contentWords = (text) => text.split(/\s+/).map((w) => w.replace(/[.,;:?!“”"()’]/gu, '').toLocaleLowerCase('tr')).filter((w) => w.length >= 5 && !APPLY_FILLER.test(w));
+function carriesMaterial(stem) {
+  const idx = stem.search(APPLY_VERB);
+  if (idx >= 0) {
+    const after = stem.slice(idx);
+    const colon = after.indexOf(':');
+    if (colon >= 0 && contentWords(after.slice(colon + 1)).length >= 2) return true;
+    return contentWords(stem.slice(Math.max(0, idx - 80), idx)).length >= 2;
+  }
+  return /Metindeki/u.test(stem) || /“[^”]{25,}”/u.test(stem);
+}
+
+test('FEL.10.6.1 havuzu: uygulama görevlerinde uygulanan malzeme kökte kendi içinde verilir', () => {
+  for (const task of grade10Unit61Pool.flat().filter((t) => t.level === 'apply')) {
+    assert.ok(carriesMaterial(task.stem), `uygulama görevi malzemesini kökte vermiyor: ${task.stem.slice(0, 60)}`);
+  }
+});
+
 test('FEL.10.6.1 havuzu: değerlendirme görevleri gerekçeli alternatif yanıtı kabul eder', () => {
   for (const task of grade10Unit61Pool.flat().filter((task) => task.level === 'evaluate')) {
     assert.match(task.key, /alternatif yanıtlar kabul edilir|eşdeğer yanıtlar kabul edilir|Her iki yanıt da gerekçeliyse kabul edilir|Gerekçeli değerlendirmeler kabul edilir/, task.stem);
@@ -99,28 +122,41 @@ test('FEL.10.6.1 havuzu: TYMM izi dengelidir — dört eğilim, beş değer, iki
   }
 });
 
-test('FEL.10.6.1 havuzu: onay kapısı kapalı — üretim kapasitesi 2, havuz görevleri üretilmiyor', () => {
-  assert.equal(philosophyPoolApproved(CODE), false);
-  assert.equal(philosophyCaseCapacity(CODE), 2);
-  assert.equal(production.variantPoolFor([CODE]), 2);
-  for (const level of LEVELS) for (let ordinal = 0; ordinal < 40; ordinal++) {
-    assert.equal(isPoolStem(production.generate(input(ordinal, level)).text), false, `${level} ordinal ${ordinal}`);
-  }
+test('FEL.10.6.1 havuzu: 9 Aralık 2026 öğretmen onayıyla açık — kapasite 8, havuz görevleri üretilir', () => {
+  assert.deepEqual(grade10PoolContentApproval[CODE], { approvedBy: 'Aytekin YILMAZ', approvedAt: '2026-12-09' });
+  assert.equal(philosophyPoolApproved(CODE), true);
+  assert.equal(philosophyCaseCapacity(CODE), 8);
+  assert.equal(production.variantPoolFor([CODE]), 8);
+  let seen = 0;
+  for (const level of LEVELS) for (let ordinal = 0; ordinal < 160; ordinal++) if (isPoolStem(production.generate(input(ordinal, level)).text)) seen++;
+  assert.ok(seen > 0, 'onaylı havuzun görevleri üretimde görünmeli');
 });
 
-test('FEL.10.6.1 havuzu: onay kaydı eklendiğinde kapı açılır ve kapasite 8 olur', () => {
-  grade10PoolContentApproval[CODE] = { approvedBy: 'TEST', approvedAt: '2026-12-08' };
+test('FEL.10.6.1 havuzu: onay kaydı kaldırılırsa kapı kapanır (kapı bozulmamış)', () => {
+  const saved = grade10PoolContentApproval[CODE];
+  delete grade10PoolContentApproval[CODE];
   try {
-    assert.equal(philosophyPoolApproved(CODE), true);
-    assert.equal(philosophyCaseCapacity(CODE), 8);
-    assert.equal(production.variantPoolFor([CODE]), 8);
-    let seen = 0;
-    for (const level of LEVELS) for (let ordinal = 0; ordinal < 160; ordinal++) if (isPoolStem(production.generate(input(ordinal, level)).text)) seen++;
-    assert.ok(seen > 0, 'onaylı havuzun görevleri üretimde görünmeli');
+    assert.equal(philosophyPoolApproved(CODE), false);
+    assert.equal(philosophyCaseCapacity(CODE), 2);
+    assert.equal(production.variantPoolFor([CODE]), 2);
+    for (const level of LEVELS) for (let ordinal = 0; ordinal < 40; ordinal++) {
+      assert.equal(isPoolStem(production.generate(input(ordinal, level)).text), false, `${level} ordinal ${ordinal}`);
+    }
   } finally {
-    delete grade10PoolContentApproval[CODE];
+    grade10PoolContentApproval[CODE] = saved;
   }
-  assert.equal(philosophyPoolApproved(CODE), false);
+  assert.equal(philosophyPoolApproved(CODE), true);
+});
+
+test('FEL.10.6.1 havuzu: onay kaydı geri konunca kapı yeniden açılır (kayıt kalıcıdır)', () => {
+  const saved = grade10PoolContentApproval[CODE];
+  delete grade10PoolContentApproval[CODE];
+  try {
+    assert.equal(production.variantPoolFor([CODE]), 2);
+  } finally {
+    grade10PoolContentApproval[CODE] = saved;
+  }
+  assert.equal(production.variantPoolFor([CODE]), 8);
 });
 
 test('FEL.10.6.1 havuzu: inceleme aracı onay bekleyen havuzu öğretmene gösterir', () => {
