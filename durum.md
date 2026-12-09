@@ -1,5 +1,9 @@
 # FOPOS — Güncel düzeltme durumu
 
+## 9 Aralık 2026 — FEL.10.5.1 vaka inceleme paketi hazırlandı (gönderen: MCode)
+
+P2 sırasının üçüncü adımı için FEL.10.5.1 (ahlak felsefesi) vaka inceleme paketi yazıldı: `docs/quality/grade10-case-review-10-5-20261209.md`. Ölçümler: vaka dosyası `philosophy-cases-10-5.ts` başlığındaki "öğretmen incelemesi bekliyor" notu **küçük harflidir** ve sözleşme testi yalnız büyük harfli "ÖĞRETMEN İNCELEMESİ BEKLİYOR" dizisini taradığı için onu **yakalamaz** — yani testin yeşili burada incelemenin yapıldığı anlamına gelmez; `grade10CaseContentApproval` içinde FEL.10.5.1 kaydı yoktur. Müfredat bağı F10_U5 içerik çerçevesiyle karşılaştırıldı: vakanın iki problemi (evrensel ahlak yasasının imkânı, özgürlük) birebir çerçeveyle örtüşüyor; erdem/kuram ayrıntısı kapsam dışı. Öğrenci sesi alanları (`claim`, `objection`, `thirdVoice.claim`, `conclusionQuote`) bağlamda birebir doğrulandı; kalan 15 tırnaklı ifade analist ölçütleridir ve onaylı 10.4 (8)/10.6 (13) kalıbıyla tutarlıdır. Karar öğretmene aittir; onay gelirse kayıt yazılır, başlık notu onay notuyla değiştirilir ve havuz taslağına geçilir.
+
 ## 9 Aralık 2026 — eksik güven zinciri testi port edildi, kod uzayı dalı kapatılacak (gönderen: MCode)
 
 Karar: `codespace-potential-capybara-…` dalından yalnız **eksik güven zinciri testi** (2 dosya: `tests/trust-chain-closure.test.mjs` + matris fikstürü) port edildi; main'in güncel fikstürleriyle **5/5 geçiyor** ve `package.json` → `test:contracts` satırına eklendi. Port edilmeyenler bilinçli: main'den #167 ile silinmiş 11 geçiş belgesi ve **2024 müfredatı** dosyaları (AGENTS.md'ye aykırı). Dal merge sonrası **kapatıldı** (silme 204); uç commit `214f33f` ve `23abf3f` kayıtta. Kayıt: `docs/quality/branch-triage-20261208.md`.
