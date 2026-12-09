@@ -1,5 +1,9 @@
 # FOPOS — Güncel düzeltme durumu
 
+## 9 Aralık 2026 — FEL.10.5.1 vaka onayı kayda geçti, inceleme-notu kör noktası kapatıldı (gönderen: MCode)
+
+Öğretmen 9 Aralık 2026'da FEL.10.5.1 (ahlak felsefesi) vaka içeriğini onayladı; kayıt `grade10CaseContentApproval` içine yazıldı (Aytekin YILMAZ, 2026-12-09) ve `philosophy-cases-10-5.ts` başlığındaki "öğretmen incelemesi bekliyor" notu onay notuyla değiştirildi. Sözleşme üç kaydı denetliyor; inceleme paketinde kaydedilen kör nokta da kapatıldı: not taraması büyük/küçük harf duyarsız yapıldı, tüm vaka dosyalarında bekleyen not kalmadığı doğrulandı. Vaka onayı havuz kapısını açmaz: A/B kapasitesi 2'de kalır. Sıradaki adım FEL.10.5.1 havuz taslağı (4 bileşen × 30 özgün görev). Kayıt: `docs/quality/grade10-case-approval-10-5-20261209.md`.
+
 ## 9 Aralık 2026 — FEL.10.5.1 vaka inceleme paketi hazırlandı (gönderen: MCode)
 
 P2 sırasının üçüncü adımı için FEL.10.5.1 (ahlak felsefesi) vaka inceleme paketi yazıldı: `docs/quality/grade10-case-review-10-5-20261209.md`. Ölçümler: vaka dosyası `philosophy-cases-10-5.ts` başlığındaki "öğretmen incelemesi bekliyor" notu **küçük harflidir** ve sözleşme testi yalnız büyük harfli "ÖĞRETMEN İNCELEMESİ BEKLİYOR" dizisini taradığı için onu **yakalamaz** — yani testin yeşili burada incelemenin yapıldığı anlamına gelmez; `grade10CaseContentApproval` içinde FEL.10.5.1 kaydı yoktur. Müfredat bağı F10_U5 içerik çerçevesiyle karşılaştırıldı: vakanın iki problemi (evrensel ahlak yasasının imkânı, özgürlük) birebir çerçeveyle örtüşüyor; erdem/kuram ayrıntısı kapsam dışı. Öğrenci sesi alanları (`claim`, `objection`, `thirdVoice.claim`, `conclusionQuote`) bağlamda birebir doğrulandı; kalan 15 tırnaklı ifade analist ölçütleridir ve onaylı 10.4 (8)/10.6 (13) kalıbıyla tutarlıdır. Karar öğretmene aittir; onay gelirse kayıt yazılır, başlık notu onay notuyla değiştirilir ve havuz taslağına geçilir.

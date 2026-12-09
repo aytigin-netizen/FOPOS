@@ -1,7 +1,8 @@
 import type { PhilosophyCase } from './philosophy-exam-case.ts';
 
 // FEL.10.5.1 — Ahlak felsefesi. Özgün vaka: evrensel ahlak yasasının imkânı (ortak yargı ↔ toplumsal alışkanlık)
-// ve özgürlük–sorumluluk (üçüncü ses). Düşünür adı ve alıntı yok; öğretmen incelemesi bekliyor.
+// ve özgürlük–sorumluluk (üçüncü ses). Düşünür adı ve alıntı yok.
+// Vaka onayı: 9 Aralık 2026 — kayıt grade10CaseContentApproval içindedir.
 // Kapsam notu: erdem, kötü ve vicdan kavramları ile ahlak kuramlarının ayrıntısı bu vakanın dışındadır.
 const causal = 'Yalanın her toplumda kötü sayılması, toplumlardan bağımsız bir ahlak yasasının bulunabileceğini düşündürür; bu yasa, farklı toplumlardaki ortak yargıyı açıklar.';
 const sharedNeed = 'Toplumlar birlikte yaşamanın güven gerektirdiğini deneyimlediği için benzer kurallara varmış olabilir; bu durumda ortak yargı toplumlardan bağımsız bir yasanın değil, ortak bir ihtiyacın ürünüdür.';
