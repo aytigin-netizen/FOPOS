@@ -10,12 +10,14 @@ const unitCodeFor = (outcomeCode) => {
   return `F${grade}_U${unit}`;
 };
 
-// 8 Aralık 2026: FEL.10.4.1 ve FEL.10.6.1 vakaları incelendi ve onaylandı. Vaka onayı, görev havuzu
-// onayından ayrı bir kayıttır: grade10PoolContentApproval havuzu açar, bu harita vaka metnini onaylar.
-test('vaka onay kaydı FEL.10.4.1 ve FEL.10.6.1 için yazılıdır', () => {
+// 8 Aralık 2026: FEL.10.4.1 ve FEL.10.6.1 vakaları; 9 Aralık 2026: FEL.10.5.1 vakası incelendi ve
+// onaylandı. Vaka onayı, görev havuzu onayından ayrı bir kayıttır: grade10PoolContentApproval havuzu
+// açar, bu harita vaka metnini onaylar.
+test('vaka onay kaydı FEL.10.4.1, FEL.10.5.1 ve FEL.10.6.1 için yazılıdır', () => {
   assert.deepEqual(grade10CaseContentApproval['FEL.10.4.1'], { approvedBy: 'Aytekin YILMAZ', approvedAt: '2026-12-08' });
+  assert.deepEqual(grade10CaseContentApproval['FEL.10.5.1'], { approvedBy: 'Aytekin YILMAZ', approvedAt: '2026-12-09' });
   assert.deepEqual(grade10CaseContentApproval['FEL.10.6.1'], { approvedBy: 'Aytekin YILMAZ', approvedAt: '2026-12-08' });
-  assert.deepEqual(Object.keys(grade10CaseContentApproval).sort(), ['FEL.10.4.1', 'FEL.10.6.1']);
+  assert.deepEqual(Object.keys(grade10CaseContentApproval).sort(), ['FEL.10.4.1', 'FEL.10.5.1', 'FEL.10.6.1']);
 });
 
 test('onaylanan her vaka üretimde kapsanır ve içerik üretir', () => {
@@ -28,10 +30,10 @@ test('onaylanan her vaka üretimde kapsanır ve içerik üretir', () => {
   }
 });
 
-test('hiçbir vaka dosyası "ÖĞRETMEN İNCELEMESİ BEKLİYOR" notu taşımaz', () => {
+test('hiçbir vaka dosyası "öğretmen incelemesi bekliyor" notu taşımaz', () => {
   const dir = new URL('../app/modules/exam-builder/', import.meta.url);
   const files = readdirSync(dir).filter((name) => /^philosophy-cases-.*\.ts$/.test(name));
-  const pending = files.filter((name) => readFileSync(new URL(name, dir), 'utf8').includes('ÖĞRETMEN İNCELEMESİ BEKLİYOR'));
+  const pending = files.filter((name) => /öğretmen incelemesi bekliyor/i.test(readFileSync(new URL(name, dir), 'utf8')));
   assert.deepEqual(pending, [], 'İnceleme bekleyen vaka notu kalmamalı; her vaka onay kaydına bağlanmalı');
 });
 

@@ -76,8 +76,11 @@ export const grade10PoolContentApproval: Readonly<Record<string, { approvedBy: s
 // görevleri ise yukarıdaki kapıya tabidir. İkisi birbirinin yerine geçmez; ikisi de açıkça onaylanır.
 // 8 Aralık 2026: FEL.10.4.1 (bilgi felsefesi) ve FEL.10.6.1 (estetik ve sanat felsefesi) vakaları,
 // dosya başındaki "ÖĞRETMEN İNCELEMESİ BEKLİYOR" notuyla birlikte incelendi ve onaylandı.
+// 9 Aralık 2026: FEL.10.5.1 (ahlak felsefesi) vakası, inceleme paketi (docs/quality/
+// grade10-case-review-10-5-20261209.md) üzerinden incelendi ve onaylandı.
 export const grade10CaseContentApproval: Readonly<Record<string, { approvedBy: string; approvedAt: string }>> = {
   'FEL.10.4.1': { approvedBy: 'Aytekin YILMAZ', approvedAt: '2026-12-08' },
+  'FEL.10.5.1': { approvedBy: 'Aytekin YILMAZ', approvedAt: '2026-12-09' },
   'FEL.10.6.1': { approvedBy: 'Aytekin YILMAZ', approvedAt: '2026-12-08' },
 };
 // Mevcut görevlerin düzeyleri ve konumları korunur; ortak metinde iki etki yönü açıklaştırılır; havuz görevleri sona eklenir.
