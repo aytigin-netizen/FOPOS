@@ -1,5 +1,9 @@
 # FOPOS — Güncel Devir Kaydı
 
+## 9 Aralık 2026 — FEL.10.5.1 havuz taslağı hazır (gönderen: MCode)
+
+P2'nin üçüncü ünite adımı tamamlandı: FEL.10.5.1 için 4 bileşen × 30 özgün görev (120 görev) yazıldı, vakaya bağlandı (case1051.pool), TYMM izi eklendi, 10 sözleşme testi yeşil (toplam 1021/1021); typecheck/lint/build temiz, yuva envanteri değişmedi. PR taslak olarak açıldı; öğretmen havuz onayından sonra grade10PoolContentApproval kaydı eklenir, kapasite 2→8 olur, merge + deploy + canlı ölçüm yapılır. Sıra: ~~10.4~~ → ~~10.6~~ → **10.5** → 10.7 → 10.8 → 10.9 → (10.1.1 / 10.2.1 / 10.2.2 jenerik yuvalar). Açık madde: FEL.10.3.1 havuzundaki 74 benzer tırnak deseni.
+
 ## 9 Aralık 2026 — FEL.10.5.1 vaka onayı tamam (gönderen: MCode)
 
 Öğretmen onayı `grade10CaseContentApproval` içine yazıldı (Aytekin YILMAZ, 2026-12-09); `philosophy-cases-10-5.ts` başlık notu onay notuyla değiştirildi; sözleşme testi üç kaydı denetliyor ve not taraması artık harf duyarsız (inceleme paketindeki kör nokta kapatıldı). Vaka onayı havuzu açmaz; A/B kapasitesi 2'de kalır. Sıradaki adım: FEL.10.5.1 havuz taslağı (4 bileşen × 30 özgün görev, TYMM izli; PR #301 kuralları: birebir alıntı, havuz-bağlam sözleşmesi, ordinal kapasite). Sonra 10.7 → 10.8 → 10.9 → jenerik yuvalar. Açık madde: FEL.10.3.1 havuzundaki 74 benzer tırnak deseni.

@@ -1,4 +1,5 @@
 import type { PhilosophyCase } from './philosophy-exam-case.ts';
+import { grade10Unit51Pool } from './philosophy-grade10-unit5-pool-2026.ts';
 
 // FEL.10.5.1 — Ahlak felsefesi. Özgün vaka: evrensel ahlak yasasının imkânı (ortak yargı ↔ toplumsal alışkanlık)
 // ve özgürlük–sorumluluk (üçüncü ses). Düşünür adı ve alıntı yok.
@@ -11,6 +12,7 @@ const hiddenPremise = 'Gizli öncül: Bir yargının her toplumda paylaşılmas�
 const opposing = 'Arkadaşın görüşü (ahlakı toplumsal alışkanlığa bağlayan görüş): Neyin iyi sayılacağını her toplum kendi alışkanlıklarıyla belirler; bu yüzden toplumlardan bağımsız bir yasa yoktur. Gerekçesi: ahlaki görüşlerin toplumdan topluma değişmesi; ancak bu değişimin somut örnekleri metinde gösterilmemiştir. Öğrencinin görüşü ise gerekçesini yargının her toplumda paylaşılmasından alır; ikisinin dayandığı varsayımlar farklıdır.';
 
 export const case1051: PhilosophyCase = {
+  pool: grade10Unit51Pool,
   context: 'Sınıfta yalan söylemenin ahlaki durumu tartışılır. Bir öğrenci şöyle der: “Dünyanın her yerinde yalan söylemek kötü sayılır; demek ki herkes için geçerli, değişmeyen bir ahlak yasası vardır.” Sınıf arkadaşı karşı çıkar: “Bir yargının birçok toplumda paylaşılması onu evrensel yapmaz; her toplum iyiyi ve kötüyü kendi alışkanlıklarıyla belirler. Ahlaki görüşler toplumdan topluma değiştiğine göre evrensel bir ahlak yasası yoktur.” Üçüncü bir öğrenci ise şunu söyler: “Yaptıklarımız yetiştiğimiz koşullar tarafından belirlendiğine göre, kimseyi yaptığı için sorumlu tutamayız.” Öğretmen, evrensel bir ahlak yasasının mümkün olup olmadığı sorusu ile insanın davranışlarında özgür olup olmadığı sorusunun ayrı felsefi problemler olduğunu belirtir.',
   concepts: 'ahlak, etik, iyi, evrensel ahlak yasası, özgürlük, sorumluluk',
   roles: ['concept', 'problem', 'evaluate', 'inspect'],
