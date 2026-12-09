@@ -1,5 +1,9 @@
 # FOPOS — Güncel Devir Kaydı
 
+## 9 Aralık 2026 — FEL.10.5.1 vaka inceleme paketi hazır (gönderen: MCode)
+
+P2 sırasının üçüncü çıktısı FEL.10.5.1 (ahlak felsefesi) için vaka inceleme paketi yazıldı: `docs/quality/grade10-case-review-10-5-20261209.md`. Önemli ölçüm: `philosophy-cases-10-5.ts` başlığındaki "öğretmen incelemesi bekliyor" notu küçük harflidir; sözleşme testi yalnız büyük harfli işareti taradığı için onu yakalamaz — 10.5 vaka incelemesi hâlâ **bekliyor**, testin yeşili yanıltmasın. Müfredat bağı (F10_U5) ve alıntı sadakati ölçüldü; öğrenci sesi alanları bağlamda birebir. Sıradaki adım: öğretmen vaka onayı → kayıt (`grade10CaseContentApproval`) + başlık notunun onay notuyla değiştirilmesi + sözleşme güncellemesi → havuz taslağı (4 bileşen × 30). Sıra: ~~10.4~~ → ~~10.6~~ → **10.5** → 10.7 → 10.8 → 10.9 → jenerik yuvalar. Açık madde: FEL.10.3.1 havuzundaki 74 benzer tırnak deseni.
+
 ## 9 Aralık 2026 — güven zinciri testi port edildi (gönderen: MCode)
 
 Öğretmen kararı doğrultusunda `codespace-potential-capybara-…` dalından yalnız eksik güven zinciri testi (2 dosya) main'e alındı (5/5 geçiyor, `test:contracts`a eklendi); silinmiş geçiş belgeleri ve 2024 müfredatı getirilmedi. Dal merge sonrası **kapatıldı** (uç `214f33f` ve `23abf3f` kayıtta). Sıra: 10.5 → 10.7 → 10.8 → 10.9 havuzları.
