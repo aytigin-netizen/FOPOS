@@ -1081,14 +1081,14 @@ test('G FEL.10.9.1: bilim felsefesi vakası — kapsam notu, üç ses de yük ta
  const third = all.find(q => q.text.includes('üçüncü öğrencinin sözünü öncül ve sonuç'));
  assert.ok(third && third.answer.includes('Örtük öncül') && third.answer.includes('sonuç çıkmaz'), 'Mert’in sözü örtük öncülle sınanmalı');
  const jump = all.find(q => q.text.includes('gözlemin kuram yüklü olduğunu söyleyerek'));
- assert.ok(jump && jump.answer.includes('“gözlem sınama işi göremez” aynı şey değildir'), 'Lale’nin geçişi sorulmalı');
+ assert.ok(jump && jump.answer.includes('gözlem sınama işi göremez demek aynı şey değildir'), 'Lale’nin geçişi sorulmalı');
  const astro = all.find(q => q.text.includes('astroloji topluluğunun kendi ortak çerçevesi'));
  assert.ok(astro && astro.answer.includes('Yanıt 1') && astro.answer.includes('Yanıt 2') && astro.answer.includes('Her iki yanıt da gerekçeliyse kabul edilir'), 'çerçeve görevi tek bir sonucu dayatmamalı');
  assert.ok(!all.some(q => q.text.includes('gerekçelerinden hangisinin metinde daha açık')), 'geçersiz kılınan görev çıktıda kalmamalı');
  assert.ok(!all.some(q => q.text.includes('yeni bir felsefi soru yazınız ve bu soruya iki olası yanıt')), 'geçersiz kılınan problem görevi çıktıda kalmamalı');
  assert.ok(all.some(q => q.answer.includes('yük iki yönde de gerekçe sunmaktır')), 'itiraz değerlendirmesi yükü tek tarafa yüklememeli');
  const defn = all.find(q => q.answer.includes('Tanım sınaması:'));
- assert.ok(defn.text.includes('Bilim, gözlemle sınanabilen bilgidir.') && defn.answer.includes('bilimi “bilim topluluğunun kabul ettiği bilgi” sayan bir tanım da sonucu önceden kurar'), 'tanım sınaması iki yönde de çalışmalı');
+ assert.ok(defn.text.includes('Bilim, gözlemle sınanabilen bilgidir.') && defn.answer.includes('bilimi bilim topluluğunun kabul ettiği bilgi sayan bir tanım da sonucu önceden kurar'), 'tanım sınaması iki yönde de çalışmalı');
 });
 
 // ---- Ortak metin: aynı metne bağlı sorular için metin kâğıda bir kez basılır ----

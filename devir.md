@@ -1,5 +1,13 @@
 # FOPOS — Güncel Devir Kaydı
 
+## 11 Aralık 2026 — FEL.10.8.1 / 10.9.1 vaka onayları tamam; Psikoloji/Mantık paketi 1. adım yapıldı (gönderen: Vibe)
+
+Öğretmen 10.8.1 (din felsefesi) ve 10.9.1 (bilim felsefesi) vakalarını onayladı; kayıtlar `grade10CaseContentApproval` içine yazıldı (Aytekin YILMAZ, 2026-12-11) ve sözleşme kayıt listesi altı vakaya güncellendi. Onay öncesi öğretmen kararıyla: 10.8'in birebir olmayan kesiti birebir yapıldı; 10.9'da iki analist ifadesi tırnaksız yazıldı ve `answer` listesinden "yasa" çıkarıldı (kapsam notu korundu). **Vaka onayı havuz kapısını açmaz:** A/B kapasitesi 2'de kalır. Sıradaki içerik adımı: 10.8.1 / 10.9.1 havuz taslakları (4 bileşen × 30 görev, PR #301 kuralları) → havuz onayı → merge + deploy + canlı ölçüm. P2 sırasında geriye jenerik yuvalar (FEL.10.1.1 / 10.2.1 / 10.2.2) kaldı.
+
+Psikoloji/Mantık: Seçenek B'ye karar verildi; 1. adım (çalışma zamanı paketi) tamamlandı — `src/curriculum-packages/psychology-2026.ts` + `logic-2026.ts`, sınıfsız kaynaktan 10/11/12 fan-out (`PSK.1.1` → `PSK.10.1.1`), 4 testlik sözleşme `tests/psychology-logic-runtime-packages.test.mjs`. **Kapı kapalı:** bayrak false, loader/adapter değişmedi. Kalan adımlar (aktivasyon kararıyla tek PR'da): alan adaptörü + loader/registry kaydı → üretim içerik adaptörü (sosyoloji motoru biçemi; içerik yazımı öğretmen incelemesine tabi) → bayrak açma + kilit testini açma → canlı ölçüm. Karar belgesi §6: `docs/quality/psychology-logic-runtime-package-decision-20261210.md`.
+
+Yerel ölçüm: typecheck 0 · lint 0 hata (9 uyarı) · sözleşme 1058/1058 (contractBaseline 1058) · build başarılı. Açık maddeler: FEL.10.3.1 havuzundaki 74 benzer tırnak deseni; `foposophos.com` MX kaydı (isteğe bağlı).
+
 ## 10 Aralık 2026 — FEL.10.7.1 havuz taslağı hazır (gönderen: MCode)
 
 FEL.10.7.1 görev havuzu taslağı yazıldı: 120 özgün görev (4 bileşen × 30, düzey başına 6), TYMM izli, vakaya bağlı; 11 testlik sözleşmesi `tests/philosophy-grade10-unit7-pool.test.mjs` ile korunuyor. **Kapı kapalı** — havuz onayı (`grade10PoolContentApproval`) olmadan üretime girmez, A/B kapasitesi 2 de kalır. Sıradaki adım: öğretmen havuz onayı → kayıt + sözleşme güncellemesi → merge + deploy + canlı ölçüm (kapasite 2 → 8). Sonra 10.8 → 10.9 → jenerik yuvalar (FEL.10.1.1 / 10.2.1 / 10.2.2). Paralel iş: Psikoloji/Mantık kaynak tablo parite sözleşmesi eklendi; çalışma zamanı paketi ve aktivasyon kapsam dışı (kapı kapalı). Açık madde: FEL.10.3.1 havuzundaki 74 benzer tırnak deseni; foposophos.com MX kaydı.

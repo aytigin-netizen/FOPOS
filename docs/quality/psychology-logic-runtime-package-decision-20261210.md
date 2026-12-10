@@ -108,3 +108,27 @@ gerekir; C'de kalınırsa yıllık plan katmanı tek başına çalışmaya devam
   `package-loader.ts` **değiştirilmedi**. Aktivasyon yönünde hiçbir kod yolu açılmadı.
 
 Yerel: 10 Aralık 2026 · gönderen: MCode
+
+## 6. 11 Aralık 2026 güncellemesi — 1. adım yapıldı (kapı kapalı)
+
+Öğretmen kararıyla Seçenek B'ye geçildi; bu turda **yalnız 1. adım** (çalışma zamanı paketi)
+yapıldı, 2–5. adımlar sonraki tura bırakıldı:
+
+- `src/curriculum-packages/psychology-2026.ts` ve `logic-2026.ts` yazıldı. Üniteler, yıllık plan
+  katmanındaki mekanizmayla aynı kuralı izleyerek sınıfsız kaynak ünitelerini
+  (`app/modules/annual-plan/*-annual-source-2026.json`) 10/11/12 için sınıf damgalı kopyalara
+  türer: `PSK.1.1` → `PSK.10.1.1` biçimi (SOS.11.1.1 konvansiyonuyla uyumlu). Kopyalar tek
+  kaynaktan gelir; elle bakım gerektirmez.
+- Koruyan sözleşme: `tests/psychology-logic-runtime-packages.test.mjs` (4 test) —
+  `validateCurriculumPackage` geçişi, fan-out türetiminin kaynak JSON'la birebir paritesi,
+  manifest `grades` özetlerinin kaynak toplamlarıyla tutarlılığı, aktivasyon kapısının kapalı
+  kalması. `package.json` → `test:contracts` listesine eklendi.
+- **Kapı kapalı kaldı:** `runtimePackageAvailable` **false**; `package-loader.ts`
+  **değiştirilmedi**; domain adapter kaydı **yapılmadı**;
+  `tests/curriculum-2026-only-sources.test.mjs` kilidi bozulmadı (paketler `loadPackage`
+  üzerinden erişilemez, yalnız kendi sözleşme testiyle doğrudan doğrulanır).
+- Kalan adımlar (tek PR'da, aktivasyon kararıyla): 2. alan adaptörü + loader/registry kaydı →
+  3. üretim içerik adaptörü (sınav + ders içi; sosyoloji motoru biçemi) → 4. bayrak açma +
+  kilit testini açma → 5. canlı ölçüm.
+
+Yerel: 11 Aralık 2026 · gönderen: Vibe
