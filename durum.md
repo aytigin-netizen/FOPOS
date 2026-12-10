@@ -218,3 +218,28 @@ envanter betiği hatasıydı; üretimdeki 160 yuvanın **0'ı** jenerik. Bekleye
 notu resmî kayıt değil, kapı kapalı); Psikoloji/Mantık çalışma zamanı paket şekli kararı
 (belge: `docs/quality/psychology-logic-runtime-package-decision-20261210.md`); 10.8/10.9 havuz
 taslakları; `foposophos.com` MX kaydı (panelden eklenmeli).
+
+## 10 Aralık 2026 19:13 — deploy koşusu yanlış kırmızı: yayılma yarışı ölçüldü, kapı düzeltildi
+
+**Ölçülen olay.** Deploy koşusu #60 (run `48625459657`, job `149434838303`) dağıtımı başarıyla yaptı:
+varlıklar 19:13:38'de yüklendi, sürüm `59ea5466-8ee3-4f00-a732-5bf1cff1848a` 19:13:41'de üretildi ve
+"canlı sürüm doğrulandı" adımı 19:13:42'de **1. denemede** geçti. Buna rağmen 19:13:47'deki işaret
+kontrolü **9 işaret eksik** buldu (51 JS parçası, 6 erişilemeyen aday) → koşu kırmızı.
+
+**Kök neden (ölçüm, tahmin değil).** CI'ın ulaşamadığı 6 adres, yeni derlemenin değil **önceki**
+derlemenin parça adresleriydi (`assets/ExamBuilder-DsqG1NZL.js`; aynı adres 19:23'te ölçüldü → 404).
+Yani yeni derleme canlıydı, ama kenar önbelleği **eski `index.html`**'i sunuyordu; doğrulama betiği
+6 parçayı indiremedi ve yeni içerik hiç görünmedi. Aynı commit 19:23:09 UTC'de yerelde **21/21** geçti
+(58 parça, 0 erişilemeyen, çıkış 0); `foposophos.com` ve `www.foposophos.com` → 200.
+
+**Düzeltme (kalıcı).** "Verify live deployment" adımı artık sürüm doğrulama adımıyla **aynı sınırlı
+deneme döngüsüne** sahip: 12 deneme × 10 sn; işaretler bulununca yeşil, denemeler tükenince
+`::error::` + `exit 1`. Kapı zayıflatılmadı, ölçüm penceresi düzeltildi.
+Koruyan sözleşme: `tests/deploy-live-marker-retry.test.mjs` (4 test) — mutasyonla kanıtlandı
+(döngü kaldırıldı → 1 test; `exit 1` kaldırıldı → 2 test; betik çağrısı kaldırıldı → 2 test kırıldı).
+Sürüm temeli: contractBaseline 1050 → **1054**, acceptedMainCommit → `5fec2be`.
+Belge: `docs/quality/deploy-live-marker-propagation-20261210.md`.
+
+**FEL.10.7.1 havuz onayının canlı ölçümü** kayda geçti:
+`docs/quality/grade10-pool-approval-10-7-20261210.md` (21/21 işaret VAR; onay işareti
+"Aytekin YILMAZ" + 2026-12-10 canlıda).
