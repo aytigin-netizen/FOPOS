@@ -164,3 +164,25 @@ Not silinmedi; paketlerde kararın öğretmene ait olduğu açıkça yazıldı.
 (b) Psikoloji/Mantık paket şekli kararı (A: sınıfsız çekirdek tipi, B: fan-out paketi, C: ertele —
 öneri B'ye gider); (c) `foposophos.com` MX kaydı — panelden eklenmeli (API erişimi yok); (d)
 10.8/10.9 havuz taslakları (onaydan sonra).
+
+## 10 Aralık 2026 19:13 — deploy kapısındaki yayılma yarışı (ölçüldü, düzeltildi)
+
+**7. Yanlış kırmızı deploy koşusunun kök nedeni.** PR #314 merge sonrası deploy koşusu #60 kırmızı
+düştü (`48625459657`) — dağıtım hatası değildi. Ölçüm: sürüm doğrulaması 19:13:42'de 1. denemede
+geçmişti; işaret kontrolü 5,7 sn sonra 51 parça indirdi, **6 adaya ulaşamadı** ve 9 işareti eksik buldu.
+Ulaşılamayan adresler **önceki** derlemenin parça adresleriydi (`ExamBuilder-DsqG1NZL.js` → bugün
+404), yani kenar önbelleği eski `index.html`'i sunuyordu. Aynı commit 19:23 UTC'de yerelde 21/21
+geçti (58 parça, 0 erişilemeyen).
+
+**8. Kalıcı düzeltme.** `.github/workflows/deploy-workers.yml` → "Verify live deployment" adımı artık
+sürüm adımıyla aynı sınırlı deneme döngüsünü kullanıyor (12 × 10 sn; başarıda `exit 0`, tükenmede
+`::error::` + `exit 1`). Koruyan sözleşme `tests/deploy-live-marker-retry.test.mjs` (4 test) —
+mutasyon kanıtı: döngü kaldırıldı → "sınırlı sayıda denemeyle tekrarlanır" kırıldı; `exit 1`
+kaldırıldı → "denemeler tükenince kırmızıya düşer" + "yeşile döner" kırıldı; doğrulama betiğinin
+çağrısı kaldırıldı → "betiği çağırmaya devam eder" + "yeşile döner" kırıldı.
+Belge: `docs/quality/deploy-live-marker-propagation-20261210.md`.
+
+**9. Ölçüm tablosu (bu PR).** typecheck 0 · sözleşme **1054/1054** · lint 0 hata (9 uyarı) ·
+build:workers "Build complete" + "Validated Sites artifact". Sürüm temeli contractBaseline 1050 → 1054,
+acceptedMainCommit → `5fec2be`. FEL.10.7.1 havuz onayının canlı ölçümü (21/21, 200/200) kayda geçti:
+`docs/quality/grade10-pool-approval-10-7-20261210.md`.

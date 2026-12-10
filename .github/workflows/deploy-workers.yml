@@ -161,11 +161,33 @@ jobs:
           echo "::error::Canlı sürüm dağıtılan sürümle eşleşmiyor. beklenen=${expected} canlı=${live}"
           exit 1
 
+      # Canlı işaret kontrolü de yayılma yarışına açıktır. 10 Aralık 2026'da
+      # 19:13:47'deki bu adımda yeni varlıklar yüklenmiş olmasına rağmen kenar
+      # önbelleği ESKİ index.html'i sunuyordu: 6 parçaya ulaşılamadı
+      # (ExamBuilder-DsqG1NZL.js → 404) ve 9 işaret eksik bulundu; koşu yanlış
+      # kırmızıya düştü. Aynı commit'in canlı doğrulaması 21/21 geçti.
+      #
+      # Sürüm doğrulama adımındaki gibi okuma sınırlı sayıda denemeyle tekrarlanır:
+      # işaretler bulununca yeşil, denemeler tükenince kırmızı. Böylece yayılma
+      # yarışı soğurulur, gerçek bir dağıtım hatası yine kırmızıya düşer.
       - name: Verify live deployment
         run: |
           set -o pipefail
-          node scripts/verify-live-deployment.mjs \
-            $(node -e "process.stdout.write(require('./config/deploy-target.json').liveUrl)") | tee live-verification.log
+          live_url="$(node -e "process.stdout.write(require('./config/deploy-target.json').liveUrl)")"
+          for attempt in $(seq 1 12); do
+            echo "Canlı işaret kontrolü (${attempt}/12 deneme)…" | tee live-verification-attempt.log
+            if node scripts/verify-live-deployment.mjs "${live_url}" | tee -a live-verification-attempt.log; then
+              cp live-verification-attempt.log live-verification.log
+              echo "✓ Canlı doğrulama ${attempt}. denemede başarılı."
+              exit 0
+            fi
+            if [[ "${attempt}" -lt 12 ]]; then
+              sleep 10
+            fi
+          done
+          cp live-verification-attempt.log live-verification.log
+          echo "::error::Canlı doğrulama 12 denemede de işaretleri bulamadı — canlı dağıtım eski."
+          exit 1
 
       - name: Publish deployment summary
         if: always()
