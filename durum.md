@@ -243,3 +243,18 @@ Belge: `docs/quality/deploy-live-marker-propagation-20261210.md`.
 **FEL.10.7.1 havuz onayının canlı ölçümü** kayda geçti:
 `docs/quality/grade10-pool-approval-10-7-20261210.md` (21/21 işaret VAR; onay işareti
 "Aytekin YILMAZ" + 2026-12-10 canlıda).
+
+## 10 Aralık 2026 19:35 — deploy kapısının ikinci yarışı kapatıldı: CI #844 ve Deploy #61 yeşil
+
+**Ölçüm.** PR #315 → main `c87d866` → CI #844 **yeşil**, Deploy #61 **yeşil** (run
+`48629837787`). İşaret kontrolü 1. denemede geçti (19:35:45; 58 JS parçası, 0 erişilemeyen,
+21/21 VAR). Canlı Workers sürümü `72895964-7b66-4286-8831-9aada793a591`; yerel karşılık ölçümü
+19:36:33 UTC → 21/21 VAR, çıkış 0; foposophos.com / www → 200/200.
+
+**Sürüm temeli tazelendi:** acceptedMainCommit → `c87d866`, acceptedLiveVersion → `72895964`,
+contractBaseline 1054.
+
+**Açık kalan işler (bu turun sonunda):** 10.8.1/10.9.1 vaka onayı (öğretmen kararı; 10.9 için üç
+nokta da karara bağlı); Psikoloji/Mantık çalışma zamanı paket şekli kararı (A/B/C); 10.8/10.9 havuz
+taslakları (onaydan sonra); `foposophos.com` MX kaydı — **isteğe bağlı**, siteyi etkilemez
+(`docs/design/domain-hardening-20261103.md` §5): yalnız alan adına bağlı posta kullanılacaksa gerekir.

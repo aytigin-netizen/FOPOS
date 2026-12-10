@@ -60,8 +60,11 @@ Yeni ölçüm: `genericStem` **100 → 0**, `outcomesWithPendingSlots` → **[ ]
 | --- | --- |
 | PR | #314 → merge `5fec2be` (main) |
 | CI (main push) | başarılı (run #842) |
-| Deploy | otomatik; koşu **kırmızı** oldu — ölçüm zamanlaması kusuru, dağıtım kusuru değil (bkz. `docs/quality/deploy-live-marker-propagation-20261210.md`) |
-| Canlı doğrulama | 19:23:09 UTC — **21/21 işaret VAR**, 58 JS parçası, 0 erişilemeyen, çıkış kodu 0 |
+| Deploy (run #60) | koşu **kırmızı** oldu — ölçüm zamanlaması kusuru, dağıtım kusuru değil (bkz. `docs/quality/deploy-live-marker-propagation-20261210.md`) |
+| Canlı doğrulama (19:23:09 UTC) | **21/21 işaret VAR**, 58 JS parçası, 0 erişilemeyen, çıkış kodu 0 |
+| Kapı düzeltmesi | PR #315 → merge `c87d866` (main) → CI #844 **yeşil**, Deploy #61 **yeşil** |
+| Canlı Workers sürümü | `72895964-7b66-4286-8831-9aada793a591` (sürüm doğrulama 1. denemede, işaret doğrulama 1. denemede eşleşti) |
+| Canlı doğrulama (19:36:33 UTC) | **21/21 işaret VAR**, çıkış kodu 0 |
 | `https://foposophos.com` | **200** |
 | `https://www.foposophos.com` | **200** |
 | Onay işareti | "Aytekin YILMAZ" + **2026-12-10** çifti canlıda (bu kaydın kendisi) |

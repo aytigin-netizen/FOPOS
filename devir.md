@@ -186,3 +186,22 @@ Belge: `docs/quality/deploy-live-marker-propagation-20261210.md`.
 build:workers "Build complete" + "Validated Sites artifact". Sürüm temeli contractBaseline 1050 → 1054,
 acceptedMainCommit → `5fec2be`. FEL.10.7.1 havuz onayının canlı ölçümü (21/21, 200/200) kayda geçti:
 `docs/quality/grade10-pool-approval-10-7-20261210.md`.
+
+## 10 Aralık 2026 19:35 — deploy kapısı düzeltmesi canlıda doğrulandı
+
+**10. Yeşil deploy koşusu.** PR #315 squash merge → main `c87d866`. CI #844 yeşil, Deploy #61
+(run `48629837787`, job `149450453376`) yeşil: sürüm doğrulama 1. denemede
+(`72895964-7b66-4286-8831-9aada793a591`), işaret doğrulama 1. denemede (19:35:45; 58 parça,
+0 erişilemeyen, 21/21 VAR). Yerel karşılık ölçümü 19:36:33 UTC → 21/21 VAR, çıkış 0;
+foposophos.com / www → 200/200.
+
+**11. Sürüm temeli.** acceptedMainCommit → `c87d866`, acceptedLiveVersion → `72895964`,
+contractBaseline 1054 (yerel ölçüm 1054/1054).
+
+**12. Bekleyen işler (bu turun sonunda):** (a) 10.8.1/10.9.1 vaka onayı — öğretmen kararı;
+10.9 dosyasında ayrıca üç nokta onay öncesi karara bağlı: "yasa" çelişkisi (kapsam notu ile
+`answer` alanı), `gözlem kuramdan bağımsız değildir` kesitinin birebir hâli, iki tırnaklı analist
+ifadesi; (b) Psikoloji/Mantık paket şekli kararı (A çekirdek tip değişikliği / B fan-out paketi /
+C ertele — geçiş yolu B, şimdilik C); (c) 10.8/10.9 havuz taslakları (onaydan sonra);
+(d) MX kaydı — **isteğe bağlı** (site, oturum açma ve dağıtım zinciri etkilenmez; yalnız alan
+adına bağlı posta kullanılacaksa gerekir).
