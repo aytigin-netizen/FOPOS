@@ -74,6 +74,9 @@ export const grade10PoolContentApproval: Readonly<Record<string, { approvedBy: s
   // 10 Aralık 2026: FEL.10.5.1 (ahlak felsefesi) havuzu (4 bileşen × 30 özgün görev) öğretmen
   // tarafından incelendi ve onaylandı. Kayıt açılınca bu çıktıda A/B kapasitesi 2'den 8'e çıkar.
   'FEL.10.5.1': { approvedBy: 'Aytekin YILMAZ', approvedAt: '2026-12-10' },
+  // 10 Aralık 2026: FEL.10.7.1 (siyaset felsefesi) havuzu (4 bileşen × 30 özgün görev; taslak PR #313)
+  // öğretmen tarafından incelendi ve onaylandı. Kayıt açılınca bu çıktıda A/B kapasitesi 2'den 8'e çıkar.
+  'FEL.10.7.1': { approvedBy: 'Aytekin YILMAZ', approvedAt: '2026-12-10' },
 };
 // Vaka (çıktı metni) onayı, görev havuzu onayından AYRI bir kayıttır: vaka üretime bağlıdır, havuz
 // görevleri ise yukarıdaki kapıya tabidir. İkisi birbirinin yerine geçmez; ikisi de açıkça onaylanır.
@@ -94,10 +97,13 @@ export const grade10CaseContentApproval: Readonly<Record<string, { approvedBy: s
 function withExtraTasks(focuses: Focus[], extras: Task[][]): Focus[] {
   return focuses.map((focus, i) => ({ ...focus, tasks: [...earlyUnitTasks(focus), ...(extras[i] ?? [])] }));
 }
-export function earlyUnitTasks(f: Focus): Task[] {
-  if (f.tasks) return f.tasks.map(task => ({ ...task, stem: task.stem.charAt(0).toLocaleUpperCase('tr') + task.stem.slice(1) }));
+// Saf jenerik şablon bankası: hiçbir özel geçersiz kılma uygulanmamış 10 şablon görev.
+// Envanter betiğinin karşılaştırma tabanı budur (scripts/inventory-early-exam-templates.mjs):
+// odak başına özgün görevler ve incelenmiş çiftler bu tabanın DIŞINDA tutulur. Aksi hâlde
+// envanter, özgün görevleri "jenerik" diye sayar ve olmayan bir bekleyen iş sürer.
+export function genericEarlyUnitTasks(f: Focus): Task[] {
   const [a, b] = f.evidence;
-  const tasks: Task[] = [
+  return [
     { level: 'understand', stem: `Metinde ${f.focus} hakkında verilen iki temel bilgiyi kendi cümlelerinizle açıklayınız.`, key: `${a} ${b}`, criteria: ['Birinci bilginin doğru açıklanması', 'İkinci bilginin doğru açıklanması', 'Anlamın ve bağlamın korunması'] },
     { level: 'understand', stem: `Metindeki ${f.focus} konusunu bir cümlede özetleyiniz; özeti destekleyen bir ifadeyi belirtiniz.`, key: `${f.inference} Dayanak örneği: ${a}`, criteria: ['Konunun doğru özetlenmesi', 'Uygun metin dayanağının belirtilmesi', 'Özet ve dayanağın ilişkilendirilmesi'] },
     { level: 'apply', stem: `${f.focus} konusunu şu örneğe uygulayarak metinle bağlantısını açıklayınız: ${f.example}`, key: `Örnek bağlantısı: ${f.example} Metindeki ilişki: ${f.inference}`, criteria: ['Örnekte ilgili ilişkinin belirlenmesi', 'Metindeki bilgiyle doğru bağlantı kurulması', 'Bağlantının açıklanması'] },
@@ -109,6 +115,12 @@ export function earlyUnitTasks(f: Focus): Task[] {
     { level: 'create', stem: `${f.focus} konusunda yeni bir soru ve bu soruya gerekçeli bir yanıt oluşturunuz.`, key: `Örnek soru: ${f.focus} hangi dayanaklarla açıklanabilir? Örnek yanıt: ${f.inference} Çünkü ${a} ${b} Konuya uygun farklı sorular ve gerekçeli yanıtlar kabul edilir.`, criteria: ['Konuya uygun yeni soru', 'Soruya cevap veren tutarlı yanıt', 'Yanıtın gerekçelendirilmesi'] },
     { level: 'create', stem: `${f.focus} konusunu gösteren yeni bir kısa durum yazınız; durumun hangi ilişkiyi gösterdiğini açıklayınız.`, key: `Örnek durum: ${f.example} Gösterdiği ilişki: ${f.inference} Aynı ilişkiyi doğru kuran özgün durumlar kabul edilir.`, criteria: ['İlişkiye uygun özgün durum', 'Durumda ilişkiyi gösteren öğeler', 'İlişkinin doğru açıklanması'] },
   ];
+}
+
+export function earlyUnitTasks(f: Focus): Task[] {
+  if (f.tasks) return f.tasks.map(task => ({ ...task, stem: task.stem.charAt(0).toLocaleUpperCase('tr') + task.stem.slice(1) }));
+  const tasks: Task[] = genericEarlyUnitTasks(f);
+  const [a, b] = f.evidence;
 
   const analysis: Record<string, [string, string]> = {
     'felsefenin anlamı ve ortak tanımın imkânı': ['İki tanımın farklı yönlere verdiği ağırlığı karşılaştırınız; bu vurgu farklılığını ortak tanım üzerinde uzlaşma güçlüğüyle ilişkilendirerek çözümleyiniz.', 'İki örnekten hareketle felsefe için ortak bir çerçeve önerilebilir mi? Önerinizin dayandığı yargıyı ve metinden çıkarılamayacak sonucu ayırınız.'],

@@ -126,3 +126,41 @@ Kullanıcı yeni 8 soruluk sınavda önceki A/B'den üç soru tekrarını doğru
 ## Önceki tarihsel kabul
 
 #202/#203 ve sürüm 167 kanıtı: docs/quality/exam-history-live-acceptance-20261013.md. Eski 6 Ekim kaydı: docs/quality/exam-closure-20261006.md. Müfredat yetkisi: AGENTS.md ve sources/curriculum-2026/manifest.json.
+
+## 10 Aralık 2026 — FEL.10.7.1 havuz onayı, havuz sadakat sözleşmesi ve envanter tabanı düzeltmesi
+
+**1. FEL.10.7.1 havuz onayı.** Aytekin YILMAZ 10 Aralık 2026'da FEL.10.7.1 görev havuzunu onayladı;
+`grade10PoolContentApproval` içine `'FEL.10.7.1': { approvedBy: 'Aytekin YILMAZ', approvedAt: '2026-12-10' }`
+yazıldı. Bu çıktının üretimdeki A/B kapasitesi 2'den 8'e çıktı. Vaka onayı (10 Aralık) ile havuz
+onayı (10 Aralık) **ayrı kayıtlardır**; ikisi de açıktır ve birbirinin yerine geçmez.
+
+**2. Havuz sadakat sözleşmesi (yeni, kalıcı).** `tests/pool-fidelity-contract.test.mjs` üç kuralı
+denetler: K1 yakın-tekrar (şablon bankası/override'a 4-gram Jaccard < 0.45), K2 metne yöneltilen
+alıntının vaka metninde birebir bulunması, K3 metinde bulunmayan öğretmen tarafı malzemeye
+"metinde" atfı yapılmaması. Ölçüm (600 görev) **11 geçersiz alıntı + 23 hatalı atıf** buldu; 34
+görev yeniden yazıldı (düzey, sıra ve TYMM izi korundu). Kayıt:
+`docs/quality/pool-fidelity-contract-20261210.md`.
+
+**3. Envanter tabanı düzeltmesi.** "100 jenerik yuva" kaydı bir ölçüm hatasıydı: envanter betiği tabanı
+`earlyUnitTasks({...focus, tasks: undefined})` ile kuruyordu, bu çağrı da odak başına özel görevleri ve
+incelenmiş çiftleri uyguladığı için taban üretimle aynıydı. Saf jenerik banka
+`genericEarlyUnitTasks()` olarak ayrıldı; davranış değişmedi (önce/sonra çıktı JSON karşılaştırması
+aynı). Yeni ölçüm: genericStem **100 → 0**, `outcomesWithPendingSlots` → **[ ]**. Yani FEL.10.1.1 /
+10.2.1 / 10.2.2 çıktılarında bekleyen jenerik yuva işi **yoktu**; ölçüm düzeltildi.
+Koruyan sözleşme: `tests/early-exam-template-baseline.test.mjs`.
+
+**4. 10.8 ve 10.9 inceleme paketleri.** `docs/quality/grade10-case-review-10-8-20261210.md` ve
+`-10-9-20261210.md` yazıldı. İki vaka dosyasının başlığında "ÖĞRETMEN ONAYI" notu olmasına rağmen
+`grade10CaseContentApproval` içinde 10.8.1/10.9.1 **kaydı yok**; kapı kapalı kaldı (kapasite 2).
+Not silinmedi; paketlerde kararın öğretmene ait olduğu açıkça yazıldı.
+
+**5. Psikoloji/Mantık paket kararı.** Kaynak veri kaynakla doğrulanmış ve yıllık plan katmanında
+çalışıyor; eksik olan çalışma zamanı paketi + alan adaptörü + aktivasyon. Sınıfsız programın
+çözümü yıllık plan katmanında **zaten** uygulanmış (10/11/12 fan-out). Karar belgesi:
+`docs/quality/psychology-logic-runtime-package-decision-20261210.md`. Bu turda aktivasyon yapılmadı;
+`runtimePackageAvailable` bayrakları false kaldı.
+
+**6. Bekleyen işler (bu turun sonunda):** (a) 10.8.1/10.9.1 vaka onayı — öğretmen kararı;
+(b) Psikoloji/Mantık paket şekli kararı (A: sınıfsız çekirdek tipi, B: fan-out paketi, C: ertele —
+öneri B'ye gider); (c) `foposophos.com` MX kaydı — panelden eklenmeli (API erişimi yok); (d)
+10.8/10.9 havuz taslakları (onaydan sonra).

@@ -197,3 +197,24 @@ Görsel kabul tamamlandıktan sonra 11. sınıf 1. ünite: FEL.11.1.1 a–b ve F
 
 Ayrıntılı kanıt ve altı test tablosu: docs/quality/exam-closure-20261006.md.
 Tek resmî kaynak: dört dersin 2026 öğretim programları; yetki ve kaynak kimlikleri AGENTS.md / sources/curriculum-2026/manifest.json.
+
+## 10 Aralık 2026 akşamı — FEL.10.7.1 havuz onayı, sadakat sözleşmesi, envanter tabanı düzeltmesi
+
+**Onay kaydı.** Aytekin YILMAZ 10 Aralık 2026'da FEL.10.7.1 görev havuzunu onayladı; kayıt
+`grade10PoolContentApproval` içine yazıldı → bu çıktının üretimdeki A/B kapasitesi 2'den 8'e çıktı.
+Vaka onayı ile havuz onayı ayrı kayıtlardır; ikisi de açıktır.
+
+**Kalıcı sözleşmeler (yeni).**
+- `tests/pool-fidelity-contract.test.mjs` (5 test): K1 yakın-tekrar, K2 alıntı sadakati,
+  K3 metin atfı. 600 görevde 11 geçersiz alıntı + 23 hatalı atıf bulundu (34 görev); düzeltildi.
+  Üç kural da mutasyonla kırıldı (boş güvence değil).
+- `tests/early-exam-template-baseline.test.mjs` (4 test): envanter betiğinin tabanı artık **saf**
+  jenerik banka; davranış değişmedi (önce/sonra çıktı birebir aynı), ölçüm genericStem 100 → 0.
+
+**Yanlış ölçüm düzeltildi.** "FEL.10.1.1 / 10.2.1 / 10.2.2'te 100 jenerik yuva kalıyor" kaydı bir
+envanter betiği hatasıydı; üretimdeki 160 yuvanın **0'ı** jenerik. Bekleyen iş listesinden düştü.
+
+**Açık kalan işler (bu turun sonunda):** 10.8.1/10.9.1 vaka onayı (öğretmen kararı — başlıktaki onay
+notu resmî kayıt değil, kapı kapalı); Psikoloji/Mantık çalışma zamanı paket şekli kararı
+(belge: `docs/quality/psychology-logic-runtime-package-decision-20261210.md`); 10.8/10.9 havuz
+taslakları; `foposophos.com` MX kaydı (panelden eklenmeli).

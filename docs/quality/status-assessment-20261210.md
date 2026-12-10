@@ -29,10 +29,10 @@ Onay kayıtları (grade10CaseContentApproval, grade10PoolContentApproval) ve sö
 | FEL.10.4.1 | 8 Aralık 2026 | 9 Aralık 2026 | 8 |
 | FEL.10.5.1 | 9 Aralık 2026 | 10 Aralık 2026 | 8 |
 | FEL.10.6.1 | 8 Aralık 2026 | 9 Aralık 2026 | 8 |
-| **FEL.10.7.1** | **10 Aralık 2026 (bu tur)** | **yok — kapı kapalı** | 2 |
-| FEL.10.8.1 | yok | yok | 2 |
-| FEL.10.9.1 | yok | yok | 2 |
-| FEL.10.1.1 / 10.2.1 / 10.2.2 | — | — | vaka tabanlı üretim yok (null) · 100 jenerik yuva |
+| **FEL.10.7.1** | 10 Aralık 2026 | **10 Aralık 2026 (bu tur)** | **8** |
+| FEL.10.8.1 | **kayıt yok (başlık notu onay bildiriyor — bkz. 3. bölüm 4. madde)** | yok | 2 |
+| FEL.10.9.1 | **kayıt yok (başlık notu onay bildiriyor — bkz. 3. bölüm 4. madde)** | yok | 2 |
+| FEL.10.1.1 / 10.2.1 / 10.2.2 | — | — | vaka tabanlı üretim yok (null) · **jenerik yuva 0** (düzeltilmiş ölçüm) |
 
 Kapasite ölçümü kaynağı: philosophyCaseCapacity() — düzey başına üretilebilen görev sayısı, yani üretimdeki A/B kapasitesi. Onaylı havuzlu çıktılarda 8, kapı kapalı çıktılarda 2. FEL.10.1.1 / 10.2.1 / 10.2.2 vaka tabanlı üretime bağlı değildir (null); onların yeri 100 jenerik yuvadır. Yuva envanteri (npm run measure:task-templates): 1270 yuva, 870 havuz yuvası, **100 jenerik yuva** — jenerik kalan çıktılar yalnız FEL.10.1.1, FEL.10.2.1, FEL.10.2.2.
 
@@ -54,13 +54,34 @@ config/release-baseline-2026.2.json: acceptedMainCommit 29 Kasım daki 067836c�
 
 grade10CaseContentApproval içinde FEL.10.7.1 **yok**. Dosyanın başındaki "ÖĞRETMEN ONAYI" notu (#161 dönemi) resmî kaydın yerine geçmez: sözleşme testi onaylı vaka listesini tam eşleşmeyle denetliyor ve 10.7 listede yok. İnceleme paketi hazır: docs/quality/grade10-case-review-10-7-20261210.md (müfredat bağı, örtük öncül, alıntı sadakati ölçülmüş). **Karar öğretmene aittir.**
 
-### 4 — FEL.10.8.1 ve FEL.10.9.1 için inceleme paketi bile yok
+### 4 — FEL.10.8.1 ve FEL.10.9.1: inceleme paketi yazıldı, ama başlıktaki onay notu resmî kayıt değil
 
-Sıradaki iki çıktının vaka dosyaları (philosophy-cases-10-8.ts, -10-9.ts) var ama inceleme paketi yazılmadı. 10.7 kararı verildikten sonra sıra 10.8 → 10.9 → jenerik yuvalar.
+İki vakanın inceleme paketleri hazır: `docs/quality/grade10-case-review-10-8-20261210.md` ve
+`docs/quality/grade10-case-review-10-9-20261210.md` (müfredat bağı, alıntı sadakati ölçümü,
+örtük öncül, karar gereken noktalar). **Paketlerde onay kaydı yazılmadı.**
 
-### 5 — Jenerik yuvalar: FEL.10.1.1, FEL.10.2.1, FEL.10.2.2
+Ölçülen çelişki: iki vaka dosyasının başlığında "ÖĞRETMEN ONAYI: vaka metni Aytekin tarafından
+onaylandı" notu var, ancak `grade10CaseContentApproval` içinde 10.8.1/10.9.1 **kaydı yok**
+(kayıtlar yalnız 10.4.1 / 10.5.1 / 10.6.1 / 10.7.1). Not resmî kaydın yerine geçmez; kapı kapalı
+kalır, kapasite 2'de durur. Not silinmedi; doğrulanması gereken nokta pakete yazıldı.
+**Karar öğretmene aittir.**
 
-100 jenerik yuva bu üç çıktıda kalıyor; onaylı havuzdan gelen özgün görev yok.
+### 5 — "100 jenerik yuva" kaydı bir ÖLÇÜM HATASIYDI; düzeltildi (bekleyen iş değilmiş)
+
+Daha önce kaydedilen "FEL.10.1.1 / 10.2.1 / 10.2.2 çıktılarında 100 jenerik yuva kalıyor"
+bulgusu **yanlıştı**. Envanter betiği karşılaştırma tabanını
+`earlyUnitTasks({ ...focus, tasks: undefined })` ile kuruyordu; bu çağrı odak başına özel görevleri
+ve incelenmiş çiftleri de uyguladığı için taban, gerçekte üretilen görevlerin aynısıydı.
+Ölçüm her yuvayı "jenerik" sayıyor ve üç çıktıyı bekleyen iş olarak listeliyordu.
+
+**Düzeltme:** saf jenerik banka `genericEarlyUnitTasks()` olarak ayrıldı; envanter betiği tabanı
+artık bu saf banka. Davranış değişmedi (önce/sonra görev çıktısı birebir aynı, JSON karşılaştırması
+ölçüldü). Yeni ölçüm: **genericStem 100 → 0**, customStem 1270, `outcomesWithPendingSlots` → **[ ]**,
+withFocusPhrase 0.
+
+Koruyan sözleşme: `tests/early-exam-template-baseline.test.mjs` (4 test) — saf taban 10 görev/düzey
+başına 2; üretimde hiçbir yuva saf şablonun kopyası değil; eski hatalı taban kalıbı betikte
+kullanılmıyor.
 
 ### 6 — FEL.10.3.1 havuzunda 74 benzer tırnak deseni
 
@@ -74,7 +95,19 @@ PDF ler kayıtlı, paket yok. AGENTS.md kapısı: modüller doğrulanmadan etkin
 
 Posta teslim edilemez (DoH ile ölçülmüş). Alan adı ve Workers dağıtımı sağlam; yalnız e-posta eksik.
 
-### 9 — Dal hijyeni (tamamlandı)
+### 9 — Onaylı havuzlarda 34 görev öğrencinin kitapçığında olmayan malzemeye atıf yapıyordu (düzeltildi)
+
+Öğrenci kitapçığında **yalnızca vaka metni ve görev kökü** bulunur; vakanın düşünce deneyi,
+gündelik örnek istemi, karşılaştırması, tanım eleştirisi, "Not:" satırı ve değerlendirme
+ölçütleri öğretmen tarafındadır. Ölçüm (5 havuz × 120 görev = 600 görev) 11 **metinde bulunmayan
+alıntı** ve 23 **metinde olmayan malzemeye "metinde" atfı** buldu (toplam 34 görev).
+Dağılım: 10.3.1 → 2, 10.4.1 → 11, 10.5.1 → 3, 10.6.1 → 21, 10.7.1 → 0.
+
+Düzeltildi ve kalıcı sözleşmeye bağlandı: `tests/pool-fidelity-contract.test.mjs` — K1 yakın-tekrar
+(4-gram Jaccard < 0.45), K2 alıntı sadakati, K3 metin atfı. Ayrıntı:
+`docs/quality/pool-fidelity-contract-20261210.md`.
+
+### 10 — Dal hijyeni (tamamlandı)
 
 23 dal → 3 → **2** (main + feature/v47-secure-teacher-workspace). v47 roadmap olarak korunuyor (docs/quality/branch-decision-v47-20261208.md).
 
@@ -108,4 +141,7 @@ Değerlendirme yapıldıktan sonra öğretmen kararıyla üç iş yürütüldü:
    `docs/quality/psychology-logic-source-verification-20261210.md`. **Çalışma zamanı paketi ve
    aktivasyon yapılmadı** — kapı kapalı kaldı (AGENTS.md).
 
-Ölçüm (tur sonu): typecheck 0 · sözleşme **1039/1039** · canlı işaretler 21/21.
+Ölçüm (tur sonu): typecheck 0 · sözleşme **1039/1039** · lint 0 hata · build:workers çıkış 0.
+Canlı = main `85c4e29`, canlı Workers sürümü `d0558c9d-2948-472f-a845-1dd729edc3f5` (yayılma bekleme
+adımı 1. denemede eşleşti), 21/21 canlı işaret, foposophos.com / www / workers.dev → 200/200/200,
+0 açık PR / 0 açık issue.
