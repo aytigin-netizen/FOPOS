@@ -1,5 +1,9 @@
 # FOPOS — Güncel düzeltme durumu
 
+## 10 Aralık 2026 — FEL.10.7.1 vaka inceleme paketi hazırlandı (gönderen: MCode)
+
+P2 sırasının dördüncü çıktısı FEL.10.7.1 (siyaset felsefesi) için vaka inceleme paketi yazıldı: `docs/quality/grade10-case-review-10-7-20261210.md`. Ölçümler: `grade10CaseContentApproval` içinde FEL.10.7.1 kaydı yok; dosya başında bekleyen not yok ama "ÖĞRETMEN ONAYI" bildiren tarihsel bir not var (#161/#193 döneminden) — not resmî kaydın yerine geçmez, karar bu paket üzerinden yeniden teyit edilmeli. Müfredat bağı F10_U7 (SİYASET FELSEFESİ, 8 saat) içerik çerçevesiyle karşılaştırıldı: vakanın iki problemi (uyma borcunun kaynağı + meşruiyet; ideal düzen/ütopya) birebir çerçeveyle örtüşüyor; devletin kökeni yalnız küçük ölçekli örnekle değiniliyor. Öğrenci sesi alanları (`claim`, `objection`, `thirdVoice.claim`, `conclusionQuote`) bağlamda birebir; 6 tırnaklı ifadenin 4'ü öğrenci sesi, 2'si analist (onaylı kalıpla tutarlı). Ünite TYMM kodları 10.4/10.5/10.6'dan farklı: D1 Adalet, D19 Vatanseverlik, OB6 Vatandaşlık Okuryazarlığı devrede. Karar öğretmene aittir; onay gelirse kayıt yazılır, sözleşme güncellenir ve havuz taslağına geçilir.
+
 ## 10 Aralık 2026 — FEL.10.5.1 havuz onayının canlı ölçümü kayda geçti (gönderen: MCode)
 
 PR #309 main'e merge edildi (`0835dae`); CI ve otomatik Cloudflare Workers deploy'u başarılı. `node scripts/verify-live-deployment.mjs https://foposophos.com` → **21/21 işaret VAR** (18 içerik + 3 onay işareti; yenisi `Aytekin YILMAZ` + `2026-12-10`), 58 JS parçası, çıkış kodu 0; `foposophos.com` ve `www.foposophos.com` **200**. FEL.10.5.1 havuzu (120 özgün görev + 10 şablon) canlıda üretime açık, A/B kapasitesi 8. Kayıt: `docs/quality/grade10-pool-approval-10-5-20261210.md` ("Canlı ölçüm" bölümü). Sıradaki adım: FEL.10.7.1 vaka inceleme paketi.
