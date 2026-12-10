@@ -910,7 +910,7 @@ test('F10: Felsefe üreticisi kapsanan çıktıları doğru bildirir; kapsanmaya
 // ---- Felsefe: genel vaka testleri (yeni ünite = bu listeye bir satır) ----
 const caseModules = { 'FEL.10.5.1': ['philosophy-cases-10-5.ts', 'case1051'], 'FEL.10.6.1': ['philosophy-cases-10-6.ts', 'case1061'], 'FEL.10.7.1': ['philosophy-cases-10-7.ts', 'case1071'], 'FEL.10.8.1': ['philosophy-cases-10-8.ts', 'case1081'], 'FEL.10.9.1': ['philosophy-cases-10-9.ts', 'case1091'] };
 // Onaylı havuzu olan çıktının kapasitesi büyür: 10 şablon + 30 havuz görevi × 4 bileşen = 160 ordinal.
-const poolCapacity = { 'FEL.10.5.1': 160, 'FEL.10.6.1': 160 };
+const poolCapacity = { 'FEL.10.5.1': 160, 'FEL.10.6.1': 160, 'FEL.10.7.1': 160 };
 // Her vakanın ayırt edici ifadesi: başka bir ünitenin çıktısına sızmamalı.
 const caseMarkers = { 'FEL.10.3.1': /buz küpü/i, 'FEL.10.4.1': /binlerce kişi|haberi doğru bulan/i, 'FEL.10.5.1': /ahlak yasası/i, 'FEL.10.6.1': /oranları ve renk uyumu|soyut tablo/i, 'FEL.10.7.1': /kar fırtınası|dinlenme tesisi/i, 'FEL.10.8.1': /gökyüzünü izleyen|düzenli hareketi/i, 'FEL.10.9.1': /bilim şenliği|dolunayda/i };
 for (const [code, [file, exportName]] of Object.entries(caseModules)) {

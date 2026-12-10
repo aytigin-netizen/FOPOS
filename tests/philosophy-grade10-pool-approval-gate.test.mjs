@@ -33,7 +33,7 @@ test('FEL.10.3.1 havuzu 17 Ekim 2026 öğretmen onayıyla açıktır: kayıt, ka
   assert.equal(philosophyCaseCapacity(CODE), 8);
   assert.equal(production.variantPoolFor([CODE]), 8);
   // Onay yalnız bu çıktının havuzunu kapsar: havuz genişletmesi yazılmamış çıktının kapasitesi 2'de kalır.
-  assert.equal(production.variantPoolFor(['FEL.10.7.1']), 2);
+  assert.equal(production.variantPoolFor(['FEL.10.8.1']), 2);
   let seen = 0;
   for (const level of LEVELS) for (let ordinal = 0; ordinal < 160; ordinal++) if (isPoolStem(production.generate(input(ordinal, level)).text)) seen++;
   assert.ok(seen > 0, 'onaylı havuzun görevleri üretimde görünmeli');
@@ -53,6 +53,13 @@ test('10 Aralık 2026 onayı: FEL.10.5.1 havuzu açıktır, kapasite 8', () => {
   assert.equal(philosophyPoolApproved('FEL.10.5.1'), true);
   assert.equal(philosophyCaseCapacity('FEL.10.5.1'), 8);
   assert.equal(production.variantPoolFor(['FEL.10.5.1']), 8);
+});
+
+test('10 Aralık 2026 onayı: FEL.10.7.1 havuzu açıktır, kapasite 8', () => {
+  assert.deepEqual(grade10PoolContentApproval['FEL.10.7.1'], { approvedBy: 'Aytekin YILMAZ', approvedAt: '2026-12-10' });
+  assert.equal(philosophyPoolApproved('FEL.10.7.1'), true);
+  assert.equal(philosophyCaseCapacity('FEL.10.7.1'), 8);
+  assert.equal(production.variantPoolFor(['FEL.10.7.1']), 8);
 });
 
 test('onay kaydı kaldırılırsa havuz üretim motoruna hiç girmez (kapı bozulmamış)', () => withoutApproval(() => {

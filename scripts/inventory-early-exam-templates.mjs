@@ -19,7 +19,7 @@
 import { writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
-import { earlyUnits, earlyUnitTasks } from '../app/modules/exam-builder/philosophy-early-units-2026.ts';
+import { earlyUnits, earlyUnitTasks, genericEarlyUnitTasks } from '../app/modules/exam-builder/philosophy-early-units-2026.ts';
 import { getCurriculumContext } from '../app/data/curriculum-runtime.ts';
 import { resolveExamContentEngine } from '../app/modules/exam-builder/exam-content-engine.ts';
 
@@ -28,7 +28,9 @@ const DATE = process.argv[2] || new Date().toISOString().slice(0, 10).replace(/-
 const upper = (value) => value.charAt(0).toLocaleUpperCase('tr') + value.slice(1);
 const labels = { understand: 'Anlama', apply: 'Uygulama', analyze: 'Çözümleme', evaluate: 'Değerlendirme', create: 'Oluşturma' };
 
-const genericBank = (focus) => earlyUnitTasks({ ...focus, tasks: undefined });
+// Taban, SAF jenerik şablon bankasıdır: odak özel görevleri ve incelenmiş çiftler uygulanmamış hâli.
+// (Eski taban aynı odakla çağrıldığı için özel geçersiz kılmaları da içeriyordu; özgün görevleri de "jenerik" diye sayıyordu.)
+const genericBank = (focus) => genericEarlyUnitTasks(focus);
 const curriculum = getCurriculumContext('philosophy');
 const engine = resolveExamContentEngine('philosophy');
 
