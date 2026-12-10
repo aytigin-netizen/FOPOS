@@ -1,5 +1,9 @@
 # FOPOS — Güncel Devir Kaydı
 
+## 10 Aralık 2026 — FEL.10.5.1 canlı ölçüm tamam (gönderen: MCode)
+
+PR #309 merge + deploy sonrası canlı doğrulama yeşil: 21/21 işaret VAR (onay işareti `2026-12-10` dahil), `foposophos.com` 200, çıkış kodu 0. FEL.10.5.1 havuzu canlıda üretimde (kapasite 8). Kayıt `grade10-pool-approval-10-5-20261210.md` içine "Canlı ölçüm (PR #309 sonrası)" bölümü olarak yazıldı. Sıra: ~~10.4~~ → ~~10.6~~ → ~~10.5~~ → **10.7** → 10.8 → 10.9 → (10.1.1 / 10.2.1 / 10.2.2 jenerik yuvalar). Açık madde: FEL.10.3.1 havuzundaki 74 benzer tırnak deseni.
+
 ## 10 Aralık 2026 — FEL.10.5.1 havuz onayı tamam (gönderen: MCode)
 
 Öğretmen havuz onayı `grade10PoolContentApproval` içine yazıldı (Aytekin YILMAZ, 2026-12-10); `philosophy-grade10-unit5-pool-2026.ts` başlık notu onay notuyla değiştirildi, kapasite 2→8 oldu. Kapı açılınca iki gerçek hata yakalandı ve düzeltildi: alıntı sadakati 6 ihlal → 0 (PR #301 kuralı) ve G permütasyon testinin onaylı düzene göre güncellenmesi (vicdan `create`, ayrım `evaluate` düzeyinde tam bir kez; `poolCapacity` `FEL.10.5.1 → 160`). Canlı onay işareti `2026-12-10` olarak eklendi; merge sonrası deploy + `verify-live-deployment` ile canlı ölçüm yapılır. Yerel: 1023/1023 sözleşme, typecheck/lint temiz, build başarılı. Sıra: ~~10.4~~ → ~~10.6~~ → ~~10.5~~ → **10.7** → 10.8 → 10.9 → (10.1.1 / 10.2.1 / 10.2.2 jenerik yuvalar). Açık madde: FEL.10.3.1 havuzundaki 74 benzer tırnak deseni.

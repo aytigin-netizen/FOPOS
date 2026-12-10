@@ -1,5 +1,9 @@
 # FOPOS — Güncel düzeltme durumu
 
+## 10 Aralık 2026 — FEL.10.5.1 havuz onayının canlı ölçümü kayda geçti (gönderen: MCode)
+
+PR #309 main'e merge edildi (`0835dae`); CI ve otomatik Cloudflare Workers deploy'u başarılı. `node scripts/verify-live-deployment.mjs https://foposophos.com` → **21/21 işaret VAR** (18 içerik + 3 onay işareti; yenisi `Aytekin YILMAZ` + `2026-12-10`), 58 JS parçası, çıkış kodu 0; `foposophos.com` ve `www.foposophos.com` **200**. FEL.10.5.1 havuzu (120 özgün görev + 10 şablon) canlıda üretime açık, A/B kapasitesi 8. Kayıt: `docs/quality/grade10-pool-approval-10-5-20261210.md` ("Canlı ölçüm" bölümü). Sıradaki adım: FEL.10.7.1 vaka inceleme paketi.
+
 ## 10 Aralık 2026 — FEL.10.5.1 havuzu öğretmen onayıyla üretime açıldı (gönderen: MCode)
 
 Öğretmen 10 Aralık 2026'da FEL.10.5.1 (ahlak felsefesi) görev havuzunu (4 bileşen × 30 = 120 özgün görev) onayladı; kayıt `grade10PoolContentApproval` içine yazıldı (Aytekin YILMAZ, 2026-12-10) ve havuz dosyası başlığındaki "ÖĞRETMEN ONAYI BEKLİYOR" notu onay notuyla değiştirildi. A/B kapasitesi **2 → 8** oldu; `FEL.10.7.1` dahil havuz genişletmesi olmayan çıktının kapasitesi 2'de kalır. Kapı açılınca sözleşmeler iki gerçek hata yakaladı: alıntı sadakati 6 ihlal (3 metinden alıntı birebir yapıldı, 3 analist yargısı tırnaksız yazıldı; ölçüm sonrası 0) ve G permütasyon beklentisinin taslak düzeninde kalması (vicdan görevi `create`, ayrım görevi `evaluate` kendi düzeyinin taramasında ölçülür; `poolCapacity`'ye `FEL.10.5.1 → 160` yazıldı). Canlı doğrulama için `APPROVAL_MARKERS`'a `2026-12-10` işareti eklendi. Yerel: **1023/1023** sözleşme, typecheck/lint temiz (9 mevcut uyarı), build başarılı. Kayıt: `docs/quality/grade10-pool-approval-10-5-20261210.md`.
