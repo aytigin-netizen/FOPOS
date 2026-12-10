@@ -1,9 +1,11 @@
 import type { PhilosophyCase } from './philosophy-exam-case.ts';
+import { grade10Unit71Pool } from './philosophy-grade10-unit7-pool-2026.ts';
 
 // FEL.10.7.1 — Siyaset felsefesi. Özgün vaka: bir iktidara uyma borcunun kaynağı (güç mü, onay mı) ve iktidarın meşruiyeti ile
 // ideal düzen ve ütopya sorusu. İki görüşün çıkarımı farklı türdendir: biri gücü uyma borcu için “yeterli”, öteki onayı “gerekli” sayar.
 // Düşünür adı ve alıntı yok. Kapsam notu: devlet biçimleri ve meşruiyet kuramlarının tarihsel ayrıntısı bu vakanın dışındadır.
-// ÖĞRETMEN ONAYI: vaka metni Aytekin tarafından onaylandı (kamp yerine kar fırtınası sahnesi, üçüncü ses ütopya savunucusu).
+// ÖĞRETMEN ONAYI: vaka metni Aytekin tarafından onaylandı (kamp yerine kar fırtınası sahnesi, üçüncü ses ütopya savunucusu). [#161 dönemi notu — kayıt haritasında karşılığı yoktu]
+// Vaka onayı: 10 Aralık 2026 — kayıt grade10CaseContentApproval içindedir.
 const causal = 'Kuralı koyan kişi uymayanı gerçekten zorlayabiliyorsa düzen sağlanır; bu yüzden gücü elinde tutan yönetim, düzeni sağladığı ölçüde uyulması gereken bir yönetim sayılır. Bu görüş uyma borcunu gücün düzeni sağlama yeteneğine bağlar.';
 const consent = 'Bir yönetime uyma borcu, o yönetimin kendisine tabi olacak kişilerin onayını almasından doğar; onay yoksa yönetim yalnızca güç kullanıyordur. Bu görüş uyma borcunu bireyin kendi onayına bağlar.';
 const alternative = 'Uyma borcu ne yalnızca zorlayabilme gücünden ne de yalnızca her bireyin tek tek verdiği onaydan doğar: yönetimin kimlerin yararına ve hangi kurallarla işlediği de meşruiyeti etkileyebilir. Bu durumda meşruiyet, güç ya da onay gibi tek bir ölçüte indirgenemez; ölçütlerin birlikte ve derecelendirilerek tartılması gerekir.';
@@ -11,6 +13,7 @@ const hiddenPremise = 'Gizli öncül: Uymayanı zorlayabilen ve düzeni sağlaya
 const opposing = 'Bora’nın görüşü (uyma borcunu bireyin onayına bağlayan görüş): Zorlayabilmek uymayı gerektirmez; bir yönetime ancak onay verildiyse uymak gerekir. Gerekçesi: zorlama ile uyma borcunun ayrı şeyler olması; ancak onayın hangi koşullarda geçerli sayılacağı (örneğin sessizlik, çıkacak yerin olmaması) metinde gösterilmemiştir ve onay yoksa her fiilî düzenin gayrimeşru olduğu sonucu da gerekçelendirilmemiştir. Ayşe’nin görüşü ise gerekçesini düzenin yokluğunun doğuracağı zarardan alır; ikisinin dayandığı varsayımlar farklıdır.';
 
 export const case1071: PhilosophyCase = {
+  pool: grade10Unit71Pool,
   context: 'Kar fırtınası bir dağ yolunu kapatmış; aralarında üç öğrenci ile bir öğretmenin de bulunduğu yüz kadar yolcu bir dinlenme tesisinde mahsur kalmıştır ve ortada yetkili kimse yoktur. İlk gece su ve battaniyeyi bir yolcu dağıtmayı üstlenir, sıraya girmeyenleri listenin sonuna yazar. Beşinci gün nedenini soran yeni gelene “burada böyle yapılır” denir. Tesisin öbür ucunda bir grup, gönüllü nöbet listesini kimse zorlamadan sürdürmektedir. Öğrencilerden Ayşe der ki: “Düzen için kuralı koyan ve uymayanı zorlayabilen biri olmalı; yoksa yüz kişi birbirine girer.” Bora karşılık verir: “Zorlayabilmek uymayı gerektirmez; bir yönetime ancak her birey kendi onayını verdiyse uymak zorundadır.” Üçüncü öğrenci Ceren ekler: “Şimdilik günü kurtarıyoruz, ama ideal bir düzen hedefimiz olmazsa şimdikinin iyi mi kötü mü olduğunu neye göre ölçeceğiz?” Öğretmen, bir düzenin gücü ile haklılığının ve toplumun şimdiki düzeni ile ideal düzeni sorularının ayrı felsefi problemler olduğunu belirtir.',
   concepts: 'iktidar, meşruiyet, ütopya, birey, toplum',
   roles: ['concept', 'problem', 'evaluate', 'inspect'],

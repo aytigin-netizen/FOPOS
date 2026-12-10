@@ -1,5 +1,15 @@
 # FOPOS — Güncel düzeltme durumu
 
+## 10 Aralık 2026 — FEL.10.7.1 havuz taslağı yazıldı, Psikoloji/Mantık kaynak doğrulaması derinleştirildi (gönderen: MCode)
+
+**FEL.10.7.1 havuz taslağı:** 4 bileşen × 30 = **120 özgün görev** (düzey başına 6) yazıldı (`app/modules/exam-builder/philosophy-grade10-unit7-pool-2026.ts`), vakaya bağlı (kar fırtınası dinlenme tesisi, Ayşe/Bora/Ceren), TYMM izi F10_U7 kanonik kodlarından (SBAB14 + E3.3/E3.5/E3.7/E3.10 + D1/D3/D16/D19 + OB1/OB6). Koruyan sözleşme `tests/philosophy-grade10-unit7-pool.test.mjs` (11 test). **Kapı kapalı:** `grade10PoolContentApproval` içine kayıt yazılmadı → üretimde A/B kapasitesi 2, hiçbir havuz kökü görünmüyor. Mutasyonla kanıtlandı (iz, alıntı, malzeme, kabul ifadesi, kapı ayrı ayrı bozuldu → ilgili testler kırıldı). Bağımsız ölçüm: 120 kök, 0 alıntı sadakati ihlali, 0 yasaklı desen, tüm TYMM kodları kanonik.
+
+**Psikoloji/Mantık kaynak doğrulaması:** yeni sözleşme `tests/annual-only-source-table-parity.test.mjs` resmî programın ünite/çıktı/saat tablosunu metinden ayrıştırıp depodaki yıllık plan verisiyle karşılaştırıyor (Psikoloji 4 ünite/13 çıktı/68+4 saat; Mantık 4 ünite/17 çıktı/68+4 saat). Mutasyonla kanıtlandı. Tuzak notu: Türkçe büyük harf kuralı (varsayılan upper() ile "Çeşitleri" → "ÇEŞITLERI" olur; resmî metin "ÇEŞİTLERİ" yazar → karşılaştırma toLocaleUpperCase("tr") ile yapılmalı). **Çalışma zamanı paketi ve aktivasyon yapılmadı; kapı kapalı kaldı.** Kayıt: `docs/quality/psychology-logic-source-verification-20261210.md`.
+
+Ölçüm: typecheck 0 · sözleşme 1039/1039 · sürüm temeli `contractBaseline` 1039 olarak tazelendi.
+## 10 Aralık 2026 — FEL.10.7.1 vaka onayı kayda geçti (gönderen: MCode)
+
+Öğretmen FEL.10.7.1 (siyaset felsefesi) vaka içeriğini onayladı; kayıt `grade10CaseContentApproval` içine yazıldı (Aytekin YILMAZ, 2026-12-10) ve `tests/philosophy-grade10-case-approval.test.mjs` kayıt listesi güncellendi (dört onaylı vaka: 10.4.1, 10.5.1, 10.6.1, 10.7.1). Dosyanın #161 dönemi notu silinmedi, üzerine kayıt satırı eklendi (geçmiş iz korunur). **Bu vaka onayıdır, havuz onayı değildir:** `grade10PoolContentApproval` kaydı olmadan FEL.10.7.1 havuzu üretime girmez, A/B kapasitesi 2'de (40 ordinal) kalır. Sıradaki adım: FEL.10.7.1 havuz taslağı (4 bileşen × 30 = 120 özgün görev; TYMM izi SBAB14 + F10_U7 kanonik kodları: D1/D3/D16/D19, OB1/OB6, E3.3/E3.5/E3.7/E3.10). Paralel iş: Psikoloji 2026 programından kaynak türetilmiş kanonik veri seti + kaynak parite sözleşmesi (çalışma zamanı paketi ve aktivasyon kapsam dışı; kapı kapalı).
 ## 10 Aralık 2026 — dağıtım kapısındaki yayılma yarışı düzeltildi, sürüm temeli tazelendi, durum değerlendirmesi yapıldı (gönderen: MCode)
 
 Son durum değerlendirmesi yapıldı (ölçümler: docs/quality/status-assessment-20261210.md). Canlı = main: foposophos.com / www / workers.dev → 200/200/200, canlı Workers sürümü a6ad3f8a-085a-4b32-b17a-64d2d9a8eb30, verify-live-deployment.mjs → 21/21 işaret VAR (çıkış 0), CI ve deploy yeşil, açık PR/issue yok, uzak dal yalnız main + v47 (roadmap). Yerel: typecheck 0 hata, sözleşme 1026/1026, Workers build çıkış 0.

@@ -92,3 +92,20 @@ Sıra (P2 planı): ~~10.4~~ → ~~10.6~~ → ~~10.5~~ → **10.7** → 10.8 → 
 (onaylı içerik, ayrı inceleme).
 
 Yerel: 10 Aralık 2026 · gönderen: MCode
+
+## Karar (10 Aralık 2026)
+
+Öğretmen (Aytekin YILMAZ) FEL.10.7.1 vaka içeriğini **onayladı**. Kayıt `grade10CaseContentApproval`
+haritasına yazıldı (`FEL.10.7.1`, 2026-12-10) ve `tests/philosophy-grade10-case-approval.test.mjs`
+kayıt listesi bu çıktıyla güncellendi: artık dört onaylı vaka var (10.4.1, 10.5.1, 10.6.1, 10.7.1).
+
+Dosya başındaki "#161 dönemi" notu **silinmedi**; onay kaydının üstüne açıklayıcı bir satır eklendi.
+Geçmiş kayıt ve denetim izi yeniden yazılmaz (AGENTS.md çalışma kuralları).
+
+**Bu onay vaka onayıdır; havuz onayı değildir.** `grade10PoolContentApproval` içine kayıt yazılmadığı
+için FEL.10.7.1 havuzu üretime girmez ve A/B kapasitesi **2'de (40 ordinal)** kalır.
+
+Sıradaki adım: FEL.10.7.1 havuz taslağı — 4 bileşen × 30 = 120 özgün görev; TYMM izi SBAB14 ile
+F10_U7'nin kanonik kodlarından (D1/D3/D16/D19 değerleri, OB1/OB6 okuryazarlık, E3.3/E3.5/E3.7/E3.10
+eğilimleri); PR #301'de sabitlenen üç kural uygulanacak: birebir alıntı disiplini, havuz-bağlam
+sözleşmesi ayrımı, ordinal kapasite güncellemesi.

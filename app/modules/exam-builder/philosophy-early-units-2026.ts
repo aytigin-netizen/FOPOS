@@ -85,6 +85,10 @@ export const grade10CaseContentApproval: Readonly<Record<string, { approvedBy: s
   'FEL.10.4.1': { approvedBy: 'Aytekin YILMAZ', approvedAt: '2026-12-08' },
   'FEL.10.5.1': { approvedBy: 'Aytekin YILMAZ', approvedAt: '2026-12-09' },
   'FEL.10.6.1': { approvedBy: 'Aytekin YILMAZ', approvedAt: '2026-12-08' },
+  // 10 Aralık 2026: FEL.10.7.1 (siyaset felsefesi) vakası, inceleme paketi (docs/quality/
+  // grade10-case-review-10-7-20261210.md) üzerinden incelendi ve onaylandı. Kayıt açılınca
+  // bu çıktının A/B kapasitesi değişmez: havuz onayı ayrı bir kayıttır.
+  'FEL.10.7.1': { approvedBy: 'Aytekin YILMAZ', approvedAt: '2026-12-10' },
 };
 // Mevcut görevlerin düzeyleri ve konumları korunur; ortak metinde iki etki yönü açıklaştırılır; havuz görevleri sona eklenir.
 function withExtraTasks(focuses: Focus[], extras: Task[][]): Focus[] {

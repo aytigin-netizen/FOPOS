@@ -11,13 +11,15 @@ const unitCodeFor = (outcomeCode) => {
 };
 
 // 8 Aralık 2026: FEL.10.4.1 ve FEL.10.6.1 vakaları; 9 Aralık 2026: FEL.10.5.1 vakası incelendi ve
-// onaylandı. Vaka onayı, görev havuzu onayından ayrı bir kayıttır: grade10PoolContentApproval havuzu
+// onaylandı; 10 Aralık 2026: FEL.10.7.1 (siyaset felsefesi) vakası inceleme paketi üzerinden onaylandı.
+// Vaka onayı, görev havuzu onayından ayrı bir kayıttır: grade10PoolContentApproval havuzu
 // açar, bu harita vaka metnini onaylar.
-test('vaka onay kaydı FEL.10.4.1, FEL.10.5.1 ve FEL.10.6.1 için yazılıdır', () => {
+test('vaka onay kaydı FEL.10.4.1, FEL.10.5.1, FEL.10.6.1 ve FEL.10.7.1 için yazılıdır', () => {
   assert.deepEqual(grade10CaseContentApproval['FEL.10.4.1'], { approvedBy: 'Aytekin YILMAZ', approvedAt: '2026-12-08' });
   assert.deepEqual(grade10CaseContentApproval['FEL.10.5.1'], { approvedBy: 'Aytekin YILMAZ', approvedAt: '2026-12-09' });
   assert.deepEqual(grade10CaseContentApproval['FEL.10.6.1'], { approvedBy: 'Aytekin YILMAZ', approvedAt: '2026-12-08' });
-  assert.deepEqual(Object.keys(grade10CaseContentApproval).sort(), ['FEL.10.4.1', 'FEL.10.5.1', 'FEL.10.6.1']);
+  assert.deepEqual(grade10CaseContentApproval['FEL.10.7.1'], { approvedBy: 'Aytekin YILMAZ', approvedAt: '2026-12-10' });
+  assert.deepEqual(Object.keys(grade10CaseContentApproval).sort(), ['FEL.10.4.1', 'FEL.10.5.1', 'FEL.10.6.1', 'FEL.10.7.1']);
 });
 
 test('onaylanan her vaka üretimde kapsanır ve içerik üretir', () => {
