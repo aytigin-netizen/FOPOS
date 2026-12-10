@@ -1,5 +1,9 @@
 # FOPOS — Güncel düzeltme durumu
 
+## 9 Aralık 2026 — FEL.10.5.1 görev havuzu taslağı hazırlandı (gönderen: MCode)
+
+P2'nin üçüncü havuzu yazıldı: FEL.10.5.1 (ahlak felsefesi) için dört bileşen (kavram · problem · değerlendirme · inceleme) × 30 özgün görev = **120 görev**; düzey başına 6, toplam düzey başına 8. Görevler vakaya bağlıdır (sınıftaki yalan tartışması üzerine evrensel ahlak yasasının imkânı sorusu, ortak yargı ile ortak ihtiyacın yarışı, koşulların belirleyiciliğinden sorumluluğu reddeden üçüncü ses, iki habersiz toplumun masum zarar yasağı üzerine düşünce deneyi); erdem ve kuram ayrıntısı kapsam dışıdır. Her görev TYMM izi taşır (SBAB14 + yedi eğilim + beş değer + iki okuryazarlık + süreç bileşeni) ve iz kanonik F10_U5 program verisiyle karşılaştırılır. Sözleşme `tests/philosophy-grade10-unit5-pool.test.mjs` (10 test) `test:contracts`a eklendi. Kapı kapalı: onay kaydı eklenene kadar havuz üretime girmez, A/B kapasitesi 2'de kalır. Yerel: 1021/1021 sözleşme, typecheck/lint temiz, build başarılı; yuva envanteri değişmedi (100 jenerik). Kayıt: `docs/quality/grade10-unit5-1-pool-20261209.md`.
+
 ## 9 Aralık 2026 — FEL.10.5.1 vaka onayı kayda geçti, inceleme-notu kör noktası kapatıldı (gönderen: MCode)
 
 Öğretmen 9 Aralık 2026'da FEL.10.5.1 (ahlak felsefesi) vaka içeriğini onayladı; kayıt `grade10CaseContentApproval` içine yazıldı (Aytekin YILMAZ, 2026-12-09) ve `philosophy-cases-10-5.ts` başlığındaki "öğretmen incelemesi bekliyor" notu onay notuyla değiştirildi. Sözleşme üç kaydı denetliyor; inceleme paketinde kaydedilen kör nokta da kapatıldı: not taraması büyük/küçük harf duyarsız yapıldı, tüm vaka dosyalarında bekleyen not kalmadığı doğrulandı. Vaka onayı havuz kapısını açmaz: A/B kapasitesi 2'de kalır. Sıradaki adım FEL.10.5.1 havuz taslağı (4 bileşen × 30 özgün görev). Kayıt: `docs/quality/grade10-case-approval-10-5-20261209.md`.
