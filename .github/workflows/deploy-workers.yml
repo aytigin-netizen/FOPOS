@@ -125,6 +125,14 @@ jobs:
 
       # Deploy adımı yeşil olsa bile yeni sürümün gerçekten canlıda olduğunu
       # doğrular. Aksi hâlde "başarılı görünen ama etkisiz" dağıtım olur.
+      # Deploy adımı yeşil olsa bile yeni sürümün gerçekten canlıda olduğunu
+      # doğrular. Aksi hâlde "başarılı görünen ama etkisiz" dağıtım olur.
+      #
+      # Sürüm, Cloudflare dağıtımları listesine birkaç saniye gecikmeli yayılabilir.
+      # 10 Aralık 2026'da bu tek seferlik okuma yüzünden 08f9cad dağıtımı yanlışlıkla
+      # kırmızıya düştü: canlı sürüm bir önceki sürümü gösteriyordu, dağıtım ise
+      # başarılıydı. Bu yüzden okuma SINIRLI sayıda denemeyle tekrarlanır; denemeler
+      # tükenirse hata verilir. Gerçek dağıtım hatası yine kırmızıya düşer.
       - name: Confirm deployed version is live
         run: |
           set -euo pipefail
@@ -133,19 +141,25 @@ jobs:
             echo "::error::Dağıtım sürüm kimliği okunamadı."
             exit 1
           fi
-          live="$(curl -s \
-            -H "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}" \
-            "https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/workers/scripts/fopos-ders-studyosu/deployments" \
-            | node -e "let raw='';process.stdin.on('data',d=>raw+=d).on('end',()=>{
-                const list=(JSON.parse(raw).result?.deployments)||[];
-                list.sort((a,b)=>String(b.created_on).localeCompare(String(a.created_on)));
-                console.log(list[0]?.versions?.[0]?.version_id||'');
-              })")"
-          if [[ "${live}" != "${expected}" ]]; then
-            echo "::error::Canlı sürüm dağıtılan sürümle eşleşmiyor. beklenen=${expected} canlı=${live}"
-            exit 1
-          fi
-          echo "✓ Canlı sürüm doğrulandı: ${live}"
+          live=""
+          for attempt in $(seq 1 12); do
+            live="$(curl -s \
+              -H "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}" \
+              "https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/workers/scripts/fopos-ders-studyosu/deployments" \
+              | node -e "let raw='';process.stdin.on('data',d=>raw+=d).on('end',()=>{
+                  const list=(JSON.parse(raw).result?.deployments)||[];
+                  list.sort((a,b)=>String(b.created_on).localeCompare(String(a.created_on)));
+                  console.log(list[0]?.versions?.[0]?.version_id||'');
+                })")"
+            if [[ "${live}" == "${expected}" ]]; then
+              echo "✓ Canlı sürüm doğrulandı: ${live} (${attempt}. deneme)"
+              exit 0
+            fi
+            echo "Canlı sürüm henüz yayılmadı (${attempt}/12 deneme): beklenen=${expected} canlı=${live}"
+            sleep 10
+          done
+          echo "::error::Canlı sürüm dağıtılan sürümle eşleşmiyor. beklenen=${expected} canlı=${live}"
+          exit 1
 
       - name: Verify live deployment
         run: |
