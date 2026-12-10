@@ -51,6 +51,17 @@ ordinalinde tam bir kez çıkar. Kapasite beklentisi de `poolCapacity` içine ya
 Yeni onay işareti `Aytekin YILMAZ` + `2026-12-10` çiftini arar; bu tarih kaynakta yalnız onay kaydında
 geçtiği için canlıdaki varlığı doğrudan kanıttır.
 
+## Canlı ölçüm (PR #309 sonrası)
+
+| Ölçüm | Sonuç |
+| --- | --- |
+| PR | #309 → merge `0835dae` (main) |
+| CI (main push) | başarılı |
+| Deploy (Cloudflare Workers) | başarılı, otomatik (main push) |
+| `https://foposophos.com` | **200** |
+| `https://www.foposophos.com` | **200** |
+| Canlı işaret doğrulaması | 21/21 işaret **VAR** (18 içerik + 3 onay: #238 2026-10-17, #301 2026-12-09, #309 2026-12-10); 58 JS parçası indirildi; çıkış kodu 0 |
+
 ## Ölçüm (yerel)
 
 - `npm run typecheck` → 0 hata
