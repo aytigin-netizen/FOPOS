@@ -8,10 +8,10 @@ import { grade10PoolContentApproval } from '../app/modules/exam-builder/philosop
 import { case1051 } from '../app/modules/exam-builder/philosophy-cases-10-5.ts';
 import { grade10Unit51Pool } from '../app/modules/exam-builder/philosophy-grade10-unit5-pool-2026.ts';
 
-// FEL.10.5.1 (Ahlak felsefesi) havuz taslağı: dört bileşende de düzey başına 8 görev
+// FEL.10.5.1 (Ahlak felsefesi) havuzu: dört bileşende de düzey başına 8 görev
 // (şablondan 2 + havuzdan 6). Mevcut 10 şablon görev ve sırası değişmez; vakanın kendi görev
-// geçersiz kılmaları (vicdan, belirlenme ile zorlama) korunur. Havuz, öğretmen onayı verilene
-// kadar üretime girmez.
+// geçersiz kılmaları (vicdan, belirlenme ile zorlama) korunur. Havuz 10 Aralık 2026 öğretmen
+// onayıyla üretime açılmıştır (grade10PoolContentApproval).
 const production = resolveExamContentEngine('philosophy');
 const engine = { ...production, generate: generatePhilosophyExamReviewContent, parallelOrdinal: philosophyReviewParallelOrdinal };
 const LEVELS = ['understand', 'apply', 'analyze', 'evaluate', 'create'];
@@ -123,28 +123,41 @@ test('FEL.10.5.1 havuzu: TYMM izi dengelidir — yedi eğilim, beş değer, iki 
   }
 });
 
-test('FEL.10.5.1 havuzu: onay kapısı kapalı — üretim kapasitesi 2, havuz görevleri üretilmiyor', () => {
-  assert.equal(philosophyPoolApproved(CODE), false);
-  assert.equal(philosophyCaseCapacity(CODE), 2);
-  assert.equal(production.variantPoolFor([CODE]), 2);
-  for (const level of LEVELS) for (let ordinal = 0; ordinal < 40; ordinal++) {
-    assert.equal(isPoolStem(production.generate(input(ordinal, level)).text), false, `${level} ordinal ${ordinal}`);
-  }
+test('FEL.10.5.1 havuzu: 10 Aralık 2026 öğretmen onayıyla açık — kapasite 8, havuz görevleri üretilir', () => {
+  assert.deepEqual(grade10PoolContentApproval[CODE], { approvedBy: 'Aytekin YILMAZ', approvedAt: '2026-12-10' });
+  assert.equal(philosophyPoolApproved(CODE), true);
+  assert.equal(philosophyCaseCapacity(CODE), 8);
+  assert.equal(production.variantPoolFor([CODE]), 8);
+  let seen = 0;
+  for (const level of LEVELS) for (let ordinal = 0; ordinal < 160; ordinal++) if (isPoolStem(production.generate(input(ordinal, level)).text)) seen++;
+  assert.ok(seen > 0, 'onaylı havuzun görevleri üretimde görünmeli');
 });
 
-test('FEL.10.5.1 havuzu: onay kaydı eklendiğinde kapı açılır ve kapasite 8 olur', () => {
-  grade10PoolContentApproval[CODE] = { approvedBy: 'TEST', approvedAt: '2026-12-09' };
+test('FEL.10.5.1 havuzu: onay kaydı kaldırılırsa kapı kapanır (kapı bozulmamış)', () => {
+  const saved = grade10PoolContentApproval[CODE];
+  delete grade10PoolContentApproval[CODE];
   try {
-    assert.equal(philosophyPoolApproved(CODE), true);
-    assert.equal(philosophyCaseCapacity(CODE), 8);
-    assert.equal(production.variantPoolFor([CODE]), 8);
-    let seen = 0;
-    for (const level of LEVELS) for (let ordinal = 0; ordinal < 160; ordinal++) if (isPoolStem(production.generate(input(ordinal, level)).text)) seen++;
-    assert.ok(seen > 0, 'onaylı havuzun görevleri üretimde görünmeli');
+    assert.equal(philosophyPoolApproved(CODE), false);
+    assert.equal(philosophyCaseCapacity(CODE), 2);
+    assert.equal(production.variantPoolFor([CODE]), 2);
+    for (const level of LEVELS) for (let ordinal = 0; ordinal < 40; ordinal++) {
+      assert.equal(isPoolStem(production.generate(input(ordinal, level)).text), false, `${level} ordinal ${ordinal}`);
+    }
   } finally {
-    delete grade10PoolContentApproval[CODE];
+    grade10PoolContentApproval[CODE] = saved;
   }
-  assert.equal(philosophyPoolApproved(CODE), false);
+  assert.equal(philosophyPoolApproved(CODE), true);
+});
+
+test('FEL.10.5.1 havuzu: onay kaydı geri konunca kapı yeniden açılır (kayıt kalıcıdır)', () => {
+  const saved = grade10PoolContentApproval[CODE];
+  delete grade10PoolContentApproval[CODE];
+  try {
+    assert.equal(production.variantPoolFor([CODE]), 2);
+  } finally {
+    grade10PoolContentApproval[CODE] = saved;
+  }
+  assert.equal(production.variantPoolFor([CODE]), 8);
 });
 
 test('FEL.10.5.1 havuzu: inceleme aracı onay bekleyen havuzu öğretmene gösterir', () => {
