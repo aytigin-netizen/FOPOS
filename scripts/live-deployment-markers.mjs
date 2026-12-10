@@ -49,4 +49,5 @@ export const MARKERS = [
 export const APPROVAL_MARKERS = [
   { pr: "#238", who: "Aytekin YILMAZ", date: "2026-10-17" },
   { pr: "#301", who: "Aytekin YILMAZ", date: "2026-12-09" },
+  { pr: "#309", who: "Aytekin YILMAZ", date: "2026-12-10" },
 ];
