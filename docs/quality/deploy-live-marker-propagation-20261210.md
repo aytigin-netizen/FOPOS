@@ -97,6 +97,24 @@ Böylece yayılma yarışı **2 dakikaya kadar** soğurulur (12 × 10 sn); gerç
 
 Üç mutasyon da testi kırdı; dosya geri alınınca yeşil döndü.
 
+## Düzeltme sonrası doğrulama (ölçüldü)
+
+PR #315 squash merge → main `c87d866`. CI **#844** ve Deploy **#61** (run `48629837787`,
+job `149450453376`) **yeşil**.
+
+| Zaman | Olay | Sonuç |
+| --- | --- | --- |
+| 19:35:41 | sürüm doğrulama | ✓ Canlı sürüm doğrulandı: `72895964-7b66-4286-8831-9aada793a591` (1. deneme) |
+| 19:35:41 | işaret kontrolü başladı | "Canlı işaret kontrolü (1/12 deneme)…" |
+| 19:35:45 | işaret kontrolü bitti | 58 JS parçası, 0 erişilemeyen → **21/21 işaret VAR** → ✓ 1. denemede başarılı |
+| — | koşu sonucu | **success** (0 hata) |
+
+Yerel karşılık ölçümü 19:36:33 UTC: `https://foposophos.com` → 200, `https://www.foposophos.com` → 200,
+`node scripts/verify-live-deployment.mjs https://foposophos.com` → 21/21 VAR, çıkış 0.
+
+Bu koşuda kenar önbelleği zaten tazeydi (1. deneme yetti); düzeltmenin değeri, 19:13 teki gibi
+yarışlarda **12 denemeye kadar** beklemesidir. Kapı, eski sürüm gerçekten canlıdaysa yine kırmızıya düşer.
+
 ## Ölçüm (yerel, bu düzeltmeden sonra)
 
 - `npm run typecheck` → 0 hata

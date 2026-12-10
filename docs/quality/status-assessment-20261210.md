@@ -7,12 +7,12 @@ Bu belge 10 Aralık 2026 akşamı yapılan ölçümün kaydıdır. Her satır bi
 | Ölçüm | Sonuç | Nasıl ölçüldü |
 | --- | --- | --- |
 | foposophos.com / www / workers.dev | 200 / 200 / 200 | curl |
-| Canlı Workers sürümü | a6ad3f8a-085a-4b32-b17a-64d2d9a8eb30 | Deploy iş akışı özeti (commit 4dcd251) |
+| Canlı Workers sürümü | 72895964-7b66-4286-8831-9aada793a591 | Deploy iş akışı özeti (commit c87d866) |
 | Canlı içerik işaretleri | **21/21 VAR** (18 içerik + 3 onay: 2026-10-17, 2026-12-09, 2026-12-10) | node scripts/verify-live-deployment.mjs https://foposophos.com → çıkış 0 |
-| CI (main @ 4dcd251) | yeşil | GitHub Actions |
-| Deploy (main @ 4dcd251) | yeşil | GitHub Actions |
+| CI (main @ c87d866) | yeşil | GitHub Actions (run #844) |
+| Deploy (main @ c87d866) | yeşil | GitHub Actions (run #61) |
 | Yerel typecheck | 0 hata | npm run typecheck |
-| Yerel sözleşme testleri | **1026/1026** | npm run test:contracts |
+| Yerel sözleşme testleri | **1054/1054** | npm run test:contracts |
 | Yerel Workers build | çıkış 0 | npm run build:workers |
 | Açık PR / açık issue | 0 / 0 | GitHub API |
 | Uzak dal | main + feature/v47-secure-teacher-workspace (roadmap) | git ls-remote |
@@ -45,6 +45,8 @@ Kapasite ölçümü kaynağı: philosophyCaseCapacity() — düzey başına üre
 **Kök neden:** "Confirm deployed version is live" adımı canlı sürümü **tek sefer** okuyordu. Cloudflare dağıtımı yeni sürümü listesine birkaç saniye gecikmeli yayıyor, okuma eski sürümü görüyor ve adım yanlışlıkla başarısız oluyordu. Sonraki push aynı kapıdan geçtiği için kırmızı koşu kendiliğinden düzelmiş görünüyordu; gerçek kusur tekrar edebilir bir yarıştı ve tekrarlanırsa canlı main in gerisinde kalabilirdi.
 
 **Düzeltme:** adım artık sınırlı sayıda deniyor (12 deneme, 10 sn arayla). Eşleşme gerçekleşirse yeşile döner; denemeler tükenirse hata verir — gerçek dağıtım hatası yine kırmızıya düşer, hata yutulmaz. Koruyan sözleşme: tests/deploy-live-version-retry.test.mjs (3 test). **Mutasyonla kanıtlandı:** döngü kaldırıldığında 3 testten 2 si kırılıyor (ölü assertion değil).
+
+**Aynı sınıftan ikinci yarış:** 10 Aralık 2026 19:13 te işaret adımı aynı biçimde kırmızıya düştü — bkz. 11. madde.
 
 ### 2 — Sürüm temeli bayattı, CI yanlış bilgi yayımlıyordu (düzeltildi)
 
@@ -111,6 +113,29 @@ Düzeltildi ve kalıcı sözleşmeye bağlandı: `tests/pool-fidelity-contract.t
 
 23 dal → 3 → **2** (main + feature/v47-secure-teacher-workspace). v47 roadmap olarak korunuyor (docs/quality/branch-decision-v47-20261208.md).
 
+### 11 — Dağıtım kapısının ikinci yarışı: canlı işaret adımı (düzeltildi)
+
+PR #314 merge edildi, deploy çalıştı, koşu **yanlış kırmızıya** düştü (run #60, job #149434838303).
+Dağıtım kusuru değildi: "Confirm deployed version is live" adımı 19:13:42 de **1. denemede** geçmişti
+(sürüm `59ea5466-8ee3-4f00-a732-5bf1cff1848a`); 19:13:47 deki işaret kontrolü ise 51 JS parçası
+indirdi, **6 adaya ulaşamadı** ve 9 işareti eksik buldu.
+
+**Kök neden (ölçüm):** ulaşılamayan 6 adres, yeni derlemenin değil **önceki** derlemenin parça
+adresleriydi (`assets/ExamBuilder-DsqG1NZL.js`; aynı adres 19:23 UTC de ölçüldü → **404**). Yani yeni
+derleme canlıydı, ama kenar önbelleği **eski index.html dosyasını** sunuyordu; doğrulama betiği 6 parçayı
+indiremedi ve yeni içerik hiç görünmedi. Aynı commit 19:23:09 UTC de yerelde **21/21** geçti
+(58 parça, 0 erişilemeyen, çıkış 0), foposophos.com ve www.foposophos.com → 200/200.
+
+**Düzeltme:** "Verify live deployment" adımı artık sürüm adımıyla **aynı sınırlı deneme döngüsünü**
+kullanıyor (12 deneme × 10 sn; işaretler bulununca yeşil, tükenince `::error::` + `exit 1`). Kapı
+zayıflatılmadı, ölçüm penceresi düzeltildi. Koruyan sözleşme:
+`tests/deploy-live-marker-retry.test.mjs` (4 test) — mutasyonla kanıtlandı (döngü kaldırıldı → 1 test;
+`exit 1` kaldırıldı → 2 test; betik çağrısı kaldırıldı → 2 test kırıldı).
+Belge: `docs/quality/deploy-live-marker-propagation-20261210.md`.
+
+**Doğrulama:** PR #315 merge → main `c87d866` → CI #844 ve Deploy #61 **yeşil**; işaret kontrolü
+1. denemede geçti (19:35:45, 58 parça, 0 erişilemeyen). Canlı sürüm `72895964-7b66-4286-8831-9aada793a591`.
+
 ## 4. Sıradaki işlem (belirlenen)
 
 Kapalı ve riskli olan teknik işler (1 ve 2) bu turda düzeltildi; kapılar artık güvenilir. Bundan sonra sıra, **P2 içerik hattının dördüncü adımına** gelir: FEL.10.7.1 vaka onayı.
@@ -122,7 +147,14 @@ Yürütme planındaki dört adım (docs/quality/grade10-pool-review-20261208.md)
 3. Öğretmen havuz onayı → grade10PoolContentApproval kaydı
 4. Kapının açılması ve dağıtım → merge + deploy + canlı ölçüm
 
-10.4 ve 10.6 bu hattı 8-9 Aralık ta, 10.5 ise 9-10 Aralık ta geçti. **10.7.1 in 1. adımı öğretmenin kararına bağlı:** onay verilirse kayıt yazılır, başlık notu onay notuyla değiştirilir, sözleşme güncellenir ve 2. adıma (120 özgün görevlik havuz taslağı) geçilir.
+10.4 ve 10.6 bu hattı 8-9 Aralık ta, 10.5 ise 9-10 Aralık ta geçti. **10.7.1 hattı 10 Aralık
+2026 da kapandı:** vaka onayı (1. adım) → havuz taslağı (2. adım) → havuz onayı (3. adım) → merge +
+deploy + canlı ölçüm (4. adım). Kapasite 2 → 8; canlı ölçüm 21/21.
+
+**Sıra şimdi 10.8 ve 10.9 da:** her ikisinde de 1. adım (vaka onayı) öğretmenin kararına bağlı —
+başlıktaki "ÖĞRETMEN ONAYI" notu resmî kayıt değil. Onay kaydı yazılırsa 2. adım (120 özgün görevlik
+havuz taslağı) ve 3. adım (havuz onayı) çalışır. 10.9 için ayrıca üç nokta karara bağlı: "yasa"
+çelişkisi (kapsam notu ile `answer` alanı) ve iki tırnaklı analist ifadesi.
 
 ## 5. Bu turun sonundaki durum (10 Aralık 2026 akşamı)
 
@@ -141,7 +173,17 @@ Değerlendirme yapıldıktan sonra öğretmen kararıyla üç iş yürütüldü:
    `docs/quality/psychology-logic-source-verification-20261210.md`. **Çalışma zamanı paketi ve
    aktivasyon yapılmadı** — kapı kapalı kaldı (AGENTS.md).
 
-Ölçüm (tur sonu): typecheck 0 · sözleşme **1039/1039** · lint 0 hata · build:workers çıkış 0.
-Canlı = main `85c4e29`, canlı Workers sürümü `d0558c9d-2948-472f-a845-1dd729edc3f5` (yayılma bekleme
-adımı 1. denemede eşleşti), 21/21 canlı işaret, foposophos.com / www / workers.dev → 200/200/200,
-0 açık PR / 0 açık issue.
+4. **FEL.10.7.1 havuz onayı alındı ve kapı açıldı.** `grade10PoolContentApproval` içine
+   `FEL.10.7.1` (2026-12-10) yazıldı → üretimde A/B kapasitesi **2 → 8**. Vaka onayı ile havuz onayı
+   ayrı kayıtlardır; ikisi de açıktır. Kayıt:
+   `docs/quality/grade10-pool-approval-10-7-20261210.md`.
+5. **Havuz sadakat sözleşmesi kalıcılaştı.** `tests/pool-fidelity-contract.test.mjs` (K1 yakın-tekrar,
+   K2 alıntı sadakati, K3 metin atfı) + `tests/early-exam-template-baseline.test.mjs` (saf envanter
+   tabanı). Mutasyon kanıtıyla boş güvence değil.
+6. **Deploy kapısının ikinci yarışı ölçüldü ve kapatıldı** (11. madde): PR #315 → main `c87d866` →
+   CI #844 ve Deploy #61 **yeşil**.
+
+Ölçüm (tur sonu): typecheck 0 · sözleşme **1054/1054** · lint 0 hata (9 uyarı) · build:workers çıkış 0.
+Canlı = main `c87d866`, canlı Workers sürümü `72895964-7b66-4286-8831-9aada793a591` (sürüm
+doğrulama 1. denemede, işaret doğrulama 1. denemede eşleşti), 21/21 canlı işaret, foposophos.com /
+www / workers.dev → 200/200/200, 0 açık PR / 0 açık issue.
