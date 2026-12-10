@@ -1,5 +1,11 @@
 # FOPOS — Güncel Devir Kaydı
 
+## 10 Aralık 2026 — FEL.10.7.1 havuz taslağı hazır (gönderen: MCode)
+
+FEL.10.7.1 görev havuzu taslağı yazıldı: 120 özgün görev (4 bileşen × 30, düzey başına 6), TYMM izli, vakaya bağlı; 11 testlik sözleşmesi `tests/philosophy-grade10-unit7-pool.test.mjs` ile korunuyor. **Kapı kapalı** — havuz onayı (`grade10PoolContentApproval`) olmadan üretime girmez, A/B kapasitesi 2 de kalır. Sıradaki adım: öğretmen havuz onayı → kayıt + sözleşme güncellemesi → merge + deploy + canlı ölçüm (kapasite 2 → 8). Sonra 10.8 → 10.9 → jenerik yuvalar (FEL.10.1.1 / 10.2.1 / 10.2.2). Paralel iş: Psikoloji/Mantık kaynak tablo parite sözleşmesi eklendi; çalışma zamanı paketi ve aktivasyon kapsam dışı (kapı kapalı). Açık madde: FEL.10.3.1 havuzundaki 74 benzer tırnak deseni; foposophos.com MX kaydı.
+## 10 Aralık 2026 — FEL.10.7.1 vaka onayı tamam (gönderen: MCode)
+
+Öğretmen FEL.10.7.1 vaka metnini onayladı; kayıt `grade10CaseContentApproval` haritasına yazıldı ve sözleşme testinin kayıt listesi güncellendi (dört onaylı vaka: 10.4.1, 10.5.1, 10.6.1, 10.7.1). Vaka onayı havuz kapısını açmaz: FEL.10.7.1 in A/B kapasitesi 2 de (40 ordinal) kalır. Sıradaki adım: FEL.10.7.1 havuz taslağı (4 bileşen × 30 = 120 özgün görev, TYMM izli, PR #301 kurallarıyla) → havuz onayı → merge + deploy + canlı ölçüm. Sıra: ~~10.4~~ → ~~10.6~~ → ~~10.5~~ → ~~10.7~~ (vaka) → 10.8 → 10.9 → jenerik yuvalar. Açık madde: FEL.10.3.1 havuzundaki 74 benzer tırnak deseni; Psikoloji/Mantık paketi; foposophos.com MX kaydı.
 ## 10 Aralık 2026 — dağıtım kapısı düzeltildi, sürüm temeli tazelendi (gönderen: MCode)
 
 Durum değerlendirmesi tamam: docs/quality/status-assessment-20261210.md. Ölçüm: canlı = main (4dcd251), canlı sürüm a6ad3f8a-085a-4b32-b17a-64d2d9a8eb30, 21/21 canlı işaret, typecheck 0, sözleşme 1026/1026, Workers build çıkış 0.
