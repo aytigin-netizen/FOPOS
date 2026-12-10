@@ -1,5 +1,12 @@
 # FOPOS — Güncel Devir Kaydı
 
+## 10 Aralık 2026 — dağıtım kapısı düzeltildi, sürüm temeli tazelendi (gönderen: MCode)
+
+Durum değerlendirmesi tamam: docs/quality/status-assessment-20261210.md. Ölçüm: canlı = main (4dcd251), canlı sürüm a6ad3f8a-085a-4b32-b17a-64d2d9a8eb30, 21/21 canlı işaret, typecheck 0, sözleşme 1026/1026, Workers build çıkış 0.
+
+Yapılanlar: (1) Deploy iş akışındaki "Confirm deployed version is live" adımı artık sınırlı sayıda deneyerek canlı sürümün yayılmasını bekliyor — 10 Aralık 05:03 teki yanlış kırmızı dağıtımın (08f9cad) kök nedeni buydu; koruyan sözleşme tests/deploy-live-version-retry.test.mjs. (2) config/release-baseline-2026.2.json tazelendi (4dcd251… / a6ad3f8a… / 1026) ve sözleşme testinin sabitleri eşlendi.
+
+Sıradaki adım: FEL.10.7.1 vaka onayı → kayıt (grade10CaseContentApproval) + başlık notunun onay notuyla değiştirilmesi → havuz taslağı (4 bileşen × 30 = 120 özgün görev) → havuz onayı → deploy + canlı ölçüm. Sonra 10.8 → 10.9 → jenerik yuvalar (FEL.10.1.1 / 10.2.1 / 10.2.2). Açık madde: FEL.10.3.1 havuzundaki 74 benzer tırnak deseni; Psikoloji/Mantık paketi; foposophos.com MX kaydı.
 ## 10 Aralık 2026 — FEL.10.7.1 vaka inceleme paketi hazır (gönderen: MCode)
 
 P2 sırasının dördüncü çıktısı FEL.10.7.1 (siyaset felsefesi) için vaka inceleme paketi yazıldı: `docs/quality/grade10-case-review-10-7-20261210.md`. Önemli ölçüm: dosyada bekleyen inceleme notu yok ama başlıkta #161 döneminden kalma "ÖĞRETMEN ONAYI" bildiren not var; buna karşılık `grade10CaseContentApproval` içinde FEL.10.7.1 kaydı YOK — onay kararı bu paket üzerinden yeniden teyit edilmeli, kayıt kararla birlikte yazılmalı. Müfredat bağı (F10_U7) ve alıntı sadakati ölçüldü; öğrenci sesi alanları bağlamda birebir; ünitenin TYMM kodları farklı (D1 Adalet, D19 Vatanseverlik, OB6 Vatandaşlık Okuryazarlığı). Sıradaki adım: öğretmen vaka onayı → kayıt + sözleşme güncellemesi → havuz taslağı (4 bileşen × 30). Sıra: ~~10.4~~ → ~~10.6~~ → ~~10.5~~ → **10.7** → 10.8 → 10.9 → jenerik yuvalar. Açık madde: FEL.10.3.1 havuzundaki 74 benzer tırnak deseni.

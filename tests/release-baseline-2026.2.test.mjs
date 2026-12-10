@@ -20,10 +20,10 @@ const curriculum = getCurriculumContext("philosophy");
 test("2026.2 sürüm temeli kabul kimliklerini sabit tutar", () => {
   assert.equal(baseline.schemaVersion, "1.0.0");
   assert.equal(baseline.baselineId, "OPUS-FOPOS-2026.2-INTEGRATED-REGRESSION");
-  assert.equal(baseline.acceptedMainCommit, "067836c7c2d6e12a269e3c950f8ebc9137156907");
-  assert.equal(baseline.acceptedLiveVersion, "d974777f-afce-41c3-b046-c803cd582ffa");
+  assert.equal(baseline.acceptedMainCommit, "4dcd251ba23983b24d4ec95053e63f12427bb62e");
+  assert.equal(baseline.acceptedLiveVersion, "a6ad3f8a-085a-4b32-b17a-64d2d9a8eb30");
   assert.equal(baseline.tests.targetedIntegratedBaseline, 60);
-  assert.equal(baseline.tests.contractBaseline, 963);
+  assert.equal(baseline.tests.contractBaseline, 1026);
 });
 
 test("sürüm temeli kanonik runtime ile 15 ünite, 22 çıktı ve 68 hafta eşleşir", () => {
