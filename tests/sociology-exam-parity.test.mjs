@@ -910,7 +910,7 @@ test('F10: Felsefe üreticisi kapsanan çıktıları doğru bildirir; kapsanmaya
 // ---- Felsefe: genel vaka testleri (yeni ünite = bu listeye bir satır) ----
 const caseModules = { 'FEL.10.5.1': ['philosophy-cases-10-5.ts', 'case1051'], 'FEL.10.6.1': ['philosophy-cases-10-6.ts', 'case1061'], 'FEL.10.7.1': ['philosophy-cases-10-7.ts', 'case1071'], 'FEL.10.8.1': ['philosophy-cases-10-8.ts', 'case1081'], 'FEL.10.9.1': ['philosophy-cases-10-9.ts', 'case1091'] };
 // Onaylı havuzu olan çıktının kapasitesi büyür: 10 şablon + 30 havuz görevi × 4 bileşen = 160 ordinal.
-const poolCapacity = { 'FEL.10.6.1': 160 };
+const poolCapacity = { 'FEL.10.5.1': 160, 'FEL.10.6.1': 160 };
 // Her vakanın ayırt edici ifadesi: başka bir ünitenin çıktısına sızmamalı.
 const caseMarkers = { 'FEL.10.3.1': /buz küpü/i, 'FEL.10.4.1': /binlerce kişi|haberi doğru bulan/i, 'FEL.10.5.1': /ahlak yasası/i, 'FEL.10.6.1': /oranları ve renk uyumu|soyut tablo/i, 'FEL.10.7.1': /kar fırtınası|dinlenme tesisi/i, 'FEL.10.8.1': /gökyüzünü izleyen|düzenli hareketi/i, 'FEL.10.9.1': /bilim şenliği|dolunayda/i };
 for (const [code, [file, exportName]] of Object.entries(caseModules)) {
@@ -994,11 +994,14 @@ test('G FEL.10.5.1: ahlak vakası — kapsam notu, olgu–değer ayrımı, kuşk
  // Hakem düzeltmeleri: vicdan/kötü görevi (create) ve belirlenme–zorlama ayrımı görevi (evaluate); ikisi de iki yanıtı da kabul eder.
  const conscience = all.filter(q => q.text.includes('vicdanı ne yapmalıdır'));
  assert.ok(conscience.length > 0 && conscience.every(q => q.answer.includes('Yanıt 1') && q.answer.includes('Yanıt 2')));
- for (const level of ['understand', 'apply', 'analyze', 'evaluate', 'create']) {
-  // Görev bankası bir permütasyondur: her düzeyde vicdan görevi 40 ordinal içinde tam bir kez çıkar.
-  const n = [...Array(40).keys()].filter(i => ans(i, { level }).text.includes('vicdanı ne yapmalıdır')).length;
-  assert.equal(n, 1, `${level}: vicdan görevi tam bir kez`);
- }
+ // Onaylı havuz bankası 40 girdidir (bileşen başına 10 şablon + 30 havuz); düzey sıralı bankada
+ // bir düzeyin 40 ordinali o düzeyin 8 görevini ve sıradaki iki görevi tarar. Geçersiz kılmalar
+ // kendi düzeylerinin tarandığı yerdedir: vicdan görevi (create) ve belirlenme–zorlama görevi (evaluate)
+ // kendi düzeylerinin 40 ordinalinde tam bir kez çıkar.
+ const vicdan = [...Array(40).keys()].filter(i => ans(i, { level: 'create' }).text.includes('vicdanı ne yapmalıdır')).length;
+ assert.equal(vicdan, 1, 'create: vicdan görevi tam bir kez');
+ const coercionCount = [...Array(40).keys()].filter(i => ans(i, { level: 'evaluate' }).text.includes('dışarıdan zorlanması aynı şey midir')).length;
+ assert.equal(coercionCount, 1, 'evaluate: ayrım görevi tam bir kez');
  assert.ok(ans(5, { level: 'create' }).text.includes('vicdanı ne yapmalıdır'), 'create düzeyinde problem bileşeninin ikinci varyantı vicdan görevidir');
  const coercion = all.find(q => q.text.includes('dışarıdan zorlanması aynı şey midir'));
  assert.ok(coercion && coercion.answer.includes('uyumculuk') && coercion.answer.includes('uyumsuzculuk') && coercion.answer.includes('Her iki görüş de gerekçeliyse kabul edilir'), 'ayrım görevi tek bir görüşü dayatmamalı');
