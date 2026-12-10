@@ -7,17 +7,17 @@ Bu belge 10 Aralık 2026 akşamı yapılan ölçümün kaydıdır. Her satır bi
 | Ölçüm | Sonuç | Nasıl ölçüldü |
 | --- | --- | --- |
 | foposophos.com / www / workers.dev | 200 / 200 / 200 | curl |
-| Canlı Workers sürümü | 72895964-7b66-4286-8831-9aada793a591 | Deploy iş akışı özeti (commit c87d866) |
+| Canlı Workers sürümü | 72895964-7b66-4286-8831-9aada793a591 (kabul noktası, commit c87d866) — güncel: 9f22ab68-bfd1-4789-9437-a0abc8ae6668 (commit 59a7f8f) | Deploy iş akışı özeti |
 | Canlı içerik işaretleri | **21/21 VAR** (18 içerik + 3 onay: 2026-10-17, 2026-12-09, 2026-12-10) | node scripts/verify-live-deployment.mjs https://foposophos.com → çıkış 0 |
-| CI (main @ c87d866) | yeşil | GitHub Actions (run #844) |
-| Deploy (main @ c87d866) | yeşil | GitHub Actions (run #61) |
+| CI (main @ 59a7f8f) | yeşil | GitHub Actions (run #846) |
+| Deploy (main @ 59a7f8f) | yeşil | GitHub Actions (run #62; sürüm ve işaret doğrulaması 1. denemede) |
 | Yerel typecheck | 0 hata | npm run typecheck |
 | Yerel sözleşme testleri | **1054/1054** | npm run test:contracts |
 | Yerel Workers build | çıkış 0 | npm run build:workers |
 | Açık PR / açık issue | 0 / 0 | GitHub API |
 | Uzak dal | main + feature/v47-secure-teacher-workspace (roadmap) | git ls-remote |
 
-**Sonuç: canlı = main.** Kırmızı dağıtım, açık PR veya geciken yayın yok.
+**Sonuç: canlı = main.** Kırmızı dağıtım, açık PR veya geciken yayın yok. Kayıttaki sürüm kimliği **kabul noktasıdır**; her merge yeni bir Workers sürümü üretir, güncel kimlik deploy iş akışı özetinden okunur.
 
 ## 2. İçerik hattının nerede durduğu (ölçüldü)
 
