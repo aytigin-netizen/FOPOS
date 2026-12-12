@@ -32,7 +32,8 @@ const scriptFiles = [
 ].filter((file) => !REGISTRY.some((name) => file.endsWith(name)));
 const readAll = async (files) => (await Promise.all(files.map((file) => readFile(file, "utf8")))).join("\n");
 const cssCorpus = await readAll(cssFiles);
-const scriptCorpus = await readAll(scriptFiles);\nconst requireSourceCache = new Map(await Promise.all(scriptFiles.map(async (file) => [file, await readFile(file, "utf8")])));
+const scriptCorpus = await readAll(scriptFiles);
+const requireSourceCache = new Map(await Promise.all(scriptFiles.map(async (file) => [file, await readFile(file, "utf8")])));
 
 // Minify ve kaynak yazımı arasındaki tek fark: tırnak ve boşluk. Karşılaştırma
 // bu yüzden yalnız anlamlı karakterlere bakar.
