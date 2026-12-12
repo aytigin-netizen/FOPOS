@@ -69,7 +69,7 @@ Kural: uydurma "uzman yorumu" cümleleri tırnak içinde yazılmaz (PR #301 kura
 içeriğinde hiçbir alan tırnak içermiyor; ders içi tırnaklar yalnız inquiry sorusunda bir
 kavramı işaret ediyor.
 
-## 6. Öğretmen inceleme tablosu
+## 6. Öğretmen inceleme tablosu (özet)
 
 Her satırda: çıktı kodu, resmî çıktı açıklaması, öğrenciye gösterilen ilk cümle, bağlamın
 kurumu, TYMM izi ve **karar sütunu**. Tam metinler:
@@ -115,6 +115,11 @@ satırlar onaylanmış sayılır.
 | Mantık | MAN.4.6 | Örnek metinleri mantıksal açıdan denetleyebilme | Okul dergisinin 'Sınava Hazırlık' yazısında şu ifadeler geçiyor: 'Ders çalışan öğrenci sınavda başarılı olur', 'Deren ders çalışmıyor' ve 'Deren sınavda başarılı oldu'. | okul dergisi editörlüğü ve dergi yayın kurulu | SDB3.2. Esneklik, D6. Dürüstlük, OB4. Görsel Okuryazarlık |  |
 
 ## 7. Onay nasıl verilir
+
+**Tam metin onay formu:** `docs/quality/psychology-logic-production-content-approval-form-20261213.md`
+— her çıktının öğrenciye gösterilen metni, beklenen yanıtları, kanıt zinciri ve ders içi
+akışının tamamı, çıktı başına "Karar" satırıyla (onayla / düzeltme gerekli / ayrı tutulsun).
+Bu form okunduktan sonra onay kaydı yazılır.
 
 Onay kararı size aittir ve iki biçimden biriyle verilebilir:
 
