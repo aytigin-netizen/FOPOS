@@ -333,3 +333,23 @@ Ders içi tarafta 4. adımda açılması gereken tek bağlantı: `buildWeeklyPro
 psikoloji/mantık dalı eklenmeden ders tasarım stüdyosu bu branşlarda ürün görünürlüğü
 üretemez. Besleme, haftalık içerik dosyalarından (`{psychology,logic}-weekly-content-2026.ts`)
 yapılmalıdır.
+
+### Canlı ölçüm (PR #331 merge sonrası)
+
+| Ölçüm | Değer |
+| --- | --- |
+| PR | #331 → merge `6adb3fe` (main) |
+| CI (main push) | başarılı (koşu `49000208088`) |
+| Deploy | başarılı (koşu `49000208121`) — canlı Workers sürümü `42629e3a-cc57-4cd0-8bc7-f7a6576db6bc` |
+| Canlı doğrulama | **tüm işaretler VAR** (21 standart + 4 × #318 + 4 onay + **2 × #331**), 59 JS parçası, 0 erişilemeyen aday |
+| Aktivasyon tablosu (canlı) | `psychology@2026.1=enabled`, `logic@2026.1=enabled` → canlı `assets/curriculum-resolver-*.js` parçasında birebir → **kapı üretimde açık** |
+| Onay kaydı (canlı, doğrudan ölçüm) | `productionContentApproval` kaydının kendisi canlı `assets/ExamBuilder-*.js` parçasında: `"PSK.1.1":{approvedBy:"Aytekin YILMAZ",approvedAt:"2026-12-12"}` biçimi; `2026-12-12` toplam **32** geçiş (30 Psikoloji/Mantık çıktısı + 2 havuz onayı) — aynı gün kuralı gereği yeni işaret yazılmadı, kanıt doğrudan ölçümle verildi |
+| `https://foposophos.com` / `www` / workers.dev | **200** / **200** / **200** |
+
+Kanıt yorumu: 4. adımın canlı kanıtı **iki kapının ikisinde birden** verilir. Birincisi,
+aktivasyon tablosu canlı pakette `enabled` (#331 işaretleri VAR → ürün yüzeyi açıldı).
+İkincisi, onay defteri canlı pakette dolu (30 çıktılık kayıt birebir VAR → sınav motoru yeni
+metni üretmeye sokabilir). İki kapı ayrı kalır; ikisinin kanıtı ayrı ölçümlerdir.
+
+**Kalan adım yok.** Psikoloji/Mantık aktivasyonu tamamlandı. Ayrı açık madde: FEL.10.3.1
+havuzundaki 74 benzer tırnak deseni (onaylı içerik; ayrı öğretmen incelemesi).
