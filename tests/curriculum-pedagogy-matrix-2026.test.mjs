@@ -35,11 +35,11 @@ test("Her çıktı için süreç bileşeni, pedagojik karşılık ve biçimlendi
     assert.ok(mappingRows.some((line) => line.includes(code)), `Eksik çıktı eşleştirmesi: ${code}`);
   }
   for (const line of mappingRows) {
-    assert.equal(line.split("|").length, 5, `Dört alanlı matris satırı bekleniyordu: ${line}`);
+    assert.equal(line.split("|").length, 6, `Dört alanlı matris satırı bekleniyordu: ${line}`);
   }
 });
 
 test("Günlük plan ve performans görevi rubrik sorumlulukları ayrıdır", () => {
-  assert.match(matrix, /Günlük planda rubrik tablosu, puan ağırlığı veya düzey açıklaması göstermez/u);
-  assert.match(matrix, /analitik rubrik yalnızca bu görevde/u);
+  assert.match(matrix, /Günlük plan:[^\\n]+Analitik dereceli puanlama rubriği içermez/u);
+  assert.match(matrix, /Analitik rubrik yalnızca bu performans ürününün değerlendirilmesinde kullanılır/u);
 });
