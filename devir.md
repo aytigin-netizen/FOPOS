@@ -1,5 +1,20 @@
 # FOPOS — Güncel Devir Kaydı
 
+## 12 Aralık 2026 — FEL.10.9.1 havuz onayı canlıda (kapı açık) (gönderen: MCode)
+
+PR #323 → main `2058cac`; CI (koşu `48978294187`) ve Deploy (koşu `48978294167`) yeşil. Canlı Workers
+sürümü `ea531864-25d5-470d-ab67-296588311450` (sürüm doğrulama 1. denemede). Canlı doğrulama: 21
+standart + 4 × #318 + 4 onay işareti hepsi VAR; 58 JS, 0 erişilemeyen; foposophos.com / www /
+workers.dev → 200/200/200.
+
+Doğrudan kanıt: (1) onay kaydı canlı pakette birebir (`"FEL.10.9.1":{approvedBy:`Aytekin YILMAZ`,
+approvedAt:`2026-12-12`}`) → kapı canlıda açık; (2) **120/120 FEL.10.9.1 havuz kökü** canlı ExamBuilder
+parçasında. Sürüm temeli tazelendi: `2058cac` / `ea531864` / contractBaseline 1083.
+
+Sıra: ~~10.4~~ → ~~10.6~~ → ~~10.5~~ → ~~10.7~~ → ~~10.8~~ → ~~10.9~~ → jenerik yuvalar (10.1.1 /
+10.2.1 / 10.2.2). Açık maddeler: Psikoloji/Mantık aktivasyon kararı (2-5. adımlar; bayrak kapalı);
+FEL.10.3.1 havuzundaki 74 benzer tırnak deseni (onaylı içerik — ayrı öğretmen incelemesi).
+
 ## 12 Aralık 2026 — FEL.10.9.1 havuzu yazıldı ve onaylandı (kapasite 2 → 8); MX kaydı öneri listesinden çıkarıldı (gönderen: MCode)
 
 **Havuz ve onay.** FEL.10.9.1 (bilim felsefesi) görev havuzu yazıldı: 120 özgün görev (4 bileşen ×

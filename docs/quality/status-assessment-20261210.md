@@ -239,3 +239,16 @@ erişilemeyen; foposophos.com / www / workers.dev → 200/200/200. Doğrudan kan
 **Sıra güncel.** ~~10.4~~ → ~~10.6~~ → ~~10.5~~ → ~~10.7~~ → ~~10.8~~ → **10.9** → jenerik
 yuvalar (10.1.1 / 10.2.1 / 10.2.2). Açık maddeler: Psikoloji/Mantık aktivasyon kararı; FEL.10.3.1
 havuzundaki 74 benzer tırnak deseni.
+
+## 12 Aralık 2026 — FEL.10.9.1 havuz onayı ve canlı ölçüm
+
+**Canlı ölçüm (PR #323 → main `2058cac`).** CI ve Deploy yeşil; canlı Workers sürümü `ea531864`
+(sürüm doğrulama 1. denemede). Tüm işaretler VAR (21 standart + 4 × #318 + 4 onay işareti), 58 JS, 0
+erişilemeyen; foposophos.com / www / workers.dev → 200/200/200. Doğrudan kanıt: onay kaydı canlı
+pakette birebir (`"FEL.10.9.1":{approvedBy:`Aytekin YILMAZ`,approvedAt:`2026-12-12`}`) ve **120/120
+FEL.10.9.1 havuz kökü** canlı ExamBuilder parçasında.
+
+**Sıra güncel.** ~~10.4~~ → ~~10.6~~ → ~~10.5~~ → ~~10.7~~ → ~~10.8~~ → ~~10.9~~ → jenerik
+yuvalar (10.1.1 / 10.2.1 / 10.2.2). Açık maddeler: Psikoloji/Mantık aktivasyon kararı; FEL.10.3.1
+havuzundaki 74 benzer tırnak deseni.
+

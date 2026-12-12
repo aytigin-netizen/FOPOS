@@ -1,5 +1,24 @@
 # FOPOS — Güncel düzeltme durumu
 
+## 12 Aralık 2026 — FEL.10.9.1 havuz onayı canlıda: kapı açık, 120/120 kök (gönderen: MCode)
+
+**Canlı ölçüm.** PR #323 → main `2058cac`; CI (koşu `48978294187`) ve Deploy (koşu `48978294167`)
+**yeşil**. Canlı Workers sürümü `ea531864-25d5-470d-ab67-296588311450` (sürüm doğrulama 1. denemede
+eşleşti). Canlı doğrulama: **21 standart işaret + 4 × #318 işareti + 4 onay işareti** hepsi VAR; 58 JS
+parçası, 1 stil dosyası, 0 erişilemeyen aday; foposophos.com / www / workers.dev → 200/200/200.
+
+**İki doğrudan kanıt.** (1) Onay kaydı canlı pakette **birebir** bulundu:
+`"FEL.10.9.1":{approvedBy:`Aytekin YILMAZ`,approvedAt:`2026-12-12`}` → kapı canlıda **açık** (kapasite
+2 → 8). (2) **120/120 FEL.10.9.1 havuz kökü** canlı `assets/ExamBuilder-DEkyPTc4.js` parçasında bulundu:
+onaylı görevler gerçekten üretime girdi.
+
+**Sürüm temeli tazelendi.** acceptedMainCommit → `2058cac`, acceptedLiveVersion → `ea531864`,
+contractBaseline 1083.
+
+**Sıradaki iş.** Jenerik yuvalar (FEL.10.1.1 / 10.2.1 / 10.2.2) → Psikoloji/Mantık aktivasyon kararı
+(2-5. adımlar; bayrak kapalı) → FEL.10.3.1 havuzundaki 74 benzer tırnak deseni (onaylı içerik, ayrı
+öğretmen incelemesi).
+
 ## 12 Aralık 2026 — FEL.10.9.1 havuzu yazıldı ve onaylandı: kapasite 2 → 8 (gönderen: MCode)
 
 **Havuz ve onay.** FEL.10.9.1 (bilim felsefesi) görev havuzu yazıldı: 4 bileşen × 30 = **120 özgün
