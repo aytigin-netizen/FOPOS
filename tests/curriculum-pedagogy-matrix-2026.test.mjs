@@ -40,6 +40,6 @@ test("Her çıktı için süreç bileşeni, pedagojik karşılık ve biçimlendi
 });
 
 test("Günlük plan ve performans görevi rubrik sorumlulukları ayrıdır", () => {
-  assert.match(matrix, /- \\*\\*Günlük plan:\\*\\*.*Analitik dereceli puanlama rubriği içermez/u);
+  assert.ok(matrix.split("\n").some((line) => line.includes("**Günlük plan:**") && line.includes("Analitik dereceli puanlama rubriği içermez")));
   assert.match(matrix, /Analitik rubrik yalnızca bu performans ürününün değerlendirilmesinde kullanılır/u);
 });
