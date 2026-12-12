@@ -95,3 +95,24 @@ export function getProductionUnitWeekFocus(
   if (!content) return null;
   return `${content.title} • ${content.concepts}`;
 }
+
+// Çıktı kodundan ünite kodu: PSK.2.1 -> PSK.2, MAN.4.6 -> MAN.4
+export function unitCodeOfOutcome(
+  outcomeCode: string,
+  prefix: string,
+): string {
+  const base = baseCurriculumCode(outcomeCode, prefix);
+  const parts = base.split(".");
+  return parts.slice(0, -1).join(".");
+}
+
+// Ürün görünürlüğü için: çıktı kodu + ünite içi hafta -> haftalık içerik.
+export function getProductionWeeklyContent(
+  built: Readonly<Record<string, readonly ProductionWeeklyContent[]>>,
+  outcomeCode: string,
+  week: number,
+  prefix: string,
+): ProductionWeeklyContent | null {
+  const unitCode = unitCodeOfOutcome(outcomeCode, prefix);
+  return built[unitCode]?.[week - 1] ?? null;
+}

@@ -59,10 +59,12 @@ for (const disciplineCode of ["philosophy", "sociology"]) {
   });
 }
 
-test("Psikoloji ve Mantık kaynak kaydı tamamlanmış runtime paketi anlamına gelmez", () => {
+test("Psikoloji ve Mantık kaynak kaydı 4. adımda runtime paketini açar", () => {
   for (const disciplineCode of ["psychology", "logic"]) {
-    assert.equal(manifest.sources.find((source) => source.disciplineCode === disciplineCode).runtimePackageAvailable, false);
-    assert.throws(() => loadPackage({ disciplineCode, datasetVersion: "2026.1" }));
+    assert.equal(manifest.sources.find((source) => source.disciplineCode === disciplineCode).runtimePackageAvailable, true);
+    const pkg = loadPackage({ disciplineCode, datasetVersion: "2026.1" });
+    assert.equal(pkg.manifest.discipline.code, disciplineCode);
+    assert.equal(pkg.manifest.datasetVersion, "2026.1");
   }
 });
 

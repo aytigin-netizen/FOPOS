@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 import test from "node:test";
 
 import { MARKERS, APPROVAL_MARKERS } from "../scripts/live-deployment-markers.mjs";
+import { RUNTIME_PACKAGE_ACTIVATION_SUMMARY } from "../src/core/curriculum/runtime-activation.ts";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 
@@ -80,6 +81,24 @@ test("onay kaydı tarihleri birbirinden ayrıdır (canlı işareti hangi onayı 
     const others = APPROVAL_MARKERS.filter((other) => other !== marker);
     for (const other of others) assert.notEqual(marker.date, other.date);
   }
+});
+
+test("aktivasyon satırı gösteren canlı işaretleri aktivasyon tablosuyla çapraz denetler", () => {
+  // Kayma korumasının zayıf noktası: bir işaret metni, aktivasyon tablosunun gerçek
+  // satırı olmasa da kaynakta "bulunabilir" (örneğin bir yorum satırında kalıntı).
+  // Bu denetim işaret ile tabloyu karşılaştırır: tablo "enabled" diyorsa işaret de
+  // "enabled" demeli; tersi de geçerlidir.
+  const table = new Set(RUNTIME_PACKAGE_ACTIVATION_SUMMARY);
+  let checked = 0;
+  for (const marker of MARKERS) {
+    if (!/^[a-z]+@\d{4}\.\d+=(enabled|disabled)$/u.test(marker.text)) continue;
+    checked += 1;
+    assert.ok(
+      table.has(marker.text),
+      `${marker.pr} işareti aktivasyon tablosuyla çelişiyor: ${JSON.stringify(marker.text)}`,
+    );
+  }
+  assert.ok(checked >= 2, `aktivasyon işareti sayısı ${checked} — çapraz denetim boş kalmış`);
 });
 
 test("işaret metinleri boş değildir ve tekrarlanmaz", () => {

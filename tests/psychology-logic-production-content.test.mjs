@@ -23,6 +23,8 @@ import { psychologyPhaseCatalog2026 } from "../app/modules/lesson-studio/phase-c
 import { logicPhaseCatalog2026 } from "../app/modules/lesson-studio/phase-catalog-logic-2026.ts";
 import { psychologyWeeklyContent } from "../app/modules/lesson-studio/psychology-weekly-content-2026.ts";
 import { logicWeeklyContent } from "../app/modules/lesson-studio/logic-weekly-content-2026.ts";
+import { getLessonStudioWeekCountByProgramRule } from "../app/modules/lesson-studio/lesson-studio-week-count.ts";
+import { buildWeeklyProductVisibility } from "../app/modules/lesson-studio/product-visibility-2026.ts";
 
 // Psikoloji ve Mantık aktivasyonunun 3. ADIMI: üretim içeriği adaptörü.
 //
@@ -292,32 +294,88 @@ test("varyantlar tekrarsızdır; A/B paraleli aynı bileşende farklı görev ü
   }
 });
 
-test("aktivasyon kapısı kapalıyken öğretmen ürün yüzeyi açılmaz", () => {
-  assert.equal(runtimePackageActivated("psychology"), false);
-  assert.equal(runtimePackageActivated("logic"), false);
-  assert.equal(resolveExamContentEngine("psychology"), null);
-  assert.equal(resolveExamContentEngine("logic"), null);
+test("aktivasyon kapısı 4. adımda açıldı: motor kayıtlı, içerik onaylı, sınav yüzeyi açık", () => {
+  assert.equal(runtimePackageActivated("psychology"), true);
+  assert.equal(runtimePackageActivated("logic"), true);
+  const psychologyEngine = resolveExamContentEngine("psychology");
+  const logicEngine = resolveExamContentEngine("logic");
+  assert.ok(psychologyEngine);
+  assert.ok(logicEngine);
   const psychologyCodes = baseUnits(cases[0]).outcomes.map((item) => item.outcome.code);
   const logicCodes = baseUnits(cases[1]).outcomes.map((item) => item.outcome.code);
-  assert.equal(
-    activeExamContentEngine("psychology", "2026.1", psychologyCodes),
-    null,
-  );
-  assert.equal(activeExamContentEngine("logic", "2026.1", logicCodes), null);
+  assert.equal(activeExamContentEngine("psychology", "2026.1", psychologyCodes), psychologyEngine);
+  assert.equal(activeExamContentEngine("logic", "2026.1", logicCodes), logicEngine);
   // Açık branşlar etkilenmez.
   assert.ok(resolveExamContentEngine("sociology"));
   assert.ok(resolveExamContentEngine("philosophy"));
+  // Kapı açıkken de veri seti eşleşmiyorsa motor devreye girmez.
+  assert.equal(activeExamContentEngine("psychology", "2025.9", psychologyCodes), null);
 });
 
-test("yeni öğrenci metni öğretmen onayı olmadan üretime giremez", () => {
-  assert.deepEqual(Object.keys(productionContentApproval), []);
+test("öğretmen onayı kayıtlı: 30 çıktının tamamı onaylı, onaysız çıktı kalmadı", () => {
+  const approved = Object.keys(productionContentApproval);
+  assert.equal(approved.length, 30);
   for (const entry of cases) {
     const { outcomes } = baseUnits(entry);
     for (const { base } of outcomes) {
-      assert.equal(isProductionContentApproved(base), false);
-      assert.equal(awaitsProductionContentApproval(base), true);
+      assert.ok(isProductionContentApproved(base), `¤base} onaylanmamış`);
+      assert.equal(awaitsProductionContentApproval(base), false);
+      assert.deepEqual(productionContentApproval[base], {
+        approvedBy: "Aytekin YILMAZ",
+        approvedAt: "2026-12-12",
+      });
     }
   }
+  // Onay yalnız var olan çıktılar için yazılmıştır.
+  const known = new Set(
+    cases.flatMap((entry) => baseUnits(entry).outcomes.map((item) => item.base)),
+  );
+  for (const code of approved) {
+    assert.ok(known.has(code), `¤code} bilinmeyen bir çıktı`);
+  }
+});
+
+test("onay defteri motor kapısıyla bağlı: onaylı çıktı üretime girer, onaysız çıktı girmez", () => {
+  // Onay kaydı boşken motor, kapı açık olsa bile içeriği üretime sokmaz.
+  assert.equal(awaitsProductionContentApproval("PSK.9.9"), true);
+  assert.equal(isProductionContentApproved("PSK.9.9"), false);
+  assert.equal(awaitsProductionContentApproval("MAN.9.9"), true);
+  // Onaylı çıktı için motorun kendi kapısı da kapalı olmamalı.
+  for (const entry of cases) {
+    const { outcomes } = baseUnits(entry);
+    for (const { outcome } of outcomes) {
+      const engine = resolveExamContentEngine(entry.code);
+      assert.ok(engine, entry.code);
+      assert.equal(engine.awaitsContentApproval(outcome.code, "2026.1"), false);
+      assert.equal(engine.covers(outcome.code, "2026.1"), true);
+    }
+  }
+});
+
+test("ders tasarımı yüzeyi psikoloji ve mantık için açık: hafta kuralı ve ürün görünürlüğü", () => {
+  // Hafta sayısı program kuralından (haftalık 2 ders saati) türetilir.
+  assert.equal(getLessonStudioWeekCountByProgramRule(10, "psychology"), 5);
+  assert.equal(getLessonStudioWeekCountByProgramRule(18, "psychology"), 9);
+  assert.equal(getLessonStudioWeekCountByProgramRule(26, "logic"), 13);
+  // Ürün görünürlüğü haftalık içerikten beslenir; rubrik dersin kendi ölçütlerini taşır.
+  const psychology = buildWeeklyProductVisibility("PSK.11.2.1", 1, "psychology");
+  assert.equal(psychology.rubric.totalPoints, 100);
+  assert.ok(
+    psychology.rubric.criteria.some((criterion) => criterion.label.includes("Psikolojik")),
+    "psikoloji rubriği kendi ölçütünü taşımalı",
+  );
+  assert.ok(psychology.performanceProduct.purpose.length > 0);
+  const logic = buildWeeklyProductVisibility("MAN.11.4.6", 1, "logic");
+  assert.equal(logic.rubric.totalPoints, 100);
+  assert.ok(
+    logic.rubric.criteria.some((criterion) => criterion.label.includes("Mantıksal")),
+    "mantık rubriği kendi ölçütünü taşımalı",
+  );
+  // Bilinmeyen branş hâlâ fail-closed kalır.
+  assert.throws(
+    () => buildWeeklyProductVisibility("XX.1.1", 1, "unknown"),
+    /branşı için haftalık ders tasarımı içeriği henüz yayınlanmadı/u,
+  );
 });
 
 test("ders içi akış dokuz aşamalı ve 80 dakikadır; haftalık içerik program kuralına uyar", () => {

@@ -1,6 +1,8 @@
 import { getWeeklyContent } from "./weekly-content-2026.ts";
 import { LessonStudioContentUnavailableError } from "./weekly-content-2026.ts";
 import { getSociologyWeeklyContent } from "./sociology-weekly-content-2026.ts";
+import { getPsychologyWeeklyContent } from "./psychology-weekly-content-2026.ts";
+import { getLogicWeeklyContent } from "./logic-weekly-content-2026.ts";
 
 export type RubricLevel = Readonly<{ score: 4 | 3 | 2 | 1; description: string }>;
 export type RubricCriterion = Readonly<{
@@ -49,7 +51,56 @@ const sociologyCriteria = criteria([
   ["Karşı görüşe adil yanıt", 15], ["Dil, düzen ve revizyon", 10],
 ]);
 
+const psychologyCriteria = criteria([
+  ["Psikolojik kavram doğruluğu", 20], ["Gözlem ile yorum ayrımı", 20], ["Kanıt temelli açıklama", 20],
+  ["Etik, gizlilik ve etiketleme sınırına uygunluk", 15], ["Karşı görüşe adil yanıt", 15], ["Dil, düzen ve revizyon", 10],
+]);
+
+const logicCriteria = criteria([
+  ["Mantıksal kavram doğruluğu", 20], ["Önerme, terim ve çıkarım ayrımı", 20], ["Geçerlilik ile doğruluk ayrımının gözetimi", 20],
+  ["Karşı örnek ve sahte kanıt denetimi", 15], ["Adil karşı görüş ve yanıt", 15], ["Dil, düzen ve revizyon", 10],
+]);
+
 export function buildWeeklyProductVisibility(outcomeCode: string, week: number, subjectCode: string = "philosophy"): WeeklyProductVisibility {
+  if (subjectCode === "psychology" || subjectCode === "logic") {
+    const content = subjectCode === "psychology"
+      ? getPsychologyWeeklyContent(outcomeCode, week)
+      : getLogicWeeklyContent(outcomeCode, week);
+    if (!content) {
+      throw new Error(`${outcomeCode} ${week}. hafta için üretim içeriği görünürlüğü bulunamadı.`);
+    }
+    const productionRequiresSource = /kaynak|metin|alıntı|parafraz|eser|rapor|görüşme|ölçüm|deney|inceleme/iu.test(
+      `${content.application} ${content.evidence}`,
+    );
+    const productionLabel = subjectCode === "psychology" ? "psikolojik" : "mantıksal";
+    return Object.freeze({
+      textStudy: Object.freeze({
+        context: content.title,
+        usageType: productionRequiresSource
+          ? `Kaynak ve gözlem temelli ${productionLabel} inceleme`
+          : `Haftalık ${productionLabel} problem ve kavram incelemesi`,
+        sourceRule:
+          "Alıntı, parafraz, sadeleştirme ve öğretmen uyarlaması açıkça ayrılır; anlam ve bağlam korunur; kişisel veri toplanmaz.",
+      }),
+      performanceProduct: Object.freeze({
+        purpose: content.inquiry,
+        delivery: content.application,
+        evidence: content.evidence,
+      }),
+      sourceRecord: Object.freeze({
+        required: productionRequiresSource,
+        fields: Object.freeze(["Yazar/düşünür/kaynak", "Eser, belge, gözlem veya araştırma", "Yayın/erişim bilgisi", "Kullanım türü", "Doğrulama tarihi"]),
+        verification: productionRequiresSource
+          ? "Kaynak, veri ve bağlam öğretmen tarafından üretim öncesinde doğrulanır."
+          : "Kaynak kullanılırsa aynı kayıt alanları zorunludur.",
+      }),
+      rubric: Object.freeze({
+        title: `${content.title} analitik rubriği`,
+        totalPoints: 100,
+        criteria: subjectCode === "psychology" ? psychologyCriteria : logicCriteria,
+      }),
+    });
+  }
   if (subjectCode === "sociology") {
     const sociologyContent = getSociologyWeeklyContent(outcomeCode, week);
     if (!sociologyContent) throw new Error(`${outcomeCode} ${week}. hafta için sosyolojik ürün görünürlüğü bulunamadı.`);

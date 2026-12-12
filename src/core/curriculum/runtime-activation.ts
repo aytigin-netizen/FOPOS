@@ -12,15 +12,18 @@
 // runtimePackageAvailable bayraklarıyla eşitliği sözleşmeyle denetlenir.
 //
 // NOT: Bu tablo bir aktivasyon KAPISIDIR. Kayıt satırı eklemek paketi üretime açmaz;
-// ürün yüzeyini açmak için ayrıca adım 3 (üretim içerik adaptörü) ve adım 4 (bayrak
-// açma) gerekir. Kapı açıldığında sözleşmeler (tests/curriculum-2026-only-sources.test.mjs,
-// tests/psychology-logic-runtime-packages.test.mjs) aynı PR'da güncellenir.
+// ürün yüzeyini açmak için adım 3 (üretim içerik adaptörü) ve adım 4 (bayrak açma) gerekir.
+//
+// 12 Aralık 2026 — adım 4: Psikoloji ve Mantık bayrakları AÇILDI. Adım 3'te yazılan
+// üretim içeriği öğretmen tarafından onaylandı (production-content-approval.ts, 30 çıktı),
+// bu yüzden içerik kapısı da açıktır. Kapanan sözleşmeler: 13 kilitli test (liste karar
+// belgesi §10'da) ve canlı işaret defterindeki #325 satırları.
 
 export const RUNTIME_PACKAGE_ACTIVATION_SUMMARY: readonly string[] = Object.freeze([
   "philosophy@2026.1=enabled",
   "sociology@2026.1=enabled",
-  "psychology@2026.1=disabled",
-  "logic@2026.1=disabled",
+  "psychology@2026.1=enabled",
+  "logic@2026.1=enabled",
 ]);
 
 type ActivationEntry = {
@@ -56,7 +59,10 @@ export function runtimePackageActivated(
   );
 }
 
-// Kapı hatası mesajında kullanılan durum satırı: "psychology@2026.1=disabled" biçiminde.
+// Kapı hatası mesajında kullanılan durum satırı: "<branş>@<sürüm>=disabled" biçiminde.
+// (Somut bir ders adı burada yazılmaz: canlı işaret defteri kayma koruması bu metni
+// aktivasyon tablosuyla çapraz denetler; buradaki kalıntı bir işaretin "kaynakta bulundu"
+// sayılmasını yanlışlıkla sağlardı.)
 export function runtimePackageActivationEntry(key: string): string {
   const entry = activationEntries.find((candidate) => candidate.key === key.trim());
   return `${entry?.key ?? key.trim()}=${entry?.enabled ? "enabled" : "disabled"}`;

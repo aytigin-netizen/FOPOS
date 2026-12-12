@@ -8,6 +8,11 @@ import { LessonStudioContentUnavailableError } from "./weekly-content-2026.ts";
 export const lessonStudioWeeklyHours: Readonly<Record<string, number>> = Object.freeze({
   philosophy: 2,
   sociology: 2,
+  // Psikoloji ve Mantık programları da haftalık 2 ders saati uygular
+  // (app/modules/annual-plan/*-annual-source-2026.json -> weeklyHours). 12 Aralık 2026
+  // (aktivasyonun 4. adımı) ile ders tasarım stüdyosuna açıldı.
+  psychology: 2,
+  logic: 2,
 });
 
 /**

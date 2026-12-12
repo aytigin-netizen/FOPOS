@@ -8,10 +8,10 @@ import {
 // Mantık çalışma zamanı paketi 11 Aralık 2026da yazıldı (aktivasyonun 1. adımı).
 // Bu adaptör 2. adımda eklendi: alan adaptörü + loader/registry kaydı.
 //
-// Kapı KAPALI kalır (runtime-activation.ts → logic@2026.1=disabled): paket kayıtlıdır
-// ama loadPackage fırlatır, capability "disabled" döner, öğretmen ürün yüzeyi açılmaz.
-// pedagogicalMapping "teacher_review": üretim içerik adaptörü (3. adım) henüz yazılmadı;
-// sınav ve ders içi üretim yüzeyi açıldığında bu alan ayrıca doğrulanır.
+// 12 Aralık 2026 — adım 4: aktivasyon kapısı AÇILDI (runtime-activation.ts → logic@2026.1=enabled).
+// Adım 3'te yazılan üretim içeriği (production-content-approval.ts) öğretmen tarafından
+// incelenip onaylandı: 30 çıktının tamamı. Bu yüzden pedagogicalMapping "official_verified",
+// productActivation "enabled"; capability gerekçesi artık "ready".
 const loadCurriculumPackage = () =>
   resolveCurriculumPackage({
     disciplineCode: "logic",
@@ -25,8 +25,8 @@ export const logicDomainAdapter: DomainAdapter = Object.freeze({
     curriculumCore: domainStatusFromOfficialVerification(
       logic2026Package.manifest.verification.status,
     ),
-    pedagogicalMapping: "teacher_review",
-    productActivation: "disabled",
+    pedagogicalMapping: "official_verified",
+    productActivation: "enabled",
   }),
   loadCurriculumPackage,
 });

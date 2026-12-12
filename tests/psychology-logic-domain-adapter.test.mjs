@@ -40,72 +40,77 @@ const manifest = JSON.parse(
   readFileSync(new URL("sources/curriculum-2026/manifest.json", ROOT), "utf8"),
 );
 
-test("aktivasyon tablosu tek kaynaktan: felsefe ve sosyoloji açık, psikoloji ve mantık kapalı", () => {
+test("aktivasyon tablosu tek kaynaktan: dört ders açık (4. adım)", () => {
   assert.deepEqual(
     [...RUNTIME_PACKAGE_ACTIVATION_SUMMARY],
     [
       "philosophy@2026.1=enabled",
       "sociology@2026.1=enabled",
-      "psychology@2026.1=disabled",
-      "logic@2026.1=disabled",
+      "psychology@2026.1=enabled",
+      "logic@2026.1=enabled",
     ],
   );
   assert.equal(runtimePackageActivated("philosophy"), true);
   assert.equal(runtimePackageActivated("sociology"), true);
-  assert.equal(runtimePackageActivated("psychology"), false);
-  assert.equal(runtimePackageActivated("logic"), false);
-  assert.equal(runtimePackageActivated(" Psychology "), false);
+  assert.equal(runtimePackageActivated("psychology"), true);
+  assert.equal(runtimePackageActivated("logic"), true);
+  assert.equal(runtimePackageActivated(" Psychology "), true);
+  // Kayıt, aktivasyondan ayrı bir katmandır: kapı açıkken de kayıt defteri aynıdır.
+  assert.deepEqual(
+    [...registeredRuntimePackageKeys()].sort(),
+    ["logic@2026.1", "philosophy@2026.1", "psychology@2026.1", "sociology@2026.1"],
+  );
 });
 
-test("Psikoloji ve Mantık paketleri kayıtlıdır ama yüklenmez: loader kaydı var, kapı kapalı", () => {
+test("Psikoloji ve Mantık paketleri kayıtlıdır ve 4. adımda yüklenir", () => {
   const keys = [...registeredRuntimePackageKeys()];
   assert.ok(keys.includes("psychology@2026.1"), "psikoloji paketi loader'a kayıtlı olmalı");
   assert.ok(keys.includes("logic@2026.1"), "mantık paketi loader'a kayıtlı olmalı");
   // Branş kaydı da vardır: kayıt, aktivasyondan ayrı bir katmandır.
   assert.ok(getCurriculumRegistration("psychology", "2026.1"), "psikoloji branş kaydı olmalı");
   assert.ok(getCurriculumRegistration("logic", "2026.1"), "mantık branş kaydı olmalı");
-  // Ama kapı kapalı olduğu için yükleme fırlatır.
+  // Kapı açık olduğu için yükleme artık fırlatmaz ve doğru paketi döner.
   for (const disciplineCode of ["psychology", "logic"]) {
-    assert.throws(
-      () => loadPackage({ disciplineCode, datasetVersion: "2026.1" }),
-      /aktivasyon kapısı kapalı/,
+    assert.equal(
+      loadPackage({ disciplineCode, datasetVersion: "2026.1" }).manifest.discipline.code,
+      disciplineCode,
       disciplineCode,
     );
-    assert.throws(
-      () => resolveCurriculumPackage({ disciplineCode, datasetVersion: "2026.1" }),
-      /aktivasyon kapısı kapalı/,
+    assert.equal(
+      resolveCurriculumPackage({ disciplineCode, datasetVersion: "2026.1" }).disciplineCode,
+      disciplineCode,
       disciplineCode,
     );
   }
 });
 
-test("kapı kapalıyken öğretmen ürün yüzeyi değişmez: branş listesi ve sınıf desteği eski halinde kalır", () => {
+test("kapı açıldı: branş listesi dört ders, sınıf desteği program kuralından gelir", () => {
   assert.deepEqual(
     listRegisteredDisciplines().map((discipline) => discipline.code),
-    ["philosophy", "sociology"],
+    ["philosophy", "sociology", "psychology", "logic"],
   );
-  assert.deepEqual(supportedGradesForDiscipline("psychology"), []);
-  assert.deepEqual(supportedGradesForDiscipline("logic"), []);
+  assert.deepEqual(supportedGradesForDiscipline("psychology"), [10, 11, 12]);
+  assert.deepEqual(supportedGradesForDiscipline("logic"), [10, 11, 12]);
   assert.deepEqual(supportedGradesForDiscipline("philosophy"), [10, 11]);
   assert.deepEqual(supportedGradesForDiscipline("sociology"), [11, 12]);
 });
 
-test("alan adaptörleri tanımlıdır ama hazır değildir: capability disabled, gerekçe ölçülebilir", () => {
+test("alan adaptörleri 4. adımda hazırdır: capability enabled, gerekçe ready", () => {
   for (const disciplineCode of ["psychology", "logic"]) {
     assert.deepEqual(resolveDomainCapability(disciplineCode), {
       domainCode: disciplineCode,
       adapterFound: true,
       packageInspection: "allowed",
-      productRuntime: "disabled",
-      pedagogicalGeneration: "disabled",
-      documentGeneration: "disabled",
-      aiGeneration: "disabled",
-      reason: "pedagogical_mapping_not_verified",
+      productRuntime: "enabled",
+      pedagogicalGeneration: "enabled",
+      documentGeneration: "enabled",
+      aiGeneration: "enabled",
+      reason: "ready",
     });
     const adapter = getDomainAdapter(disciplineCode);
     assert.equal(adapter.readiness.curriculumCore, "official_verified");
-    assert.equal(adapter.readiness.pedagogicalMapping, "teacher_review");
-    assert.equal(adapter.readiness.productActivation, "disabled");
+    assert.equal(adapter.readiness.pedagogicalMapping, "official_verified");
+    assert.equal(adapter.readiness.productActivation, "enabled");
     assert.deepEqual([...adapter.supportedGrades], [10, 11, 12]);
   }
 });
