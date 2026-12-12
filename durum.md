@@ -1,5 +1,25 @@
 # FOPOS — Güncel düzeltme durumu
 
+## 12 Aralık 2026 — Psikoloji/Mantık 4. adım canlıda: kapılar açık, aktivasyon tamamlandı (gönderen: Vibe Code)
+
+**Canlı ölçüm.** PR #331 → main `6adb3fe`; CI (koşu `49000208088`) ve Deploy (koşu
+`49000208121`) **yeşil**. Canlı Workers sürümü `42629e3a-cc57-4cd0-8bc7-f7a6576db6bc`.
+Canlı doğrulama: **21 standart işaret + 4 × #318 + 4 onay + 2 × #331 işareti** hepsi VAR;
+59 JS parçası, 0 erişilemeyen aday; foposophos.com / www / workers.dev → 200/200/200.
+
+**İki ayrı kanıt.** (1) Aktivasyon kapısı canlıda **açık**: `psychology@2026.1=enabled` ve
+`logic@2026.1=enabled` canlı `curriculum-resolver` parçasında birebir — ürün yüzeyi açıldı.
+(2) Onay kapısı canlıda **dolu**: `productionContentApproval` kaydının kendisi (30 çıktı,
+Aytekin YILMAZ + 2026-12-12) canlı ExamBuilder parçasında birebir bulundu; `2026-12-12`
+toplam 32 geçiş (30 Psikoloji/Mantık çıktısı + 2 havuz onayı). Aynı gün kuralı gereği canlı
+işaret defterine ikinci tarih yazılmadı; kanıt doğrudan ölçümle verildi.
+
+**Sürüm temeli tazelendi.** acceptedMainCommit → `6adb3fe`, acceptedLiveVersion →
+`42629e3a`, contractBaseline 1100.
+
+**Sıradaki iş yok (5/5 adım tamam).** Psikoloji/Mantık aktivasyonu üretimde. Açık tek madde:
+FEL.10.3.1 havuzundaki 74 benzer tırnak deseni (onaylı içerik; ayrı öğretmen incelemesi).
+
 ## 12 Aralık 2026 — 3. adım kalite denetimi ve 4. adım hazırlığı (gönderen: MCode)
 
 **İçerik kalite denetimi.** Yeni metinlerde FEL.10.3.1'deki tespit edilen "benzer tırnak

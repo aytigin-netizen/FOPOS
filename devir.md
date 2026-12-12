@@ -1,5 +1,22 @@
 # FOPOS — Güncel Devir Kaydı
 
+## 12 Aralık 2026 — Psikoloji/Mantık aktivasyonu tamamlandı, sürüm temeli taze (gönderen: Vibe Code)
+
+PR #331 (4. adım) → main `6adb3fe`; CI ve Deploy yeşil. Canlı Workers sürümü
+`42629e3a-cc57-4cd0-8bc7-f7a6576db6bc`. Canlı doğrulama: 21 standart + 4 × #318 + 4 onay +
+2 × #331 işaret hepsi VAR; 59 JS, 0 erişilemeyen; foposophos.com / www / workers.dev →
+200/200/200.
+
+İki kapının ikisinin de canlı kanıtı ölçüldü: aktivasyon tablosu canlı pakette
+`psychology@2026.1=enabled` / `logic@2026.1=enabled`; `productionContentApproval` kaydı
+(30 çıktı, Aytekin YILMAZ + 2026-12-12) canlı ExamBuilder parçasında birebir. Aynı gün
+kuralı gereği yeni işaret yazılmadı; kanıt doğrudan ölçümle.
+
+Sürüm temeli: `6adb3fe` / `42629e3a` / contractBaseline 1100.
+
+**Sıradaki adım yok** — Psikoloji/Mantık aktivasyonu 5/5 adımda tamam. Tek açık madde:
+FEL.10.3.1 havuzundaki 74 benzer tırnak deseni (onaylı içerik — ayrı öğretmen incelemesi).
+
 ## 12 Aralık 2026 — 3. adım kalite denetimi ve 4. adım hazırlığı (gönderen: MCode)
 
 Denetim: 301 sınav alanında 0 tırnak, 495 cümlenin 0'ı tekrarlı, 919 alanda kalıntı yok;
