@@ -2,6 +2,10 @@ import { generateSociologyExamContent, sociologyParallelOrdinal, validSociologyE
 import { sociology2026Package } from "../../../src/curriculum-packages/sociology-2026.ts";
 import { PHILOSOPHY_VARIANT_POOL, philosophyCaseCapacity, generatePhilosophyExamContent, philosophyCoversOutcome, philosophyParallelOrdinal, validPhilosophyExamTrace } from "./philosophy-exam-content-2026.ts";
 import { pendingPhilosophyOutcomes, earlyUnits, earlyUnitTasks } from './philosophy-early-units-2026.ts';
+import { psychologyProductionEngine, psychologyBaseCode } from "./psychology-exam-content-2026.ts";
+import { logicProductionEngine, logicBaseCode } from "./logic-exam-content-2026.ts";
+import { awaitsProductionContentApproval } from "./production-content-approval.ts";
+import { runtimePackageActivated } from "../../../src/core/curriculum/runtime-activation.ts";
 
 // Sınav Oluşturucu ders-bağımsızdır: derse özgü her şey bu sözleşmenin arkasındadır.
 // Bir ders içerik üreticisi (engine) kaydettiğinde sınav akışı ek kod gerektirmeden
@@ -101,13 +105,68 @@ const philosophyExamEngine: ExamContentEngine = Object.freeze({
   covers: philosophyCoversOutcome,
 });
 
+// Psikoloji ve Mantık motorları KAYITTIR; aktivasyon kapısı kapalı olduğu için ürün
+// yüzeyine sunulmaz (resolveExamContentEngine kapıyı denetler). Kayıt, aktivasyondan
+// ayrı bir katmandır: aynı ilke package-loader kayıtları için de geçerlidir.
+//
+// İçerik kapısı ayrıdır: yeni yazılan üretim metinleri öğretmen onayı olmadan
+// üretime girmez (awaitsContentApproval).
+const psychologyExamEngine: ExamContentEngine = Object.freeze({
+  awaitsContentApproval: (code: string, datasetVersion: string) =>
+    datasetVersion === "2026.1" && awaitsProductionContentApproval(psychologyBaseCode(code)),
+  supportsLevelDistribution: false,
+  variantPool: psychologyProductionEngine.variantPool,
+  generate: psychologyProductionEngine.generate,
+  parallelOrdinal: psychologyProductionEngine.parallelOrdinal,
+  validTrace: (question: ExamTraceInput) =>
+    psychologyProductionEngine.validTrace(
+      question.unitCode,
+      question.outcomeCode,
+      question.componentStep,
+      question.componentDescription,
+    ),
+  covers: psychologyProductionEngine.covers,
+});
+
+const logicExamEngine: ExamContentEngine = Object.freeze({
+  awaitsContentApproval: (code: string, datasetVersion: string) =>
+    datasetVersion === "2026.1" && awaitsProductionContentApproval(logicBaseCode(code)),
+  supportsLevelDistribution: false,
+  variantPool: logicProductionEngine.variantPool,
+  generate: logicProductionEngine.generate,
+  parallelOrdinal: logicProductionEngine.parallelOrdinal,
+  validTrace: (question: ExamTraceInput) =>
+    logicProductionEngine.validTrace(
+      question.unitCode,
+      question.outcomeCode,
+      question.componentStep,
+      question.componentDescription,
+    ),
+  covers: logicProductionEngine.covers,
+});
+
 const engines: Readonly<Record<string, ExamContentEngine>> = Object.freeze({
   sociology: sociologyExamEngine,
   philosophy: philosophyExamEngine,
+  psychology: psychologyExamEngine,
+  logic: logicExamEngine,
+});
+
+// Her motorun ait olduğu veri seti sürümü (aktivasyon kapısı bu sürümle eşleşir).
+const engineDatasetVersions: Readonly<Record<string, string>> = Object.freeze({
+  philosophy: "2026.1",
+  sociology: "2026.1",
+  psychology: "2026.1",
+  logic: "2026.1",
 });
 
 export function resolveExamContentEngine(subjectCode: string): ExamContentEngine | null {
-  return engines[subjectCode.trim().toLocaleLowerCase("en-US")] ?? null;
+  const normalized = subjectCode.trim().toLocaleLowerCase("en-US");
+  const engine = engines[normalized];
+  if (!engine) return null;
+  // Aktivasyon kapısı: motor kayıtlı olabilir ama kapı kapalıyken ürün yüzeyine sunulmaz.
+  if (!runtimePackageActivated(normalized, engineDatasetVersions[normalized])) return null;
+  return engine;
 }
 
 // Sınav akışında kullanılacak üretici: ders kaydı varsa VE seçimdeki her çıktı doğrulanmış içerikle kapsanıyorsa.

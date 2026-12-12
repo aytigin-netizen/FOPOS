@@ -1,5 +1,24 @@
 # FOPOS — Güncel Devir Kaydı
 
+## 13 Aralık 2026 — Psikoloji/Mantık 3. adım: üretim içeriği adaptörü (kapı kapalı) (gönderen: MCode)
+
+**Ne yazıldı.** Ortak sınav motoru `production-exam-content-2026.ts`; Psikoloji içeriği
+(13 çıktı / 38 bileşen) ve Mantık içeriği (17 çıktı / 53 bileşen); ders içi akış motoru
+`production-phase-catalog-2026.ts` + iki ders içi katalog (çıktı başına dokuz aşama,
+80 dakika); iki haftalık içerik dosyası (34 + 34 hafta); onay defteri (boş) ve fan-out
+çözümleyicisi `src/core/curriculum/grade-stamped-codes.ts` (PSK.10.1.1 → PSK.1.1).
+
+**Kapılar.** Aktivasyon tablosu değişmedi (kapalı) → ürün yüzeyi açılmadı; onay defteri boş
+→ yeni metinler üretime giremez. İkisi birbirinin yerine geçmez.
+
+**Ölçüm.** typecheck 0 · sözleşme **1096/1096** (contractBaseline 1088 → 1096) · lint 0 hata
+(9 uyarı) · build başarılı · ilk uygulama JS gzip +18.284 bayt (214.457 → 232.741 / bütçe
+307.823) · 9 mutasyonun 9'u sözleşmeleri kırdı.
+
+**Sıra.** 3b. içerik onayı (öğretmen kararı) → 4. adım bayrak açma → 5. adım canlı ölçüm →
+FEL.10.3.1'deki 74 benzer tırnak deseni. İnceleme paketi:
+`docs/quality/psychology-logic-production-content-review-20261213.md`.
+
 ## 12 Aralık 2026 — Psikoloji/Mantık 2. adım canlıda, kapı kapalı (gönderen: MCode)
 
 PR #325 → main `b343776`; CI ve Deploy yeşil. Canlı Workers sürümü `749c51b0-4f23-4e54-8446-9aeaf2e48d61`.
