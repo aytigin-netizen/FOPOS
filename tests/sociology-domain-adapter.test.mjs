@@ -10,8 +10,8 @@ import { domainStatusFromOfficialVerification } from "../src/core/domain-adapter
 
 test("domain capability normalization ve unknown domain davranışını korur", () => {
   assert.equal(resolveDomainCapability(" PHILOSOPHY ").domainCode, "philosophy");
-  assert.deepEqual(resolveDomainCapability("psychology"), {
-    domainCode: "psychology",
+  assert.deepEqual(resolveDomainCapability("history"), {
+    domainCode: "history",
     adapterFound: false,
     packageInspection: "denied",
     productRuntime: "disabled",
@@ -51,12 +51,12 @@ test("Philosophy capability contractı mevcut etkin davranışı korur", () => {
 test("domain adapter registry branşı explicit olarak çözümler", () => {
   assert.deepEqual(
     listDomainAdapters().map((adapter) => adapter.discipline.code),
-    ["philosophy", "sociology"],
+    ["philosophy", "sociology", "psychology", "logic"],
   );
   assert.equal(getDomainAdapter(" Sociology ").discipline.code, "sociology");
   assert.equal(getDomainAdapter("PHILOSOPHY").discipline.code, "philosophy");
   assert.throws(
-    () => getDomainAdapter("psychology"),
+    () => getDomainAdapter("history"),
     /domain adapter bulunamadı/u,
   );
 });

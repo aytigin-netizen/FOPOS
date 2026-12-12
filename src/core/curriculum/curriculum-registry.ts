@@ -1,4 +1,5 @@
 import { loadPackage } from "./package-loader.ts";
+import { runtimePackageActivated } from "./runtime-activation.ts";
 import type { CurriculumPackage, Discipline } from "./package-types.ts";
 
 export type CurriculumRegistration = {
@@ -27,18 +28,46 @@ const registrations = new Map<string, CurriculumRegistration>([
       load: () => loadPackage({ disciplineCode: "sociology", datasetVersion: "2026.1" }),
     },
   ],
+  // Psikoloji ve Mantık kayıtlıdır (aktivasyonun 2. adımı) ama kapı kapalıdır:
+  // listRegisteredDisciplines() ve supportedGradesForDiscipline() yalnız kapısı açık
+  // branşları döndürür, böylece öğretmen ürün yüzeyi değişmez.
+  [
+    "psychology@2026.1",
+    {
+      discipline: { code: "psychology", name: "Psikoloji" },
+      datasetVersion: "2026.1",
+      supportedGrades: [10, 11, 12],
+      load: () => loadPackage({ disciplineCode: "psychology", datasetVersion: "2026.1" }),
+    },
+  ],
+  [
+    "logic@2026.1",
+    {
+      discipline: { code: "logic", name: "Mantık" },
+      datasetVersion: "2026.1",
+      supportedGrades: [10, 11, 12],
+      load: () => loadPackage({ disciplineCode: "logic", datasetVersion: "2026.1" }),
+    },
+  ],
 ]);
+
+// Kapısı açık olan kayıtlar: ürün yüzeyinde görünen branşlar.
+function activatedRegistrations(): CurriculumRegistration[] {
+  return [...registrations.values()].filter(({ discipline, datasetVersion }) =>
+    runtimePackageActivated(discipline.code, datasetVersion),
+  );
+}
 
 export function listRegisteredDisciplines(): Discipline[] {
   return [...new Map(
-    [...registrations.values()].map(({ discipline }) => [discipline.code, discipline]),
+    activatedRegistrations().map(({ discipline }) => [discipline.code, discipline]),
   ).values()].map((discipline) => ({ ...discipline }));
 }
 
 export function supportedGradesForDiscipline(code: string): Array<10 | 11 | 12> {
   const normalized = code.trim().toLocaleLowerCase("en-US");
   return [...new Set(
-    [...registrations.values()]
+    activatedRegistrations()
       .filter(({ discipline }) => discipline.code === normalized)
       .flatMap(({ supportedGrades }) => supportedGrades),
   )].sort((left, right) => left - right) as Array<10 | 11 | 12>;

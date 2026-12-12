@@ -152,9 +152,11 @@ test("felsefe ve sosyoloji aynı paket yükleyici ve runtime adaptör sınırın
   const sociology = loadPackage({ disciplineCode: "sociology", datasetVersion: "2026.1" });
   assert.equal(philosophy.units.length, fixture.philosophy.unitCount);
   assert.ok(sociology.units.length > 0);
+  // Psikoloji paketi 2. adımda loader'a kaydedildi; kapı kapalı olduğu için yüklenmez.
+  assert.match(loaderSource, /disciplineCode: "psychology", datasetVersion: "2026\.1"/u);
   assert.throws(
     () => loadPackage({ disciplineCode: "psychology", datasetVersion: "2026.1" }),
-    /paketi bulunamadı/u,
+    /aktivasyon kapısı kapalı/u,
   );
 });
 

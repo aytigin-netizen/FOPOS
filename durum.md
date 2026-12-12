@@ -1,5 +1,53 @@
 # FOPOS — Güncel düzeltme durumu
 
+## 12 Aralık 2026 — Psikoloji/Mantık aktivasyonunun 2. adımı: alan adaptörü + loader kaydı (kapı kapalı) (gönderen: MCode)
+
+**Sıra düzeltmesi.** Kayıtlardaki "sıradaki iş: jenerik yuvalar (FEL.10.1.1 / 10.2.1 / 10.2.2)" maddesi
+**yanlıştı**: o kayıt 10 Aralık'ta ölçüm hatası olarak düşürülmüştü. Bugünkü yeniden ölçüm
+(`npm run measure:task-templates`): 1270 yuva, 870 havuz yuvası, **genericStem 0**,
+`outcomesWithPendingSlots` boş → üretimde jenerik yuva yok, o iş bekleyen iş değildir. Gerçek sıra:
+Psikoloji/Mantık aktivasyonu (3-5. adımlar) → FEL.10.3.1 havuzundaki 74 benzer tırnak deseni.
+
+**2. adım — alan adaptörü + loader/registry kaydı (aktivasyon yapılmadı).** Psikoloji ve Mantık
+paketleri 1. adımda yazılmıştı ama loader'a hiç kaydedilmemişti; hata "paketi bulunamadı" idi. Şimdi:
+
+- Yeni `src/core/curriculum/runtime-activation.ts`: tek kaynak aktivasyon tablosu
+  (`philosophy@2026.1=enabled`, `sociology@2026.1=enabled`, `psychology@2026.1=disabled`,
+  `logic@2026.1=disabled`).
+- `package-loader.ts`: iki paket **kayıt altına alındı**; loader kapıyı uygular — kapı kapalıysa
+  "aktivasyon kapısı kapalı" hatasıyla fırlatır.
+- `curriculum-registry.ts`: iki branş kaydı eklendi (10/11/12); listeleme kapıya göre filtrelenir,
+  öğretmen ürün yüzeyi **değişmez**.
+- Yeni `src/core/domain-adapter/psychology-adapter.ts` ve `logic-adapter.ts`: readiness =
+  curriculumCore `official_verified`, pedagogicalMapping `teacher_review` (3. adımda üretim içerik
+  adaptörü yazılacak), productActivation `disabled`. Capability gerekçesi artık
+  `unknown_domain` değil **`pedagogical_mapping_not_verified`**: branş tanınıyor, yüzey açılmıyor.
+
+**Kapı kapalı kaldı — ölçülen kanıt:** loader kaydı VAR · `loadPackage` fırlatır ·
+`listRegisteredDisciplines()` = [philosophy, sociology] (değişmedi) · `supportedGradesForDiscipline`
+psikoloji/mantık için [] · capability productRuntime `disabled` · manifest bayrağı false ile tablo
+**eşit**.
+
+**Koruyan sözleşme:** yeni `tests/psychology-logic-domain-adapter.test.mjs` (5 test). Üç mevcut
+sözleşme güncellendi, çünkü durum bilinçli değişti: paket artık "yok" değil, **"kayıtlı ama kapı
+kapalı"** (`curriculum-contract`, `curriculum-core-unification-closure`, `sociology-domain-adapter`).
+Mutasyonla kanıtlandı: 5 mutasyon → sözleşmeler kırıldı (loader kaydı, aktivasyon filtresi, alan
+adaptörü kaydı, tabloyu açma, loader kapısını devre dışı bırakma).
+
+**Canlı işaret:** `scripts/live-deployment-markers.mjs` → `psychology@2026.1=disabled` ve
+`logic@2026.1=disabled` satırları; canlı pakette bulunmaları kapının üretimde kapalı olduğunun
+doğrudan kanıtıdır.
+
+**Bundle ölçümü:** ilk uygulama JS gzip 213.657 → 214.457 bayt (+800); bütçe 307.823 bayt.
+
+**Ölçüm:** typecheck 0 · sözleşme **1088/1088** (contractBaseline 1083 → 1088) · lint 0 hata (9 uyarı)
+· build başarılı.
+
+**Sıradaki iş.** 3. adım: Psikoloji/Mantık üretim içerik adaptörü (sınav + ders içi; sosyoloji
+motoru biçemi) — yeni öğrenci metni üretir ve öğretmen incelemesine tabidir. Sonra 4. adım (bayrak
+açma + kilit testlerini açma) ve 5. adım (canlı ölçüm). Paralel açık madde: FEL.10.3.1 havuzundaki
+74 benzer tırnak deseni (onaylı içerik, ayrı öğretmen incelemesi).
+
 ## 12 Aralık 2026 — FEL.10.9.1 havuz onayı canlıda: kapı açık, 120/120 kök (gönderen: MCode)
 
 **Canlı ölçüm.** PR #323 → main `2058cac`; CI (koşu `48978294187`) ve Deploy (koşu `48978294167`)
@@ -15,9 +63,9 @@ onaylı görevler gerçekten üretime girdi.
 **Sürüm temeli tazelendi.** acceptedMainCommit → `2058cac`, acceptedLiveVersion → `ea531864`,
 contractBaseline 1083.
 
-**Sıradaki iş.** Jenerik yuvalar (FEL.10.1.1 / 10.2.1 / 10.2.2) → Psikoloji/Mantık aktivasyon kararı
-(2-5. adımlar; bayrak kapalı) → FEL.10.3.1 havuzundaki 74 benzer tırnak deseni (onaylı içerik, ayrı
-öğretmen incelemesi).
+**Sıradaki iş.** Psikoloji/Mantık aktivasyonu (2-5. adımlar; bayrak kapalı) → FEL.10.3.1
+havuzundaki 74 benzer tırnak deseni (onaylı içerik, ayrı öğretmen incelemesi). (Jenerik yuvalar
+maddesi 10 Aralık'ta ölçüm hatası olarak düşürülmüştü; üretimde jenerik yuva ölçümü 0.)
 
 ## 12 Aralık 2026 — FEL.10.9.1 havuzu yazıldı ve onaylandı: kapasite 2 → 8 (gönderen: MCode)
 
@@ -53,9 +101,9 @@ aranır.
 **Ölçüm.** typecheck 0 · sözleşme **1083/1083** (contractBaseline 1071 → 1083) · lint 0 hata (9 uyarı)
 · build başarılı.
 
-**Sıradaki iş.** Jenerik yuvalar (FEL.10.1.1 / 10.2.1 / 10.2.2) → Psikoloji/Mantık aktivasyon kararı
-(2-5. adımlar; bayrak kapalı) → FEL.10.3.1 havuzundaki 74 benzer tırnak deseni (onaylı içerik, ayrı
-öğretmen incelemesi).
+**Sıradaki iş.** Psikoloji/Mantık aktivasyonu (2-5. adımlar; bayrak kapalı) → FEL.10.3.1
+havuzundaki 74 benzer tırnak deseni (onaylı içerik, ayrı öğretmen incelemesi). (Jenerik yuvalar
+maddesi 10 Aralık'ta ölçüm hatası olarak düşürülmüştü; üretimde jenerik yuva ölçümü 0.)
 
 ## 12 Aralık 2026 — öğretmen kararı: MX kaydı bir daha öneri olarak sunulmayacak (gönderen: MCode)
 
