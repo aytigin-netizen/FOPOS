@@ -625,7 +625,9 @@ test('P4: üretici kaydı sözleşmeyi sağlar; kapsanmayan seçim nihai üretim
  assert.ok(engine && Number.isInteger(engine.variantPool) && engine.variantPool > 0);
  for (const fn of ['generate', 'parallelOrdinal', 'validTrace', 'covers']) assert.equal(typeof engine[fn], 'function', fn);
  assert.equal(resolveExamContentEngine(' Sociology '), engine, 'ders kodu normalize edilir');
- for (const code of ['psychology', 'logic', '']) assert.equal(resolveExamContentEngine(code), null, code);
+ for (const code of ['']) assert.equal(resolveExamContentEngine(code), null, code);
+ // Psikoloji ve Mantık motorları 4. adımda açıldı: kayıt var ve içerik onaylı.
+ for (const code of ['psychology', 'logic']) assert.ok(resolveExamContentEngine(code), code);
  // Felsefe üreticisi kayıtlı ama yalnız içeriği doğrulanmış çıktıları kapsar.
  const philosophy = getCurriculumContext('philosophy');
  const codes = philosophy.units.flatMap(u => u.outcomes.map(o => o.code));

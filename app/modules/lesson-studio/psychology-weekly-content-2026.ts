@@ -4,6 +4,7 @@ import { baseCurriculumCode } from "../../../src/core/curriculum/grade-stamped-c
 import {
   buildProductionWeeklyContent,
   getProductionUnitWeekFocus,
+  getProductionWeeklyContent,
   type ProductionWeeklyContent,
 } from "./production-weekly-content-2026.ts";
 import { psychologyWeeklyContentSource } from "./psychology-weekly-content-data-2026.ts";
@@ -34,4 +35,11 @@ export function getPsychologyUnitWeekFocus(
   week: number,
 ): string | null {
   return getProductionUnitWeekFocus(psychologyWeeklyContent, unitCode, week, PREFIX);
+}
+
+export function getPsychologyWeeklyContent(
+  outcomeCode: string,
+  week: number,
+): ProductionWeeklyContent | null {
+  return getProductionWeeklyContent(psychologyWeeklyContent, outcomeCode, week, PREFIX);
 }

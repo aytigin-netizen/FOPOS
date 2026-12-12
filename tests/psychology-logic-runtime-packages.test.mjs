@@ -93,9 +93,11 @@ test('manifest grades özeti her sınıf için kaynak toplamlarıyla tutarlıdı
   }
 });
 
-test('aktivasyon kapısı bu turda kapalı kalır: bayrak false, loadPackage fırlatır', () => {
+test('aktivasyon kapısı 4. adımda açıldı: bayrak true, loadPackage yükler', () => {
   for (const disciplineCode of ['psychology', 'logic']) {
-    assert.equal(manifest.sources.find((source) => source.disciplineCode === disciplineCode).runtimePackageAvailable, false);
-    assert.throws(() => loadPackage({ disciplineCode, datasetVersion: '2026.1' }));
+    assert.equal(manifest.sources.find((source) => source.disciplineCode === disciplineCode).runtimePackageAvailable, true);
+    const pkg = loadPackage({ disciplineCode, datasetVersion: '2026.1' });
+    assert.equal(pkg.manifest.discipline.code, disciplineCode);
+    assert.ok(pkg.units.length > 0, disciplineCode);
   }
 });

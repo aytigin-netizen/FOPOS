@@ -117,7 +117,12 @@ test("Sociology pedagojik kayıt persistence'ı runtime aktivasyonuyla açılır
 });
 
 test("unknown domain pedagojik kayıt persistence'ında fail-closed reddedilir", async () => {
-  await assert.rejects(() => saveRecord("psychology"), /pedagojik kayıt saklama etkin değil/u);
+  await assert.rejects(() => saveRecord("physics"), /pedagojik kayıt saklama etkin değil/u);
+});
+
+test("Psikoloji ve Mantık pedagojik kayıt persistence'ı 4. adımda açılır", async () => {
+  assert.equal(await saveRecord("psychology"), 1);
+  assert.equal(await saveRecord("logic"), 1);
 });
 
 test("Philosophy pedagojik kayıt persistence davranışını korur", async () => {
@@ -129,7 +134,12 @@ test("Sociology document generation persistence'ı runtime aktivasyonuyla açıl
 });
 
 test("unknown domain document generation persistence'ında fail-closed reddedilir", async () => {
-  await assert.rejects(() => saveGeneration("psychology"), /belge üretimi etkin değil/u);
+  await assert.rejects(() => saveGeneration("physics"), /belge üretimi etkin değil/u);
+});
+
+test("Psikoloji ve Mantık document generation persistence'ı 4. adımda açılır", async () => {
+  assert.equal(await saveGeneration("psychology"), 1);
+  assert.equal(await saveGeneration("logic"), 1);
 });
 
 test("Philosophy document generation persistence davranışını korur", async () => {

@@ -11,6 +11,7 @@ import { resolveAnnualPlanWeekFramework } from '../app/modules/annual-plan/annua
 import { createAnnualPlanDecision } from '../app/core/annual-plan-decision.ts';
 import { isAnnualOnlyRecord, annualOnlyDocumentAllowed } from '../app/core/annual-only-record.ts';
 import { resolveDomainCapability } from '../src/core/domain-adapter/registry.ts';
+import { runtimePackageActivated } from '../src/core/curriculum/runtime-activation.ts';
 import { buildAnnualPlanArtifact } from '../app/modules/annual-plan/export-annual-plan.ts';
 const manifest=JSON.parse(readFileSync(new URL('../sources/curriculum-2026/manifest.json',import.meta.url),'utf8'));
 const normalize=value=>value.normalize('NFC').replace(/-\s*\n\s*/gu,'').replace(/\s+/gu,' ').trim();
@@ -57,7 +58,9 @@ for(const [subject,spec] of Object.entries(specs)) {
   const today=annualRowForDate(rows,'2026-10-16');
   assert.equal(today.unitWeek,5);assert.equal(today.unitCode,context.units[0].code);
   assert.equal(annualRowForDate(rows,'2026-11-18').kind,'break');
-  assert.equal(resolveDomainCapability(subject).productRuntime,'disabled');
+  // 4. adım: aktivasyon kapısı açık; yıllık plan yüzeyi bu kapıya bağlıdır.
+  assert.equal(resolveDomainCapability(subject).productRuntime,'enabled');
+  assert.equal(runtimePackageActivated(subject),true);
   assert.match(context.distributionNote,/taslak/);
   if(schoolType === 'social_sciences_high_school')for(const unit of context.units.filter(unit=>unit.grade===grade))for(const task of unit.requiredEnrichment)assert.ok(lessons.some(row=>row.unitCode===unit.code && row.topic.includes(task)));
   else assert.ok(lessons.every(row=>!row.topic.includes('zorunlu zenginleştirme')));

@@ -30,6 +30,10 @@ test("liste kataloğunu genişletmek hazır olmayan üretim kapsamını açmaz",
  assert.deepEqual(rosterSchoolGrades,[9,10,11,12]);
  assert.equal(classProductsAvailable({subjectCode:'philosophy',grade:9}),false);
  assert.equal(classProductsAvailable({subjectCode:'philosophy',grade:12}),false);
- for(const subjectCode of ['psychology','logic'])for(const grade of rosterSchoolGrades)assert.equal(classProductsAvailable({subjectCode,grade}),false);
+ // Psikoloji ve Mantık 4. adımda açıldı: 10-12. sınıflarda ürün yüzeyi var, 9. sınıfta yok.
+ for(const subjectCode of ['psychology','logic']){
+  assert.equal(classProductsAvailable({subjectCode,grade:9}),false);
+  for(const grade of [10,11,12])assert.equal(classProductsAvailable({subjectCode,grade}),true);
+ }
  assert.equal(classProductsAvailable({subjectCode:'philosophy',grade:10}),true);
 });

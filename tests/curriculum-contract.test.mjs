@@ -117,10 +117,12 @@ test("müfredat çekirdeği ders alanı ve sınıf düzeyinden bağımsızdır",
   );
 });
 
-test("müfredat kayıt defteri felsefe ve resmî sosyoloji paketlerini açar", () => {
+test("müfredat kayıt defteri dört dersin paketini de açar", () => {
   assert.deepEqual(listRegisteredDisciplines(), [
     { code: "philosophy", name: "Felsefe" },
     { code: "sociology", name: "Sosyoloji" },
+    { code: "psychology", name: "Psikoloji" },
+    { code: "logic", name: "Mantık" },
   ]);
   assert.equal(
     getCurriculumRegistration("sociology", "2026.1")?.discipline.name,
@@ -183,11 +185,11 @@ test("paket yükleyici felsefe ve sosyolojiyi aynı sözleşmeden çözer", () =
     "2026.1",
   );
   assert.doesNotMatch(runtimeSource, /subjectCode === "philosophy"/);
-  // Psikoloji paketi kayıtlıdır ama aktivasyon kapısı kapalıdır: kayıt var, yükleme yok.
+  // Psikoloji paketi 4. adımda açıldı: kayıt ve yükleme birlikte.
   assert.ok(registeredRuntimePackageKeys().includes("psychology@2026.1"));
-  assert.throws(
-    () => loadPackage({ disciplineCode: "psychology", datasetVersion: "2026.1" }),
-    /aktivasyon kapısı kapalı/,
+  assert.equal(
+    loadPackage({ disciplineCode: "psychology", datasetVersion: "2026.1" }).manifest.discipline.code,
+    "psychology",
   );
   assert.throws(
     () => loadPackage(),
@@ -210,9 +212,9 @@ test("çözümleyici branş ve veri seti sürümünü açıkça ister, fallback 
     () => resolveCurriculumPackage({ disciplineCode: "philosophy", datasetVersion: "2099.1" }),
     /müfredat kaydı bulunamadı/,
   );
-  assert.throws(
-    () => resolveCurriculumPackage({ disciplineCode: "psychology", datasetVersion: "2026.1" }),
-    /aktivasyon kapısı kapalı/,
+  assert.equal(
+    resolveCurriculumPackage({ disciplineCode: "psychology", datasetVersion: "2026.1" }).disciplineCode,
+    "psychology",
   );
   assert.throws(
     () => resolveCurriculumPackage(),
@@ -309,6 +311,8 @@ test("kayıt girdisi değişiklikleri listeleme ve çözümlemeyi bozamıyor", (
   assert.deepEqual(listRegisteredDisciplines(), [
     { code: "philosophy", name: "Felsefe" },
     { code: "sociology", name: "Sosyoloji" },
+    { code: "psychology", name: "Psikoloji" },
+    { code: "logic", name: "Mantık" },
   ]);
   assert.equal(
     resolveCurriculumPackage({

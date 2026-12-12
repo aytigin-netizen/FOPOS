@@ -28,9 +28,9 @@ const registrations = new Map<string, CurriculumRegistration>([
       load: () => loadPackage({ disciplineCode: "sociology", datasetVersion: "2026.1" }),
     },
   ],
-  // Psikoloji ve Mantık kayıtlıdır (aktivasyonun 2. adımı) ama kapı kapalıdır:
+  // Psikoloji ve Mantık 4. adımda kayıtlı VE kapısı açıktır:
   // listRegisteredDisciplines() ve supportedGradesForDiscipline() yalnız kapısı açık
-  // branşları döndürür, böylece öğretmen ürün yüzeyi değişmez.
+  // branşları döndürür; bu yüzden dört ders de öğretmen ürün yüzeyinde görünür.
   [
     "psychology@2026.1",
     {

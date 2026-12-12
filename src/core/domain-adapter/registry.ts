@@ -4,8 +4,9 @@ import { psychologyDomainAdapter } from "./psychology-adapter.ts";
 import { logicDomainAdapter } from "./logic-adapter.ts";
 import type { DomainAdapter, DomainCapability } from "./types.ts";
 
-// Psikoloji ve Mantık adaptörleri kayıtlıdır ama hazır değildir: aktivasyon kapısı
-// kapalı olduğu için capability "disabled" döner ve ürün yüzeyi açılmaz.
+// Psikoloji ve Mantık adaptörleri 4. adımda hazırdır: aktivasyon kapısı açık olduğu
+// için capability "enabled" döner ve ürün yüzeyi açılır. Kapı kapalı bir paket
+// (ileride eklenecek) yine de capability "disabled" döner.
 const adapters: Readonly<Record<string, DomainAdapter>> = Object.freeze({
   philosophy: philosophyDomainAdapter,
   sociology: sociologyDomainAdapter,

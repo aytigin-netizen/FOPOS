@@ -50,12 +50,12 @@ export const MARKERS = [
   { pr: "#318", text: "bilimi bilim topluluğunun kabul ettiği bilgi sayan bir tanım da sonucu önceden kurar", target: "js" },
   { pr: "#318", text: "bilim, bilimsel yöntem, gözlem, hipotez, kuram ve paradigmadır", target: "js" },
 
-  // --- 12 Aralık: Psikoloji/Mantık aktivasyonunun 2. adımı (alan adaptörü + loader kaydı) ---
-  // Aktivasyon tablosu canlı pakette bu iki satırla bulunur: paketler kayıtlıdır ama
-  // kapı kapalıdır. Satırların canlıda "disabled" olması, ürün yüzeyinin açılmadığının
-  // doğrudan kanıtıdır.
-  { pr: "#325", text: "psychology@2026.1=disabled", target: "js" },
-  { pr: "#325", text: "logic@2026.1=disabled", target: "js" },
+  // --- 12 Aralık: Psikoloji/Mantık aktivasyonunun 4. adımı (bayrak açma) ---
+  // Aktivasyon tablosu canlı pakette bu iki satırla bulunur: paketler kayıtlıdır ve kapı
+  // AÇIKTIR. Satırların canlıda "enabled" olması, ürün yüzeyinin açıldığının doğrudan
+  // kanıtıdır. (2. adımda bu satırlar "disabled" idi; o durumun kanıtı artık geçersiz.)
+  { pr: "#331", text: "psychology@2026.1=enabled", target: "js" },
+  { pr: "#331", text: "logic@2026.1=enabled", target: "js" },
 
   // --- 13 Aralık: Psikoloji/Mantık aktivasyonunun 3. adımı (üretim içeriği adaptörü) ---
   // Bu işaretler yeni metnin canlı pakette bulunduğunu gösterir. Ürün yüzeyinin açık
