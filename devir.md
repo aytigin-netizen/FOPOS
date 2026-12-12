@@ -265,3 +265,26 @@ güncellemesi → merge + deploy + canlı ölçüm (kapasite 2 → 8). Sonra FEL
 Açık maddeler: Psikoloji/Mantık aktivasyon kararı (2-5. adımlar; bayrak kapalı kalır); FEL.10.3.1
 havuzundaki 74 benzer tırnak deseni (onaylı içerik — ayrı öğretmen incelemesi); `foposophos.com`
 MX kaydı (isteğe bağlı).
+
+## 12 Aralık 2026 — FEL.10.8.1 havuz onaylandı, kapı açıldı (gönderen: MCode)
+
+Öğretmen FEL.10.8.1 görev havuzunu onayladı (Aytekin YILMAZ, 12 Aralık 2026); kayıt
+`grade10PoolContentApproval` içine yazıldı → üretimde A/B kapasitesi **2 → 8**. Vaka onayı (2026-12-11)
+ile havuz onayı ayrı kayıtlardır.
+
+Kapı açılınca iki gerçek hata yakalandı ve düzeltildi: (1) 5 görev kökü + 1 anahtar iki bileşende
+birebir aynıydı (kapasite testi 160 yerine 155 farklı metin ölçtü; K1 havuz içi tekrarı görmüyordu) →
+kökler yeniden yazıldı ve sadakat sözleşmesine **K4 (bileşenler arası benzersizlik)** kuralı eklendi;
+(2) G permütasyon beklentisinin `poolCapacity` haritası güncellenmedi → `FEL.10.8.1: 160` yazıldı.
+
+Canlı işaret: `APPROVAL_MARKERS`a Aytekin YILMAZ + 2026-12-12 çifti eklendi (yerel derlemede doğrulandı).
+Ölçüm: typecheck 0 · sözleşme **1071/1071** · lint 0 hata (9 uyarı) · build başarılı.
+
+**Sıradaki adım:** FEL.10.9.1 havuz taslağı (4 bileşen × 30 = 120 özgün görev, kapı kapalı yazılır;
+TYMM izi F10_U9 kanonik listesinden okunacak) → öğretmen havuz onayı → merge + deploy + canlı ölçüm.
+Sıra: ~~10.4~~ → ~~10.6~~ → ~~10.5~~ → ~~10.7~~ → ~~10.8~~ → **10.9** → (10.1.1 / 10.2.1 /
+10.2.2 jenerik yuvalar).
+
+Açık maddeler: Psikoloji/Mantık aktivasyon kararı (2-5. adımlar; bayrak kapalı kalır); FEL.10.3.1
+havuzundaki 74 benzer tırnak deseni (onaylı içerik — ayrı öğretmen incelemesi); `foposophos.com`
+MX kaydı (isteğe bağlı).

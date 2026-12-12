@@ -140,31 +140,32 @@ test('FEL.10.8.1 havuzu: TYMM izi dengelidir — kanonik eğilim, değer ve okur
   }
 });
 
-// Havuz kapısı: onay kaydı (grade10PoolContentApproval) yazılana kadar havuz üretime girmez.
-// 12 Aralık 2026'da bu havuz bir TASLAKTIR: kayıt yok, üretimde A/B kapasitesi 2.
-test('FEL.10.8.1 havuzu: kapı kapalı — üretim kapasitesi 2, havuz görevleri üretilmiyor', () => {
-  assert.equal(grade10PoolContentApproval[CODE], undefined);
-  assert.equal(philosophyPoolApproved(CODE), false);
-  assert.equal(philosophyCaseCapacity(CODE), 2);
-  assert.equal(production.variantPoolFor([CODE]), 2);
-  for (const level of LEVELS) for (let ordinal = 0; ordinal < 40; ordinal++) {
-    assert.equal(isPoolStem(production.generate(input(ordinal, level)).text), false, `${level} ordinal ${ordinal}`);
-  }
+// Havuz kapısı: 12 Aralık 2026'da öğretmen FEL.10.8.1 havuzunu onayladı: kayıt yazıldı, üretimde
+// A/B kapasitesi 8. Kayıt kaldırılırsa kapı yeniden kapanır; kapı bozulmamıştır.
+test('FEL.10.8.1 havuzu: kapı açık — onay kaydı yazılı, üretimde A/B kapasitesi 8', () => {
+  assert.deepEqual(grade10PoolContentApproval[CODE], { approvedBy: 'Aytekin YILMAZ', approvedAt: '2026-12-12' });
+  assert.equal(philosophyPoolApproved(CODE), true);
+  assert.equal(philosophyCaseCapacity(CODE), 8);
+  assert.equal(production.variantPoolFor([CODE]), 8);
+  let seen = 0;
+  for (const level of LEVELS) for (let ordinal = 0; ordinal < 160; ordinal++) if (isPoolStem(production.generate(input(ordinal, level)).text)) seen++;
+  assert.ok(seen > 0, 'onaylı havuzun görevleri üretimde görünmeli');
 });
 
-test('FEL.10.8.1 havuzu: onay kaydı eklendiğinde kapı açılır ve kapasite 8 olur', () => {
-  grade10PoolContentApproval[CODE] = { approvedBy: 'TEST', approvedAt: '2026-12-12' };
+test('FEL.10.8.1 havuzu: onay kaydı kaldırılırsa kapı kapanır (kapı bozulmamış)', () => {
+  const saved = grade10PoolContentApproval[CODE];
+  delete grade10PoolContentApproval[CODE];
   try {
-    assert.equal(philosophyPoolApproved(CODE), true);
-    assert.equal(philosophyCaseCapacity(CODE), 8);
-    assert.equal(production.variantPoolFor([CODE]), 8);
-    let seen = 0;
-    for (const level of LEVELS) for (let ordinal = 0; ordinal < 160; ordinal++) if (isPoolStem(production.generate(input(ordinal, level)).text)) seen++;
-    assert.ok(seen > 0, 'onaylı havuzun görevleri üretimde görünmeli');
+    assert.equal(philosophyPoolApproved(CODE), false);
+    assert.equal(philosophyCaseCapacity(CODE), 2);
+    assert.equal(production.variantPoolFor([CODE]), 2);
+    for (const level of LEVELS) for (let ordinal = 0; ordinal < 40; ordinal++) {
+      assert.equal(isPoolStem(production.generate(input(ordinal, level)).text), false, `${level} ordinal ${ordinal}`);
+    }
   } finally {
-    delete grade10PoolContentApproval[CODE];
+    grade10PoolContentApproval[CODE] = saved;
   }
-  assert.equal(philosophyPoolApproved(CODE), false);
+  assert.equal(philosophyPoolApproved(CODE), true);
 });
 
 test('FEL.10.8.1 havuzu: inceleme aracı onay bekleyen havuzu öğretmene gösterir', () => {
