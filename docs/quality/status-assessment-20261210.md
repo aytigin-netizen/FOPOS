@@ -285,3 +285,23 @@ var (kayıt sonucu) ama ürün yüzeyi açılmadı.
 3. adım (üretim içerik adaptörü) → 4. adım (bayrak açma) → 5. adım (canlı ölçüm). Açık maddeler:
 Psikoloji/Mantık 3. adım; FEL.10.3.1 havuzundaki 74 benzer tırnak deseni.
 
+
+## 13 Aralık 2026 — Psikoloji/Mantık 3. adım (üretim içeriği adaptörü, kapı kapalı)
+
+**Ne kapandı.** Psikoloji ve Mantık için üretim içeriği yazıldı: **30 çıktı / 91 süreç
+bileşeni** sınav metni, **30 ders içi akış** (dokuz aşama / 80 dakika) ve **68 haftalık**
+ders içeriği. Biçim sosyoloji motoru biçimindedir (öğretmen kararı). Her çıktı resmî ünite
+çerçevesinden bir SDB, bir değer ve bir okuryazarlık kodu (TYMM izi) taşır.
+
+**Kapılar ayrı kaldı.** Aktivasyon tablosu `psychology@2026.1=disabled` /
+`logic@2026.1=disabled` olarak duruyor; motorlar kayıt defterinde ama
+`resolveExamContentEngine` kapıyı denetlediği için ürün yüzeyi açılmadı. Onay defteri
+boş: yeni öğrenci metni öğretmen onayı olmadan üretime giremez.
+
+**Ölçüm.** typecheck 0 · sözleşme **1096/1096** (contractBaseline 1088 → 1096) · lint 0 hata
+(9 uyarı) · build başarılı · ilk uygulama JS gzip 214.457 → 232.741 (bütçe 307.823) ·
+9 mutasyonun 9'u sözleşmeleri kırdı.
+
+**Sıra güncel.** Psikoloji/Mantık 3b. içerik onayı (öğretmen kararı) → 4. adım bayrak açma +
+kilit testlerini açma → 5. adım canlı ölçüm. Açık maddeler: Psikoloji/Mantık içerik onayı;
+FEL.10.3.1 havuzundaki 74 benzer tırnak deseni (onaylı içerik, ayrı öğretmen incelemesi).

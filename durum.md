@@ -1,5 +1,30 @@
 # FOPOS — Güncel düzeltme durumu
 
+## 13 Aralık 2026 — Psikoloji/Mantık 3. adım: üretim içeriği adaptörü yazıldı (kapı kapalı) (gönderen: MCode)
+
+**Ne yazıldı (ölçülen sayılar).** Psikoloji: 4 ünite, 13 çıktı, 38 süreç bileşeni. Mantık:
+4 ünite, 17 çıktı, 53 süreç bileşeni. Toplam **30 çıktı / 91 bileşen** sınav içeriği +
+**30 ders içi akış** (çıktı başına dokuz aşama, 80 dakika) + **68 haftalık ders içeriği**
+(Psikoloji 5+9+10+10, Mantık 5+8+8+13). Biçim: **sosyoloji motoru** (bağlam + bileşen
+başına özgün yanıt + karşı örnek/alternatif/sınama yolu/neden–sonuç kanıtı + beş düzey
+şablonu + 20 varyant). Her çıktı resmî ünite çerçevesinden bir sosyal-duygusal, bir değer ve
+bir okuryazarlık kodu (TYMM izi) taşır.
+
+**İki kapı ayrı.** Aktivasyon tablosu hâlâ `psychology@2026.1=disabled` /
+`logic@2026.1=disabled`: motorlar kayıt defterine yazıldı ama `resolveExamContentEngine`
+kapıyı denetlediği için ürün yüzeyi açılmadı. Onay defteri
+(`app/modules/exam-builder/production-content-approval.ts`) **boş**: yeni öğrenci metni
+öğretmen onayı olmadan üretime giremez. Öğretmen inceleme paketi:
+`docs/quality/psychology-logic-production-content-review-20261213.md`.
+
+**Ölçüm.** typecheck 0 · sözleşme **1096/1096** (contractBaseline 1088 → 1096) · lint 0 hata
+(9 uyarı) · build başarılı · ilk uygulama JS gzip 214.457 → **232.741** bayt (bütçe 307.823)
+· **9 mutasyonun 9'u** sözleşmeleri kırdı.
+
+**Sıradaki iş.** 3b. içerik onayı (öğretmen kararı) → 4. adım bayrak açma + kilit testlerini
+açma → 5. adım canlı ölçüm. Paralel açık madde: FEL.10.3.1 havuzundaki 74 benser tırnak
+deseni (onaylı içerik; ayrı öğretmen incelemesi).
+
 ## 12 Aralık 2026 — Psikoloji/Mantık 2. adım canlıda: kapı üretimde kapalı (gönderen: MCode)
 
 **Canlı ölçüm.** PR #325 → main `b343776`; CI (koşu `48980962320`) ve Deploy (koşu `48980962354`)

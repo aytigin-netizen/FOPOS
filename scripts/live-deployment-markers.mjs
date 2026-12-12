@@ -56,6 +56,16 @@ export const MARKERS = [
   // doğrudan kanıtıdır.
   { pr: "#325", text: "psychology@2026.1=disabled", target: "js" },
   { pr: "#325", text: "logic@2026.1=disabled", target: "js" },
+
+  // --- 13 Aralık: Psikoloji/Mantık aktivasyonunun 3. adımı (üretim içeriği adaptörü) ---
+  // Bu işaretler yeni metnin canlı pakette bulunduğunu gösterir. Ürün yüzeyinin açık
+  // olmadığını göstermez: aktivasyon kapısının kapalı olduğu yukarıdaki #325 satırlarıyla
+  // ölçülür (iki kanıt ayrıdır).
+  { pr: "#327", text: "Psikolojik Muhakeme", target: "js" },
+  { pr: "#327", text: "Mantıksal Çözümleme", target: "js" },
+  { pr: "#327", text: "Program kazanım izi:", target: "js" },
+  { pr: "#327", text: "Okul rehberlik servisine gelen bir öğrenci", target: "js" },
+  { pr: "#327", text: "Geçerli bir çıkarım her zaman doğru bir sonuca ulaştırır mı?", target: "js" },
 ];
 
 // Öğretmen onay kaydı: tek parçada hem ad hem tarih aranır (kapasite 2→8 onayı).

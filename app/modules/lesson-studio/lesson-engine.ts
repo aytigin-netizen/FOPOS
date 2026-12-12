@@ -7,6 +7,8 @@ import { phaseCatalogForDataset } from "./phase-catalog-runtime.ts";
 import {selectPhaseSequence} from "./phase-selector.ts";
 import {getUnitWeekFocus, specializePhasesForWeek} from "./weekly-content-2026.ts";
 import {getSociologyUnitWeekFocus} from "./sociology-weekly-content-2026.ts";
+import { getPsychologyUnitWeekFocus } from "./psychology-weekly-content-2026.ts";
+import { getLogicUnitWeekFocus } from "./logic-weekly-content-2026.ts";
 import {getLessonStudioWeekCountByProgramRule} from "./lesson-studio-week-count.ts";
 import { buildWeeklyProductVisibility, type WeeklyProductVisibility } from "./product-visibility-2026.ts";
 
@@ -71,6 +73,16 @@ export function getWeekFocus(unit: Unit, week: number) {
     ? getSociologyUnitWeekFocus(unit.code, week)
     : null;
   if (sociologyFocus) return sociologyFocus;
+  // Psikoloji ve Mantık haftalık içeriği kayıtlıdır; aktivasyon kapısı kapalıyken
+  // ders yüzeyi bu branşlara açılmadığı için bu yol ölçülebilir biçimde boş kalır.
+  if (unit.subjectCode === "psychology") {
+    const psychologyFocus = getPsychologyUnitWeekFocus(unit.code, week);
+    if (psychologyFocus) return psychologyFocus;
+  }
+  if (unit.subjectCode === "logic") {
+    const logicFocus = getLogicUnitWeekFocus(unit.code, week);
+    if (logicFocus) return logicFocus;
+  }
   const curriculumFocus = getUnitWeekFocus(unit.code, week);
   if (curriculumFocus) return curriculumFocus;
   const first = unit.keywords[(week - 1) % unit.keywords.length];

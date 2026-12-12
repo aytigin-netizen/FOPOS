@@ -228,3 +228,49 @@ veriliyor: canlı paket açıkça `disabled` durumunu taşıyor. Bu daha güçl�
 durum kodun içinden okunur; ürün yüzeyi açılmamıştır.
 
 Sürüm temeli: acceptedMainCommit → `b343776`, acceptedLiveVersion → `749c51b0` (contractBaseline 1088).
+
+## 9. 13 Aralık 2026 güncellemesi — 3. adım yapıldı: üretim içeriği adaptörü (kapı kapalı)
+
+Kullanıcı kararı: içerik **sosyoloji motoru biçiminde** olsun (felsefe vaka+havuz modeli
+değil): çıktı başına bağlam + bileşen başına beklenen yanıt + düzey şablonları.
+
+**Yazılanlar**
+
+- Ortak sınav motoru: `app/modules/exam-builder/production-exam-content-2026.ts`
+  (sosyoloji motorunun paylaşılan üretim çekirdeği: bağlam + bileşen yanıtları + karşı örnek
+  / alternatif açıklama / sınama yolu / neden–sonuç kanıtı + beş bilişsel düzey şablonu +
+  20 varyant; A/B paraleli ortak `exam-variant-math.ts` üzerinden).
+- Psikoloji içeriği: `psychology-production-content-2026.ts` — 4 ünite, **13 çıktı, 38
+  bileşen**. Mantık içeriği: `logic-production-content-2026.ts` — 4 ünite, **17 çıktı, 53
+  bileşen**.
+- Ders içi: `production-phase-catalog-2026.ts` (paylaşılan akış üreticisi),
+  `phase-catalog-psychology-2026.ts` / `phase-catalog-logic-2026.ts` (çıktı başına yedi
+  alan → dokuz aşama, 80 dakika), `psychology-weekly-content-data-2026.ts` /
+  `logic-weekly-content-data-2026.ts` (**34 + 34 hafta**; haftalık 2 ders saati kuralından
+  türetildi).
+- Onay defteri: `production-content-approval.ts` — **boş**; yeni öğrenci metni öğretmen
+  onayı olmadan üretime giremez.
+- Fan-out çözümleyici: `src/core/curriculum/grade-stamped-codes.ts` (PSK.10.1.1 → PSK.1.1).
+  İçerik temel kodla yazılır; paket 10/11/12 için aynı içeriği taşır, onay da bir kez verilir.
+- TYMM izi: her çıktı bir sosyal-duygusal öğrenme, bir değer ve bir okuryazarlık kodu taşır;
+  kodlar resmî ünite çerçevesinden gelir ve sözleşmeyle karşılaştırılır.
+
+**İki kapı ayrıdır.** Aktivasyon tablosu (`psychology@2026.1=disabled`,
+`logic@2026.1=disabled`) motorların ürün yüzeyine sunulmasını denetler;
+`resolveExamContentEngine` bu tabloyu okuduğu için kapı kapalıyken
+`resolveExamContentEngine('psychology')` **null** döner ve `activeExamContentEngine` null
+döner. Ders içi tarafta `phaseCatalogForDataset` aynı kapıya bağlandı: kapı kapalıyken
+bugünkü `CurriculumFeatureUnavailableError` hatası aynen atılır. Onay defteri boş olduğu için
+kapı 4. adımda açılsa bile bu metinler üretime girmez.
+
+**Ölçüm (yerel, 13 Aralık 2026):** tip denetimi 0 hata · sözleşme **1096/1096**
+(contractBaseline 1088 → 1096) · lint 0 hata (9 uyarı) · derleme başarılı · ilk uygulama JS
+gzip 214.457 → **232.741** bayt (bütçe 307.823; ders içi metin ilk pakete, sınav metni
+ertelenmiş ExamBuilder parçasına girdi) · **9 mutasyonun 9'u** sözleşmeleri kırdı.
+
+**Öğretmen incelemesi:** `docs/quality/psychology-logic-production-content-review-20261213.md`
+— 30 çıktının tamamı için öğrenciye gösterilen durum cümlesi, bağlamın kurumu ve TYMM izi.
+
+**Kalan adımlar:** 3b. içerik onayı (öğretmen kararı) → 4. adım bayrak açma + kilit testlerini
+açma → 5. adım canlı ölçüm. Ayrı açık madde: FEL.10.3.1 havuzundaki 74 benzer tırnak deseni
+(onaylı içerik; ayrı öğretmen incelemesi).
