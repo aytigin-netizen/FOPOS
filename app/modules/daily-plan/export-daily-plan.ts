@@ -247,28 +247,36 @@ export async function buildDailyPlanArtifact(
             text: cleanCurriculumText(result.unit.canonicalLearningEvidence ?? result.unit.pedagogicalEvidence),
             spacing: { after: 180 },
           }),
-          new Paragraph({ text: "Metin, Performans Ürünü ve Kaynak Kaydı", heading: HeadingLevel.HEADING_1 }),
-          new Table({
-            width: { size: 100, type: WidthType.PERCENTAGE },
-            rows: [
-              ["Metin inceleme bağlamı", result.productVisibility.textStudy.context],
-              ["Kullanım türü", result.productVisibility.textStudy.usageType],
-              ["Metin kullanım kuralı", result.productVisibility.textStudy.sourceRule],
-              ["Performans amacı", result.productVisibility.performanceProduct.purpose],
-              ["Teslim/uygulama", result.productVisibility.performanceProduct.delivery],
-              ["Beklenen kanıt", result.productVisibility.performanceProduct.evidence],
-              ["Kaynak kaydı", `${result.productVisibility.sourceRecord.required ? "Zorunlu" : "Kullanılırsa zorunlu"}: ${result.productVisibility.sourceRecord.fields.join(", ")}. ${result.productVisibility.sourceRecord.verification}`],
-              ["Rubrik bağlantısı", `${result.productVisibility.rubric.title} • ${result.productVisibility.rubric.totalPoints} puan`],
-            ].map(([label, value]) => new TableRow({ children: [headerCell(label, 25), bodyCell(value, 75)] })),
+          new Paragraph({
+            text: "Süreç Bileşenlerine Dayalı Biçimlendirici Değerlendirme",
+            heading: HeadingLevel.HEADING_1,
           }),
-          new Paragraph({ text: result.productVisibility.rubric.title, heading: HeadingLevel.HEADING_1 }),
+          new Paragraph({
+            text: "Aşağıdaki değerlendirme adımları seçilen öğrenme çıktısının resmî süreç bileşenlerinden türetilmiştir. Bunlar günlük ders içinde öğrenmeyi izlemek ve öğretim kararını düzenlemek içindir; performans görevi puanlama rubriği değildir.",
+            spacing: { after: 160 },
+          }),
           new Table({
             width: { size: 100, type: WidthType.PERCENTAGE },
             rows: [
-              new TableRow({ tableHeader: true, children: [headerCell("Ölçüt / ağırlık", 24), headerCell("4 — Tam", 19), headerCell("3 — Büyük ölçüde", 19), headerCell("2 — Kısmi", 19), headerCell("1 — Başlangıç", 19)] }),
-              ...result.productVisibility.rubric.criteria.map((criterion) => new TableRow({
+              new TableRow({
+                tableHeader: true,
+                children: [
+                  headerCell("Süreç bileşeni", 22),
+                  headerCell("Kanıt ve araç", 23),
+                  headerCell("Öğretmen sorusu", 22),
+                  headerCell("Başarı göstergesi", 18),
+                  headerCell("Geri bildirim / sonraki adım", 15),
+                ],
+              }),
+              ...result.formativeAssessment.map((step) => new TableRow({
                 cantSplit: true,
-                children: [bodyCell(`${criterion.label} (%${criterion.weight})`, 24), ...criterion.levels.map((level) => bodyCell(level.description, 19))],
+                children: [
+                  bodyCell(`${step.processStep}) ${step.processDescription}`, 22),
+                  bodyCell(`${step.evidence} • ${step.tool}`, 23),
+                  bodyCell(step.teacherPrompt, 22),
+                  bodyCell(step.successIndicator, 18),
+                  bodyCell(step.feedbackAction, 15),
+                ],
               })),
             ],
           }),
