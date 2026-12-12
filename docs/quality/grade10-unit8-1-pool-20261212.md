@@ -108,3 +108,18 @@ başlığındaki örnek çıktı FEL.10.8.1'den FEL.10.9.1'e çevrildi (10.9.1'i
 eklendi. Tarih kaynakta yalnız bu onay kaydında geçtiği için canlıdaki varlığı doğrudan kanıttır.
 Yerel derlemede doğrulandı: tarih ve ad aynı istemci parçasında (ExamBuilder) bulunuyor.
 (Vaka onay tarihleri istemci paketine girmiyor; onlar için işaret eklenmez.)
+
+## Canlı ölçüm (PR #321 merge sonrası)
+
+| Ölçüm | Değer |
+| --- | --- |
+| PR | #321 → merge `22e2e22` (main) |
+| CI (main push) | başarılı |
+| Deploy | başarılı — canlı Workers sürümü `fbf96666-1ad8-4d13-959e-b49e4d5954c8` |
+| Sürüm doğrulama | 1. denemede eşleşti (yayılma yarışı çıkmadı) |
+| Canlı doğrulama | **tüm işaretler VAR** (21 standart + 4 × #318 + 4 onay işareti), 58 JS parçası, 1 stil dosyası, 0 erişilemeyen aday |
+| Yeni onay işareti | "Aytekin YILMAZ" + **2026-12-12** çifti canlıda (bu kaydın kendisi) ← ExamBuilder parçası |
+| Havuz kökleri | **120/120** canlı ExamBuilder parçasında bulundu (ölçüm: her kökün ilk 55 karakteri paket içinde arandı) |
+| `https://foposophos.com` / `www` / workers.dev | **200** / **200** / **200** |
+
+Sürüm temeli: acceptedMainCommit → `22e2e22`, acceptedLiveVersion → `fbf96666` (contractBaseline 1071).
