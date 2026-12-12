@@ -274,3 +274,23 @@ ertelenmiş ExamBuilder parçasına girdi) · **9 mutasyonun 9'u** sözleşmeler
 **Kalan adımlar:** 3b. içerik onayı (öğretmen kararı) → 4. adım bayrak açma + kilit testlerini
 açma → 5. adım canlı ölçüm. Ayrı açık madde: FEL.10.3.1 havuzundaki 74 benzer tırnak deseni
 (onaylı içerik; ayrı öğretmen incelemesi).
+
+### Canlı ölçüm (PR #327 merge sonrası)
+
+| Ölçüm | Değer |
+| --- | --- |
+| PR | #327 → merge `ba8eda62` (main) |
+| CI (main push) | başarılı (koşu `48989070484`) |
+| Deploy | başarılı (koşu `48989070520`) — canlı Workers sürümü `cdcf6e1c-51ad-41dd-b2a0-ee9416337f58` |
+| Canlı doğrulama | **tüm işaretler VAR** (21 standart + 4 × #318 + 4 onay + 2 × #325 + **5 × #327**), 59 JS parçası, 0 erişilemeyen aday |
+| Yeni içerik işaretleri | "Psikolojik Muhakeme" ve "Mantıksal Çözümleme" → `assets/ClientApp-*.js`; "Program kazanım izi:" ve "Okul rehberlik servisine gelen bir öğrenci" → `assets/ExamBuilder-*.js`; "Geçerli bir çıkarım her zaman doğru bir sonuca ulaştırır mı?" → `assets/ClientApp-*.js` |
+| Aktivasyon tablosu (canlı) | `philosophy@2026.1=enabled`, `sociology@2026.1=enabled`, **`psychology@2026.1=disabled`**, **`logic@2026.1=disabled`** — canlı `assets/curriculum-resolver-*.js` parçasında birebir → **kapı üretimde kapalı** |
+| Kapı hata mesajı | "aktivasyon kapısı kapalı" canlı pakette VAR → loader kapısı çalışıyor |
+| `https://foposophos.com` / `www` / workers.dev | **200** / **200** / **200** |
+
+Kanıt yorumu: 3. adımın canlı kanıtı **iki ayrı ölçüm** üzerinden verilir. Birincisi, yeni
+metnin canlı pakette bulunduğu (5 yeni işaret VAR → içerik üretime girdi). İkincisi, kapının
+kapalı kaldığı (aktivasyon tablosu birebir `disabled` → ürün yüzeyi açılmadı). Yeni öğrenci
+metni pakette olmasına rağmen üretime giremez, çünkü onay defteri boştur ve kapı kapalıdır.
+
+Sürüm temeli: acceptedMainCommit → `ba8eda62`, acceptedLiveVersion → `cdcf6e1c` (contractBaseline 1096).

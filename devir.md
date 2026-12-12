@@ -1,5 +1,20 @@
 # FOPOS — Güncel Devir Kaydı
 
+## 13 Aralık 2026 — Psikoloji/Mantık 3. adım canlıda, kapı kapalı (gönderen: MCode)
+
+PR #327 → main `ba8eda62`; CI ve Deploy yeşil. Canlı Workers sürümü `cdcf6e1c-51ad-41dd-b2a0-ee9416337f58`.
+Canlı doğrulama: 21 standart + 4 × #318 + 4 onay + 2 × #325 + 5 × #327 işaret hepsi VAR; 59 JS,
+0 erişilemeyen; foposophos.com / www / workers.dev → 200/200/200.
+
+Doğrudan kanıt: yeni metin canlı pakette (5 yeni işaret VAR) **ama** aktivasyon tablosu birebir
+kapalı (`psychology@2026.1=disabled`, `logic@2026.1=disabled`) → ürün yüzeyi açılmadı; onay
+defteri de boş.
+
+Sürüm temeli: `ba8eda62` / `cdcf6e1c` / contractBaseline 1096.
+
+Sıra: 3b. içerik onayı (öğretmen kararı) → 4. adım bayrak açma → 5. adım canlı ölçüm →
+FEL.10.3.1'deki 74 benzer tırnak deseni.
+
 ## 13 Aralık 2026 — Psikoloji/Mantık 3. adım: üretim içeriği adaptörü (kapı kapalı) (gönderen: MCode)
 
 **Ne yazıldı.** Ortak sınav motoru `production-exam-content-2026.ts`; Psikoloji içeriği

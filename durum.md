@@ -1,5 +1,26 @@
 # FOPOS — Güncel düzeltme durumu
 
+## 13 Aralık 2026 — Psikoloji/Mantık 3. adım canlıda: içerik pakette, kapı üretimde kapalı (gönderen: MCode)
+
+**Canlı ölçüm.** PR #327 → main `ba8eda62`; CI (koşu `48989070484`) ve Deploy (koşu
+`48989070520`) **yeşil**. Canlı Workers sürümü `cdcf6e1c-51ad-41dd-b2a0-ee9416337f58`.
+Canlı doğrulama: **21 standart işaret + 4 × #318 + 4 onay + 2 × #325 + 5 × #327** hepsi VAR;
+59 JS parçası, 0 erişilemeyen aday; foposophos.com / www / workers.dev → 200/200/200.
+
+**İki ayrı kanıt.** (1) Yeni metin canlı pakette: "Psikolojik Muhakeme", "Mantıksal Çözümleme",
+"Program kazanım izi:", "Okul rehberlik servisine gelen bir öğrenci" ve "Geçerli bir çıkarım
+her zaman doğru bir sonuca ulaştırır mı?" işaretleri VAR. (2) Kapı üretimde **kapalı**:
+canlı aktivasyon tablosu birebir — `psychology@2026.1=disabled`, `logic@2026.1=disabled`;
+loader kapı hata mesajı pakette. Metin pakette olmasına rağmen öğrenciye gösterilmiyor:
+onay defteri boş ve kapı kapalı.
+
+**Sürüm temeli tazelendi.** acceptedMainCommit → `ba8eda62`, acceptedLiveVersion →
+`cdcf6e1c`, contractBaseline 1096.
+
+**Sıradaki iş.** 3b. içerik onayı (öğretmen kararı) → 4. adım bayrak açma + kilit testlerini
+açma → 5. adım canlı ölçüm. Paralel açık madde: FEL.10.3.1 havuzundaki 74 benzer tırnak
+deseni (onaylı içerik; ayrı öğretmen incelemesi).
+
 ## 13 Aralık 2026 — Psikoloji/Mantık 3. adım: üretim içeriği adaptörü yazıldı (kapı kapalı) (gönderen: MCode)
 
 **Ne yazıldı (ölçülen sayılar).** Psikoloji: 4 ünite, 13 çıktı, 38 süreç bileşeni. Mantık:
