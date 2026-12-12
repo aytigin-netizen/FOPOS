@@ -1,5 +1,27 @@
 # FOPOS — Güncel düzeltme durumu
 
+## 12 Aralık 2026 — Psikoloji/Mantık 2. adım canlıda: kapı üretimde kapalı (gönderen: MCode)
+
+**Canlı ölçüm.** PR #325 → main `b343776`; CI (koşu `48980962320`) ve Deploy (koşu `48980962354`)
+**yeşil**. Canlı Workers sürümü `749c51b0-4f23-4e54-8446-9aeaf2e48d61`. Canlı doğrulama: **21
+standart işaret + 4 × #318 + 4 onay + 2 × #325** hepsi VAR; 58 JS parçası, 0 erişilemeyen aday;
+foposophos.com / www / workers.dev → 200/200/200.
+
+**Doğrudan kanıt:** canlı `assets/curriculum-resolver-*.js` parçasında aktivasyon tablosu birebir
+bulundu — `philosophy@2026.1=enabled`, `sociology@2026.1=enabled`, **`psychology@2026.1=disabled`**,
+**`logic@2026.1=disabled`** → **kapı üretimde kapalı**. Loader kapı hata mesajı ("aktivasyon kapısı
+kapalı") de pakette. Psikoloji/Mantık paketleri artık canlı pakette var (kayıt sonucu; önceden
+tree-shaken idi) ama yüzey açılmadı: kanıt artık "kod yok" yerine **tablo satırı** üzerinden
+veriliyor.
+
+**Sürüm temeli tazelendi.** acceptedMainCommit → `b343776`, acceptedLiveVersion → `749c51b0`,
+contractBaseline 1088.
+
+**Sıradaki iş.** 3. adım: Psikoloji/Mantık üretim içerik adaptörü (sınav + ders içi; sosyoloji motoru
+biçemi) — yeni öğrenci metni üretir, öğretmen incelemesine tabidir. Sonra 4. adım (bayrak açma +
+kilit testlerini açma) ve 5. adım (canlı ölçüm). Paralel açık madde: FEL.10.3.1 havuzundaki 74 benzer
+tırnak deseni (onaylı içerik, ayrı öğretmen incelemesi).
+
 ## 12 Aralık 2026 — Psikoloji/Mantık aktivasyonunun 2. adımı: alan adaptörü + loader kaydı (kapı kapalı) (gönderen: MCode)
 
 **Sıra düzeltmesi.** Kayıtlardaki "sıradaki iş: jenerik yuvalar (FEL.10.1.1 / 10.2.1 / 10.2.2)" maddesi

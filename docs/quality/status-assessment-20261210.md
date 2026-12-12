@@ -273,3 +273,15 @@ aktivasyonu (3-5. adımlar) → FEL.10.3.1 havuzundaki 74 benzer tırnak deseni.
 Psikoloji/Mantık 3. adım (üretim içerik adaptörü; yeni öğrenci metni → öğretmen incelemesi);
 FEL.10.3.1 havuzundaki 74 benzer tırnak deseni (onaylı içerik — ayrı öğretmen incelemesi).
 
+## 12 Aralık 2026 — Psikoloji/Mantık 2. adım canlı ölçümü
+
+**Canlı ölçüm (PR #325 → main `b343776`).** CI ve Deploy yeşil; canlı Workers sürümü `749c51b0`.
+Tüm işaretler VAR (21 standart + 4 × #318 + 4 onay + 2 × #325), 58 JS, 0 erişilemeyen; foposophos.com /
+www / workers.dev → 200/200/200. Doğrudan kanıt: canlı pakette aktivasyon tablosu birebir
+(`psychology@2026.1=disabled`, `logic@2026.1=disabled`) → kapı üretimde kapalı; paketler canlı pakette
+var (kayıt sonucu) ama ürün yüzeyi açılmadı.
+
+**Sıra güncel.** ~~10.4~~ → ~~10.6~~ → ~~10.5~~ → ~~10.7~~ → ~~10.8~~ → ~~10.9~~ → Psikoloji/Mantık
+3. adım (üretim içerik adaptörü) → 4. adım (bayrak açma) → 5. adım (canlı ölçüm). Açık maddeler:
+Psikoloji/Mantık 3. adım; FEL.10.3.1 havuzundaki 74 benzer tırnak deseni.
+

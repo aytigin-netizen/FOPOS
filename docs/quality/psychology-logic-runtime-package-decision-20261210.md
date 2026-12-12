@@ -208,3 +208,23 @@ bulunduğu için ilk yükleme şişmedi.
 3. adım yeni öğrenci metni ürettiği için ayrı bir turda ve öğretmen incelemesiyle yürütülmelidir.
 
 Yerel: 12 Aralık 2026 · gönderen: MCode
+
+### Canlı ölçüm (PR #325 merge sonrası)
+
+| Ölçüm | Değer |
+| --- | --- |
+| PR | #325 → merge `b343776` (main) |
+| CI (main push) | başarılı (koşu `48980962320`) |
+| Deploy | başarılı (koşu `48980962354`) — canlı Workers sürümü `749c51b0-4f23-4e54-8446-9aeaf2e48d61` |
+| Canlı doğrulama | **tüm işaretler VAR** (21 standart + 4 × #318 + 4 onay + 2 × #325), 58 JS parçası, 0 erişilemeyen aday |
+| Aktivasyon tablosu (canlı) | `philosophy@2026.1=enabled`, `sociology@2026.1=enabled`, **`psychology@2026.1=disabled`**, **`logic@2026.1=disabled`** — canlı `assets/curriculum-resolver-*.js` parçasında birebir |
+| Kapı hata mesajı | "aktivasyon kapısı kapalı" canlı pakette VAR → loader kapısı üretimde çalışıyor |
+| Psikoloji/Mantık paketleri | canlı pakette **VAR** (`Psikoloji Dersi`, `Mantık Dersi` literal'leri bulundu) — önceden tree-shaken idi; kayıt sonucu |
+| `PSK.10.1.1` / `MAN.10.1.1` | literal olarak **YOK**: sınıf damgalı kodlar çalışma zamanında hesaplanıyor (gradeStampedCode) |
+| `https://foposophos.com` / `www` / workers.dev | **200** / **200** / **200** |
+
+Kanıt yorumu: aktivasyon kanıtı artık "paket tree-shaken, kod yok" yerine **tablo satırı** üzerinden
+veriliyor: canlı paket açıkça `disabled` durumunu taşıyor. Bu daha güçlü bir kanıttır, çünkü
+durum kodun içinden okunur; ürün yüzeyi açılmamıştır.
+
+Sürüm temeli: acceptedMainCommit → `b343776`, acceptedLiveVersion → `749c51b0` (contractBaseline 1088).

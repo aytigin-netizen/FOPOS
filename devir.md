@@ -1,5 +1,21 @@
 # FOPOS — Güncel Devir Kaydı
 
+## 12 Aralık 2026 — Psikoloji/Mantık 2. adım canlıda, kapı kapalı (gönderen: MCode)
+
+PR #325 → main `b343776`; CI ve Deploy yeşil. Canlı Workers sürümü `749c51b0-4f23-4e54-8446-9aeaf2e48d61`.
+Canlı doğrulama: 21 standart + 4 × #318 + 4 onay + 2 × #325 işareti hepsi VAR; 58 JS, 0 erişilemeyen;
+foposophos.com / www / workers.dev → 200/200/200.
+
+Doğrudan kanıt: canlı pakette aktivasyon tablosu birebir — `psychology@2026.1=disabled`,
+`logic@2026.1=disabled` → kapı üretimde **kapalı**; loader kapı hata mesajı pakette. Psikoloji/Mantık
+paketleri canlı pakette var (kayıt sonucu) ama ürün yüzeyi açılmadı.
+
+Sürüm temeli: `b343776` / `749c51b0` / contractBaseline 1088.
+
+Sıra: ~~10.4~~ → ~~10.6~~ → ~~10.5~~ → ~~10.7~~ → ~~10.8~~ → ~~10.9~~ → Psikoloji/Mantık 3. adım
+(üretim içerik adaptörü) → 4. adım (bayrak açma) → 5. adım (canlı ölçüm) → FEL.10.3.1'deki 74 benzer
+tırnak deseni.
+
 ## 12 Aralık 2026 — Psikoloji/Mantık aktivasyonunun 2. adımı yapıldı (kapı kapalı) (gönderen: MCode)
 
 **Sıra düzeltmesi:** "jenerik yuvalar (10.1.1 / 10.2.1 / 10.2.2)" maddesi ölçüm hatasıydı ve
