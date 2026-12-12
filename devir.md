@@ -243,3 +243,25 @@ taslağı sırada) → 10.9 → (10.1.1 / 10.2.1 / 10.2.2 jenerik yuvalar).
 Açık maddeler: Psikoloji/Mantık aktivasyonu (2-5. adımlar; öğretmen kararı gerekir, bayrak kapalı
 kalır); FEL.10.3.1 havuzundaki 74 benzer tırnak deseni (onaylı içerik — ayrı öğretmen incelemesi);
 `foposophos.com` MX kaydı (isteğe bağlı).
+
+## 12 Aralık 2026 — FEL.10.8.1 havuz taslağı hazır, kapı kapalı (gönderen: MCode)
+
+FEL.10.8.1 (din felsefesi) görev havuzu taslağı yazıldı: 120 özgün görev (4 bileşen × 30, düzey başına
+6), TYMM izli (SBAB14 + E3.2/E3.7/E3.10 + D3/D10/D14/D16/D20 + OB1), vakaya bağlı. Koruyan sözleşme
+`tests/philosophy-grade10-unit8-pool.test.mjs` (11 test); sadakat sözleşmesi (K1/K2/K3) 10.8.1'i de
+kapsayacak şekilde genişletildi. **Kapı kapalı** — `grade10PoolContentApproval` kaydı yazılmadı →
+A/B kapasitesi 2'de kalır.
+
+Yazım sırasında 12 gökte birebir olmayan alıntı bulundu ve düzeltildi (PR #301 kuralı). Ölçüm:
+typecheck 0 · sözleşme **1069/1069** · lint 0 hata (9 uyarı) · build başarılı. Sürüm temeli:
+contractBaseline 1058 → 1069.
+
+**Sıradaki adım:** öğretmen havuz onayı → kayıt (`grade10PoolContentApproval`) + sözleşme
+güncellemesi → merge + deploy + canlı ölçüm (kapasite 2 → 8). Sonra FEL.10.9.1 havuz taslağı
+(TYMM izi F10_U9 kanonik listesinden okunacak). Sıra:
+~~10.4~~ → ~~10.6~~ → ~~10.5~~ → ~~10.7~~ → **10.8** (vaka onaylı, havuz taslağı hazır) → 10.9 →
+(10.1.1 / 10.2.1 / 10.2.2 jenerik yuvalar).
+
+Açık maddeler: Psikoloji/Mantık aktivasyon kararı (2-5. adımlar; bayrak kapalı kalır); FEL.10.3.1
+havuzundaki 74 benzer tırnak deseni (onaylı içerik — ayrı öğretmen incelemesi); `foposophos.com`
+MX kaydı (isteğe bağlı).

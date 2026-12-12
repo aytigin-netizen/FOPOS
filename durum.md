@@ -299,3 +299,27 @@ varsayılmadı.
 taslağı. Açık maddeler: Psikoloji/Mantık aktivasyon kararı (2-5. adımlar), FEL.10.3.1
 havuzundaki 74 benzer tırnak deseni (onaylı içerik, ayrı inceleme), `foposophos.com` MX kaydı
 (isteğe bağlı).
+
+## 12 Aralık 2026 — FEL.10.8.1 havuz taslağı yazıldı (kapı kapalı) (gönderen: MCode)
+
+**Havuz taslağı.** FEL.10.8.1 (din felsefesi) görev havuzu yazıldı: 4 bileşen × 30 = **120 özgün
+görev** (düzey başına 6), TYMM izli, vakaya bağlı (okul gezisi, üç öğrenci, düzenli hareket,
+Deniz'in çıkarımı, Ekin'in karar vermemesi, Fidan'ın imanı güven sayması). Koruyan sözleşme
+`tests/philosophy-grade10-unit8-pool.test.mjs` (11 test) ve sadakat sözleşmesinin genişletilmesi
+(`tests/pool-fidelity-contract.test.mjs` → K1/K2/K3 artık 10.8.1'i de kapsar).
+
+**Kapı kapalı.** `grade10PoolContentApproval` içine kayıt YAZILMADI → FEL.10.8.1 in A/B kapasitesi
+2'de (40 ordinal) kalır, hiçbir havuz kökü üretimde görünmez. Sözleşme testinin kendisi kapının
+kapalı olduğunu doğrular; onay kaydı eklendiğinde kapasitenin 8'e çıktığı da sınanır.
+
+**Yazım sırasında ölçülen ve düzeltilen hata:** 12 gökte vaka metninde birebir bulunmayan tırnaklı
+ifade vardı (PR #301 alıntı sadakati kuralı). Hepsi tırnaksız ya da birebir biçime getirildi;
+sözleşme testi bu hataları yakaladı ve düzeltmeden sonra geçti.
+
+**Ölçüm.** typecheck 0 · sözleşme **1069/1069** (contractBaseline 1058 → 1069 tazelendi) · lint 0 hata
+(9 uyarı) · build başarılı.
+
+**Sıradaki iş.** Öğretmen havuz onayı → kayıt + sözleşme güncellemesi → merge + deploy + canlı
+ölçüm (kapasite 2 → 8). Sonra FEL.10.9.1 havuz taslağı. Açık maddeler: Psikoloji/Mantık aktivasyon
+kararı (2-5. adımlar); FEL.10.3.1 havuzundaki 74 benzer tırnak deseni (onaylı içerik, ayrı
+inceleme); `foposophos.com` MX kaydı (isteğe bağlı).

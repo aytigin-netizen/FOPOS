@@ -1,4 +1,5 @@
 import type { PhilosophyCase } from './philosophy-exam-case.ts';
+import { grade10Unit81Pool } from './philosophy-grade10-unit8-pool-2026.ts';
 
 // FEL.10.8.1 — Din felsefesi. Özgün vaka: Tanrı’nın varlığına yönelik bir argümanın (düzenden düzenleyene çıkarım) yeterliliği
 // ve imanın kanıtla ilişkisi. Üç ses de bir yük taşır: argümana dayanan (teizm), gerekçe göremeyip karar vermeyen (agnostisizm),
@@ -14,6 +15,8 @@ const hiddenPremise = 'Gizli öncül: Düzenli bir görünüm ancak bilinçli bi
 const opposing = 'Ekin’in görüşü (karar vermeyi askıda bırakan görüş): Düzen görmek düzeni kuranın bilinçli biri olduğunu göstermez; bunun için gerekçe görülmediğinden “vardır” ya da “yoktur” denmemelidir. Gerekçesi: düzenden düzenleyene geçişin kanıtlanmamış olması; ancak “gerekçe göremiyorum” ile “gerekçe yoktur” aynı şey değildir ve karar vermemenin kendisi de gerekçe ister. Deniz’in görüşü ise gerekçesini düzenin varlığından alır; ikisinin dayandığı varsayımlar farklıdır.';
 
 export const case1081: PhilosophyCase = {
+  // Görev havuzu TASLAK: onay kaydı yazılmadan üretime girmez (kapı: tests/philosophy-grade10-unit8-pool.test.mjs).
+  pool: grade10Unit81Pool,
   context: 'Okul gezisinde gece gökyüzünü izleyen üç öğrenci tartışıyor. Deniz der ki: “Yıldızların ve gezegenlerin bu düzenli hareketi kendiliğinden olamaz; düzen varsa onu kuran bir Tanrı vardır.” Ekin karşılık verir: “Düzen görmemiz, düzeni kuranın bilinçli biri olduğunu göstermez; bunu bilmek için bir gerekçe göremiyorum, o yüzden Tanrı vardır da demem, yoktur da demem.” Üçüncü öğrenci Fidan ekler: “Bence Tanrı’ya kanıtla ulaşılmaz; iman güvenle ilgilidir, kanıt aramak onu yanlış yere koymaktır.” Öğretmen, Tanrı’nın varlığına yönelik bir argümanın yeterli olup olmadığı ile imanın kanıtla ilişkisinin ayrı felsefi problemler olduğunu belirtir.',
   concepts: 'Tanrı, iman, inanç, agnostisizm',
   roles: ['concept', 'problem', 'evaluate', 'inspect'],
