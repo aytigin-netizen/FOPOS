@@ -294,3 +294,42 @@ kapalı kaldığı (aktivasyon tablosu birebir `disabled` → ürün yüzeyi aç
 metni pakette olmasına rağmen üretime giremez, çünkü onay defteri boştur ve kapı kapalıdır.
 
 Sürüm temeli: acceptedMainCommit → `ba8eda62`, acceptedLiveVersion → `cdcf6e1c` (contractBaseline 1096).
+
+## 10. 4. adım hazırlığı: bayrak açılırsa hangi sözleşmeler kilitlidir (ölçüldü)
+
+Bayrak **yerelde geçici olarak** açıldı (aktivasyon tablosunda `psychology@2026.1=enabled`,
+`logic@2026.1=enabled`), tam sözleşme paketi çalıştırıldı, sonra geri alındı. Ölçüm:
+**13 sözleşme kırıldı**, 7 dosyada. Bu liste, 4. adımın "kilit testlerini açma" adımının
+tamamıdır; 4. adım mekanik olarak ilerleyebilir:
+
+| Dosya | Kırılan sözleşme (13) |
+| --- | --- |
+| `tests/psychology-logic-domain-adapter.test.mjs` | aktivasyon tablosu tek kaynaktan… (kapalı → açık) · Psikoloji ve Mantık paketleri kayıtlıdır ama yüklenmez · kapı kapalıyken öğretmen ürün yüzeyi değişmez · aktivasyon tablosu kaynak kayıt defteri bayrağıyla aynı kapıyı gösterir |
+| `tests/psychology-logic-production-content.test.mjs` | aktivasyon kapısı kapalıyken öğretmen ürün yüzeyi açılmaz |
+| `tests/psychology-logic-runtime-packages.test.mjs` | aktivasyon kapısı bu turda kapalı kalır: bayrak false, loadPackage fırlatır |
+| `tests/curriculum-2026-only-sources.test.mjs` | Psikoloji ve Mantık kaynak kaydı tamamlanmış runtime paketi anlamına gelmez |
+| `tests/curriculum-contract.test.mjs` | müfredat kayıt defteri felsefe ve resmî sosyoloji paketlerini açar · paket yükleyici felsefe ve sosyolojiyi aynı sözleşmeden çözer · çözümleyici branş ve veri seti sürümünü açıkça ister, fallback yapmaz · kayıt girdisi değişiklikleri listeleme ve çözümlemeyi bozamıyor |
+| `tests/curriculum-core-unification-closure.test.mjs` | felsefe ve sosyoloji aynı paket yükleyici ve runtime adaptör sınırından geçer |
+| `tests/sociology-exam-parity.test.mjs` | P4: üretici kaydı sözleşmeyi sağlar (satır 628: psychology/logic null → motor) |
+
+Bayrağın yanında 4. adımın değiştirmesi gereken **üç yer** daha var (sözleşme dışı ama ürün
+davranışını belirleyen):
+
+1. `sources/curriculum-2026/manifest.json` → `runtimePackageAvailable` bayrakları (false → true).
+   Tablo ile manifest eşitliği sözleşmeyle denetlendiği için ikisi **birlikte** değişir.
+2. Alan adaptörleri (`src/core/domain-adapter/{psychology,logic}-adapter.ts`):
+   `pedagogicalMapping: "teacher_review"` → `"official_verified"` ve
+   `productActivation: "disabled"` → `"enabled"`. Felsefe ve sosyoloji adaptörleri bu
+   değerleri taşıyor; capability gerekçesi `pedagogical_mapping_not_verified` → `ready` olur.
+   **Bu değişim içerik onayından sonra yapılır**: onay kaydı boşken pedagojik eşleme
+   doğrulanmış sayılmaz (kapı üretimde kapalıyken öğretmen metni onaylamamış demektir).
+3. Onay kaydı (`app/modules/exam-builder/production-content-approval.ts`): 30 çıktı için tarihli
+   kayıt. Kayıt boşken motor kayıtlı olsa da `awaitsContentApproval` true kalır ve sınav akışı
+   şablon tabanlı üretime devam eder — yani **bayrak açmak tek başına yeni metni üretime
+   sokmaz**.
+
+Ders içi tarafta 4. adımda açılması gereken tek bağlantı: `buildWeeklyProductVisibility`
+şu an yalnız felsefe ve sosyoloji için dallanıyor (`product-visibility-2026.ts`);
+psikoloji/mantık dalı eklenmeden ders tasarım stüdyosu bu branşlarda ürün görünürlüğü
+üretemez. Besleme, haftalık içerik dosyalarından (`{psychology,logic}-weekly-content-2026.ts`)
+yapılmalıdır.

@@ -1,5 +1,16 @@
 # FOPOS — Güncel Devir Kaydı
 
+## 13 Aralık 2026 — 3. adım kalite denetimi ve 4. adım hazırlığı (gönderen: MCode)
+
+Denetim: 301 sınav alanında 0 tırnak, 495 cümlenin 0'ı tekrarlı, 919 alanda kalıntı yok;
+ders içi 618 alanda 16 tırnak (hepsi inquiry kavram tırnağı) ve 12 tutarlılık tekrarı.
+Tırnak deseni (FEL.10.3.1 kusuru) tekrarlamadı.
+
+4. adım hazırlığı: bayrak yerelde geçici açılıp geri alındı → **13 sözleşme kırıldı** (7
+dosya; liste karar belgesi §10'da). 4. adımda değişecek üç yer: manifest `runtimePackageAvailable`
+bayrakları, iki alan adaptörü (`pedagogicalMapping`, `productActivation`) ve onay kaydı.
+Ders içi tarafta `buildWeeklyProductVisibility` dalı açılmalı.
+
 ## 13 Aralık 2026 — Psikoloji/Mantık 3. adım canlıda, kapı kapalı (gönderen: MCode)
 
 PR #327 → main `ba8eda62`; CI ve Deploy yeşil. Canlı Workers sürümü `cdcf6e1c-51ad-41dd-b2a0-ee9416337f58`.

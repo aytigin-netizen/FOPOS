@@ -1,5 +1,21 @@
 # FOPOS — Güncel düzeltme durumu
 
+## 13 Aralık 2026 — 3. adım kalite denetimi ve 4. adım hazırlığı (gönderen: MCode)
+
+**İçerik kalite denetimi.** Yeni metinlerde FEL.10.3.1'deki tespit edilen "benzer tırnak
+deseni" kusurunun tekrarlanmadığı ölçüldü: 301 sınav içeriği alanının **0**'ında tırnak var,
+495 cümlenin **0**'ı tekrarlanıyor, 919 alanda şüpheli kalıntı yok. Ders içi tarafta 618
+alandan 16'sı tırnak içeriyor; hepsi inquiry sorusunda bir kavramı işaret eden tırnak (uydurma
+konuşma değil). 12 tekrar cümle ise aynı ürün/evidence adının akış tanımı ile hafta satırında
+tekrarı (tutarlılık). Sonuç: inceleme paketi öğretmene sunulabilir.
+
+**4. adım hazırlığı (ölçüldü).** Aktivasyon bayrakları yerelde geçici açılıp tam sözleşme
+paketi çalıştırıldı, sonra geri alındı: **13 sözleşme kırıldı** (7 dosya). Kilitli sözleşmeler
+karar belgesi §10'da dosya dosya listelendi. Ayrıca 4. adımda değişmesi gereken üç yer
+belirlendi: manifest bayrakları, iki alan adaptörünün `pedagogicalMapping` /
+`productActivation` değerleri ve onay kaydı. Ders içi tarafta ayrıca
+`buildWeeklyProductVisibility` dalının psikoloji/mantık için açılması gerekiyor.
+
 ## 13 Aralık 2026 — Psikoloji/Mantık 3. adım canlıda: içerik pakette, kapı üretimde kapalı (gönderen: MCode)
 
 **Canlı ölçüm.** PR #327 → main `ba8eda62`; CI (koşu `48989070484`) ve Deploy (koşu
