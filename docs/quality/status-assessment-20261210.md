@@ -305,3 +305,18 @@ boş: yeni öğrenci metni öğretmen onayı olmadan üretime giremez.
 **Sıra güncel.** Psikoloji/Mantık 3b. içerik onayı (öğretmen kararı) → 4. adım bayrak açma +
 kilit testlerini açma → 5. adım canlı ölçüm. Açık maddeler: Psikoloji/Mantık içerik onayı;
 FEL.10.3.1 havuzundaki 74 benzer tırnak deseni (onaylı içerik, ayrı öğretmen incelemesi).
+
+## 13 Aralık 2026 — Psikoloji/Mantık 3. adım canlı ölçümü
+
+PR #327 → main `ba8eda62`; CI ve Deploy yeşil; canlı Workers sürümü
+`cdcf6e1c-51ad-41dd-b2a0-ee9416337f58`. Canlı doğrulama: 21 standart + 4 × #318 + 4 onay +
+2 × #325 + **5 × #327** işaret hepsi VAR; 59 JS parçası, 0 erişilemeyen aday;
+foposophos.com / www / workers.dev → 200/200/200.
+
+Yeni metin canlı pakette, ancak kapı üretimde kapalı: aktivasyon tablosu birebir
+(`psychology@2026.1=disabled`, `logic@2026.1=disabled`) ve onay defteri boş. Sürüm temeli:
+`ba8eda62` / `cdcf6e1c` / contractBaseline 1096.
+
+**Sıra güncel.** Psikoloji/Mantık 3b. içerik onayı (öğretmen kararı) → 4. adım bayrak açma +
+kilit testlerini açma → 5. adım canlı ölçüm. Açık maddeler: Psikoloji/Mantık içerik onayı;
+FEL.10.3.1 havuzundaki 74 benzer tırnak deseni.
