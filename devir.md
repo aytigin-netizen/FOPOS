@@ -288,3 +288,20 @@ Sıra: ~~10.4~~ → ~~10.6~~ → ~~10.5~~ → ~~10.7~~ → ~~10.8~~ → **10.9**
 Açık maddeler: Psikoloji/Mantık aktivasyon kararı (2-5. adımlar; bayrak kapalı kalır); FEL.10.3.1
 havuzundaki 74 benzer tırnak deseni (onaylı içerik — ayrı öğretmen incelemesi); `foposophos.com`
 MX kaydı (isteğe bağlı).
+
+## 12 Aralık 2026 — FEL.10.8.1 havuz onayı canlıda, kapı açık (gönderen: MCode)
+
+PR #321 → main `22e2e22`, CI ve Deploy yeşil. Canlı Workers sürümü `fbf96666-1ad8-4d13-959e-b49e4d5954c8`.
+Canlı ölçüm: tüm işaretler VAR (21 + 4 × #318 + 4 onay işareti), 58 JS, 0 erişilemeyen; 200/200/200.
+Doğrudan kanıt: onay işareti (Aytekin YILMAZ + 2026-12-12) canlı ExamBuilder parçasında ve
+**120/120 havuz kökü** canlı pakette bulundu. Sürüm temeli: acceptedMainCommit `22e2e22`,
+acceptedLiveVersion `fbf96666`, contractBaseline 1071.
+
+**Sıradaki adım:** FEL.10.9.1 havuz taslağı (4 bileşen × 30 = 120 özgün görev, kapı kapalı yazılır;
+TYMM izi F10_U9 kanonik listesinden okunacak) → öğretmen havuz onayı → merge + deploy + canlı ölçüm.
+Sıra: ~~10.4~~ → ~~10.6~~ → ~~10.5~~ → ~~10.7~~ → ~~10.8~~ → **10.9** → (10.1.1 / 10.2.1 /
+10.2.2 jenerik yuvalar).
+
+Açık maddeler: Psikoloji/Mantık aktivasyon kararı (2-5. adımlar; bayrak kapalı kalır); FEL.10.3.1
+havuzundaki 74 benzer tırnak deseni (onaylı içerik — ayrı öğretmen incelemesi); `foposophos.com`
+MX kaydı (isteğe bağlı).

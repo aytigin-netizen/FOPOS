@@ -348,3 +348,22 @@ doğrulandı: ad ve tarih aynı istemci parçasında).
 öğretmen havuz onayı → merge + deploy + canlı ölçüm. Açık maddeler: Psikoloji/Mantık aktivasyon
 kararı (2-5. adımlar); FEL.10.3.1 havuzundaki 74 benzer tırnak deseni (onaylı içerik, ayrı inceleme);
 `foposophos.com` MX kaydı (isteğe bağlı).
+
+## 12 Aralık 2026 — FEL.10.8.1 havuz onayı canlıda (gönderen: MCode)
+
+**Canlı ölçüm.** PR #321 → main `22e2e22`; CI ve Deploy **yeşil**. Canlı Workers sürümü
+`fbf96666-1ad8-4d13-959e-b49e4d5954c8` (sürüm doğrulama 1. denemede eşleşti). Canlı doğrulama:
+**21 standart işaret + 4 × #318 işareti + 4 onay işareti** hepsi VAR; 58 JS parçası, 0 erişilemeyen
+aday; foposophos.com / www / workers.dev → 200/200/200.
+
+**İki doğrudan kanıt.** (1) Yeni onay işareti: canlı ExamBuilder parçasında "Aytekin YILMAZ" +
+"2026-12-12" çifti bulundu — yani onay kaydı canlıda. (2) **120/120 havuz kökü** canlı paket içinde
+bulundu: onaylı görevler gerçekten üretime girdi.
+
+**Sürüm temeli tazelendi.** acceptedMainCommit → `22e2e22`, acceptedLiveVersion → `fbf96666`,
+contractBaseline 1071.
+
+**Sıradaki iş.** FEL.10.9.1 havuz taslağı (4 bileşen × 30 = 120 özgün görev, kapı kapalı yazılır) →
+öğretmen havuz onayı → merge + deploy + canlı ölçüm. Açık maddeler: Psikoloji/Mantık aktivasyon
+kararı (2-5. adımlar); FEL.10.3.1 havuzundaki 74 benzer tırnak deseni (onaylı içerik, ayrı inceleme);
+`foposophos.com` MX kaydı (isteğe bağlı).

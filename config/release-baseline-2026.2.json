@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.0.0",
   "baselineId": "OPUS-FOPOS-2026.2-INTEGRATED-REGRESSION",
-  "acceptedMainCommit": "6d921c6cb40c93a5530b3c78646bd57f8380ea92",
-  "acceptedLiveVersion": "e2a73a4a-5580-4b3c-bedd-c93d1eb5f96e",
+  "acceptedMainCommit": "22e2e22ceea43c9ffe38b646c883e23291fb81a2",
+  "acceptedLiveVersion": "fbf96666-1ad8-4d13-959e-b49e4d5954c8",
   "acceptedLiveVersionNote": "Kabul anındaki canlı Workers sürüm kimliği. Her dağıtım yeni bir sürüm üretir; güncel canlı sürüm, Deploy Cloudflare Workers iş akışı özetinde yayımlanır ve dağıtılan sürümle karşılaştırılır.",
   "curriculum": {
     "datasetVersion": "2026.1",

@@ -211,3 +211,27 @@ ve 2026-12-11 bulunamadı).
 **Sıra güncel.** ~~10.4~~ → ~~10.6~~ → ~~10.5~~ → ~~10.7~~ → **10.8** (vaka onaylı; havuz taslağı
 sırada) → 10.9 → jenerik yuvalar (10.1.1 / 10.2.1 / 10.2.2). Açık maddeler: Psikoloji/Mantık
 aktivasyon kararı; FEL.10.3.1 havuzundaki 74 benzer tırnak deseni; `foposophos.com` MX kaydı.
+
+## 12 Aralık 2026 — FEL.10.8.1 havuz onayı ve canlı ölçüm
+
+**Onay.** Öğretmen FEL.10.8.1 (din felsefesi) görev havuzunu 12 Aralık 2026'da onayladı; kayıt
+`grade10PoolContentApproval` içine yazıldı (`Aytekin YILMAZ`, 2026-12-12) → üretimde A/B
+kapasitesi **2 → 8** (160 ordinal).
+
+**Kapı açılınca yakalanan iki gerçek hata (ölçüldü, düzeltildi, kalıcılaştırıldı):**
+1. *Bileşenler arası tekrar.* 5 görev kökü + 1 anahtar iki bileşende birebir aynıydı; kapasite testi
+   160 beklerken 155 farklı metin ölçtü. K1 yalnız şablon/override karşılaştırdığı için havuz içi
+   tekrarı görmüyordu. Kökler yeniden yazıldı (120/120 benzersiz) ve sadakat sözleşmesine
+   **K4 — havuz kökleri ve anahtarları tüm havuzda benzersizdir** kuralı eklendi (altı havuzda geçerli,
+   mutasyonla kanıtlandı).
+2. *G permütasyon beklentisi.* `tests/sociology-exam-parity.test.mjs` → `poolCapacity` haritasına
+   `FEL.10.8.1: 160` yazıldı.
+
+**Canlı ölçüm (PR #321 → main `22e2e22`).** CI ve Deploy yeşil; canlı Workers sürümü `fbf96666`
+(sürüm doğrulama 1. denemede). Tüm işaretler VAR (21 standart + 4 × #318 + 4 onay işareti), 58 JS, 0
+erişilemeyen; foposophos.com / www / workers.dev → 200/200/200. Doğrudan kanıt: onay işareti
+(Aytekin YILMAZ + 2026-12-12) canlı ExamBuilder parçasında; **120/120 havuz kökü** canlı pakette.
+
+**Sıra güncel.** ~~10.4~~ → ~~10.6~~ → ~~10.5~~ → ~~10.7~~ → ~~10.8~~ → **10.9** → jenerik
+yuvalar (10.1.1 / 10.2.1 / 10.2.2). Açık maddeler: Psikoloji/Mantık aktivasyon kararı; FEL.10.3.1
+havuzundaki 74 benzer tırnak deseni; `foposophos.com` MX kaydı.
