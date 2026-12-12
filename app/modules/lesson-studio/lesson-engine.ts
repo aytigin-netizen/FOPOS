@@ -11,6 +11,7 @@ import { getPsychologyUnitWeekFocus } from "./psychology-weekly-content-2026.ts"
 import { getLogicUnitWeekFocus } from "./logic-weekly-content-2026.ts";
 import {getLessonStudioWeekCountByProgramRule} from "./lesson-studio-week-count.ts";
 import { buildWeeklyProductVisibility, type WeeklyProductVisibility } from "./product-visibility-2026.ts";
+import { buildProcessAlignedAssessment, type FormativeAssessmentStep } from "./formative-assessment-2026.ts";
 
 type OutcomeCode = string;
 
@@ -39,6 +40,7 @@ export type PlanResult = {
   };
   phases: Phase[];
   productVisibility: WeeklyProductVisibility;
+  formativeAssessment: FormativeAssessmentStep[];
   validation: {
     status: "RULE_CHECKED";
     checks: {code:string;label:string;status:"passed"|"teacher_review";source:string;note:string}[];
@@ -169,6 +171,7 @@ export function makeResult(unit: Unit, outcome: OutcomeCode, profile: ProfileKey
       id: `P${String(index + 1).padStart(2, "0")}`,
     })),
     productVisibility: buildWeeklyProductVisibility(outcome, week, unit.subjectCode),
+    formativeAssessment: buildProcessAlignedAssessment(selectedOutcome.processComponents),
     validation: {
       status: "RULE_CHECKED",
       checks: [
