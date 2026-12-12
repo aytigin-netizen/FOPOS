@@ -320,3 +320,18 @@ Yeni metin canlı pakette, ancak kapı üretimde kapalı: aktivasyon tablosu bir
 **Sıra güncel.** Psikoloji/Mantık 3b. içerik onayı (öğretmen kararı) → 4. adım bayrak açma +
 kilit testlerini açma → 5. adım canlı ölçüm. Açık maddeler: Psikoloji/Mantık içerik onayı;
 FEL.10.3.1 havuzundaki 74 benzer tırnak deseni.
+
+## 13 Aralık 2026 — 3. adım kalite denetimi ve 4. adım hazırlığı
+
+**Denetim.** Yeni sınav içeriğinde tırnak deseni **yok**: 301 alanın 0'ında tırnak, 495
+cümlenin 0'ı tekrarlı, 919 alanda kalıntı yok. Ders içi 618 alanda 16 tırnak (hepsi inquiry
+sorusundaki kavram tırnağı) ve 12 tutarlılık tekrarı var. FEL.10.3.1'deki tespit edilen
+kusur tekrarlamadı.
+
+**4. adım hazırlığı.** Bayrak yerelde geçici açılıp geri alındı: 13 sözleşme kırıldı (7
+dosya; karar belgesi §10). 4. adımda değişecek yerler: manifest bayrakları, iki alan
+adaptörü, onay kaydı, `buildWeeklyProductVisibility` dalı.
+
+**Sıra güncel.** 3b. içerik onayı (öğretmen kararı) → 4. adım (bayrak açma + kilit testleri,
+listesi hazır) → 5. adım canlı ölçüm. Açık maddeler: Psikoloji/Mantık içerik onayı;
+FEL.10.3.1 havuzundaki 74 benzer tırnak deseni (onaylı içerik, ayrı öğretmen incelemesi).
