@@ -1,10 +1,16 @@
 import { philosophyDomainAdapter } from "./philosophy-adapter.ts";
 import { sociologyDomainAdapter } from "./sociology-adapter.ts";
+import { psychologyDomainAdapter } from "./psychology-adapter.ts";
+import { logicDomainAdapter } from "./logic-adapter.ts";
 import type { DomainAdapter, DomainCapability } from "./types.ts";
 
+// Psikoloji ve Mantık adaptörleri kayıtlıdır ama hazır değildir: aktivasyon kapısı
+// kapalı olduğu için capability "disabled" döner ve ürün yüzeyi açılmaz.
 const adapters: Readonly<Record<string, DomainAdapter>> = Object.freeze({
   philosophy: philosophyDomainAdapter,
   sociology: sociologyDomainAdapter,
+  psychology: psychologyDomainAdapter,
+  logic: logicDomainAdapter,
 });
 
 function normalizeDisciplineCode(code: string): string {

@@ -10,7 +10,7 @@ import {
   listRegisteredDisciplines,
 } from "../src/core/curriculum/curriculum-registry.ts";
 import { resolveCurriculumPackage } from "../src/core/curriculum/curriculum-resolver.ts";
-import { loadPackage } from "../src/core/curriculum/package-loader.ts";
+import { loadPackage, registeredRuntimePackageKeys } from "../src/core/curriculum/package-loader.ts";
 import { validateCurriculumPackage } from "../src/core/curriculum/validation.ts";
 
 const dataset=JSON.parse(await readFile(new URL("../app/data/felsefe_curriculum_2026.json",import.meta.url),"utf8"));
@@ -183,9 +183,11 @@ test("paket yükleyici felsefe ve sosyolojiyi aynı sözleşmeden çözer", () =
     "2026.1",
   );
   assert.doesNotMatch(runtimeSource, /subjectCode === "philosophy"/);
+  // Psikoloji paketi kayıtlıdır ama aktivasyon kapısı kapalıdır: kayıt var, yükleme yok.
+  assert.ok(registeredRuntimePackageKeys().includes("psychology@2026.1"));
   assert.throws(
     () => loadPackage({ disciplineCode: "psychology", datasetVersion: "2026.1" }),
-    /paketi bulunamadı/,
+    /aktivasyon kapısı kapalı/,
   );
   assert.throws(
     () => loadPackage(),
@@ -210,7 +212,7 @@ test("çözümleyici branş ve veri seti sürümünü açıkça ister, fallback 
   );
   assert.throws(
     () => resolveCurriculumPackage({ disciplineCode: "psychology", datasetVersion: "2026.1" }),
-    /müfredat kaydı bulunamadı/,
+    /aktivasyon kapısı kapalı/,
   );
   assert.throws(
     () => resolveCurriculumPackage(),

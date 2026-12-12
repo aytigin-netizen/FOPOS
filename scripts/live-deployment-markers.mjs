@@ -49,6 +49,13 @@ export const MARKERS = [
   { pr: "#318", text: "gözlem sınama işi göremez demek aynı şey değildir", target: "js" },
   { pr: "#318", text: "bilimi bilim topluluğunun kabul ettiği bilgi sayan bir tanım da sonucu önceden kurar", target: "js" },
   { pr: "#318", text: "bilim, bilimsel yöntem, gözlem, hipotez, kuram ve paradigmadır", target: "js" },
+
+  // --- 12 Aralık: Psikoloji/Mantık aktivasyonunun 2. adımı (alan adaptörü + loader kaydı) ---
+  // Aktivasyon tablosu canlı pakette bu iki satırla bulunur: paketler kayıtlıdır ama
+  // kapı kapalıdır. Satırların canlıda "disabled" olması, ürün yüzeyinin açılmadığının
+  // doğrudan kanıtıdır.
+  { pr: "#325", text: "psychology@2026.1=disabled", target: "js" },
+  { pr: "#325", text: "logic@2026.1=disabled", target: "js" },
 ];
 
 // Öğretmen onay kaydı: tek parçada hem ad hem tarih aranır (kapasite 2→8 onayı).

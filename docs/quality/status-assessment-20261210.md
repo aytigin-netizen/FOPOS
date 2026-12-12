@@ -213,7 +213,7 @@ tarihleri istemci paketine girmediği için onay işareti eklenmedi (ölçüldü
 ve 2026-12-11 bulunamadı).
 
 **Sıra güncel.** ~~10.4~~ → ~~10.6~~ → ~~10.5~~ → ~~10.7~~ → **10.8** (vaka onaylı; havuz taslağı
-sırada) → 10.9 → jenerik yuvalar (10.1.1 / 10.2.1 / 10.2.2). Açık maddeler: Psikoloji/Mantık
+sırada) → 10.9 → Psikoloji/Mantık aktivasyonu. Açık maddeler: Psikoloji/Mantık
 aktivasyon kararı; FEL.10.3.1 havuzundaki 74 benzer tırnak deseni.
 
 ## 12 Aralık 2026 — FEL.10.8.1 havuz onayı ve canlı ölçüm
@@ -251,4 +251,25 @@ FEL.10.9.1 havuz kökü** canlı ExamBuilder parçasında.
 **Sıra güncel.** ~~10.4~~ → ~~10.6~~ → ~~10.5~~ → ~~10.7~~ → ~~10.8~~ → ~~10.9~~ → jenerik
 yuvalar (10.1.1 / 10.2.1 / 10.2.2). Açık maddeler: Psikoloji/Mantık aktivasyon kararı; FEL.10.3.1
 havuzundaki 74 benzer tırnak deseni.
+
+## 12 Aralık 2026 — Psikoloji/Mantık aktivasyonunun 2. adımı (kapı kapalı)
+
+**Sıra düzeltmesi.** "jenerik yuvalar (10.1.1 / 10.2.1 / 10.2.2)" maddesi 5. bölümdeki ölçüm
+düzeltmesiyle düşürülmüştü; bugünkü ölçüm bunu doğruluyor: 1270 yuva, 870 havuz yuvası,
+**genericStem 0**, `outcomesWithPendingSlots` boş → üretimde jenerik yuva yok, bekleyen iş değil.
+
+**2. adım — alan adaptörü + loader/registry kaydı.** Psikoloji ve Mantık paketleri loader'a ve branş
+kayıt defterine kaydedildi; alan adaptörleri tanımlandı (`pedagogicalMapping: teacher_review`,
+`productActivation: disabled`). Kapı `src/core/curriculum/runtime-activation.ts` tablosundan
+yönetiliyor: `psychology@2026.1=disabled`, `logic@2026.1=disabled`.
+
+**Ölçülen kapı kanıtı:** loader kaydı VAR · `loadPackage` fırlatır · `listRegisteredDisciplines()` =
+[philosophy, sociology] · capability `disabled` (`pedagogical_mapping_not_verified`) · manifest
+bayrağı false ile tablo eşit. Sözleşme: `tests/psychology-logic-domain-adapter.test.mjs` (5 test,
+mutasyonla kanıtlandı). Canlı işaret: `psychology@2026.1=disabled`, `logic@2026.1=disabled`.
+
+**Sıra güncel.** ~~10.4~~ → ~~10.6~~ → ~~10.5~~ → ~~10.7~~ → ~~10.8~~ → ~~10.9~~ → Psikoloji/Mantık
+aktivasyonu (3-5. adımlar) → FEL.10.3.1 havuzundaki 74 benzer tırnak deseni. Açık maddeler:
+Psikoloji/Mantık 3. adım (üretim içerik adaptörü; yeni öğrenci metni → öğretmen incelemesi);
+FEL.10.3.1 havuzundaki 74 benzer tırnak deseni (onaylı içerik — ayrı öğretmen incelemesi).
 

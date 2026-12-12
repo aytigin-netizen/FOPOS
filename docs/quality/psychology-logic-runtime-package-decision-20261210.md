@@ -150,3 +150,61 @@ bayrak açma -> kilit testini açma -> canlı ölçüm) **yapılmadı**. `runtim
 kalır; karar öğretmendir.
 
 Yerel: 12 Aralık 2026 · gönderen: MCode
+
+## 8. 12 Aralık 2026 güncellemesi — 2. adım yapıldı (kapı kapalı)
+
+Sırada aktivasyonun 2. adımı vardı: **alan adaptörü + loader/registry kaydı**. Bu adım
+**aktivasyon yapmadan** yapıldı; kapı kapalı kaldı.
+
+- Yeni `src/core/curriculum/runtime-activation.ts`: tek kaynak aktivasyon tablosu
+  (`philosophy@2026.1=enabled`, `sociology@2026.1=enabled`, `psychology@2026.1=disabled`,
+  `logic@2026.1=disabled`). Tablo hem loader kapısını hem de ürün yüzeyi filtresini besler.
+- `package-loader.ts`: Psikoloji ve Mantık paketleri **kayıt altına alındı** (daha önce
+  kayıtsızdı; hata "paketi bulunamadı" idi). Loader artık kapıyı uygular: kapı kapalıysa
+  "aktivasyon kapısı kapalı" hatasıyla fırlatır.
+- `curriculum-registry.ts`: Psikoloji ve Mantık branş kayıtları eklendi (10/11/12). Listeleme
+  kapıya göre filtrelenir, böylece **öğretmen ürün yüzeyi değişmez**.
+- Yeni `src/core/domain-adapter/psychology-adapter.ts` ve `logic-adapter.ts`: alan adaptörleri
+  tanımlandı. Readiness: curriculumCore `official_verified` (paket resmî kaynaktan türeyen
+  doğrulanmış veriden geliyor), pedagogicalMapping `teacher_review` (3. adımda üretim içerik
+  adaptörü yazılacak), productActivation `disabled`.
+- `src/core/domain-adapter/registry.ts`: iki adaptör kaydedildi. Capability artık
+  "unknown_domain" değil, **"pedagogical_mapping_not_verified"** gerekçesiyle "disabled"
+  döner: branş tanınıyor, ürün yüzeyi açılmıyor.
+
+### Kapının kapalı olduğunun ölçülen kanıtı
+
+| Ölçüm | Değer |
+| --- | --- |
+| Loader kaydı | `psychology@2026.1` + `logic@2026.1` **VAR** (kayıt var) |
+| `loadPackage` | fırlatır: "... aktivasyon kapısı kapalı ..." |
+| `resolveCurriculumPackage` | fırlatır (aynı kapı) |
+| `listRegisteredDisciplines()` | `[philosophy, sociology]` — **değişmedi** |
+| `supportedGradesForDiscipline` | psychology/logic → `[]`; felsefe `[10,11]`; sosyoloji `[11,12]` |
+| Capability | `productRuntime: disabled`, `packageInspection: allowed`, reason `pedagogical_mapping_not_verified` |
+| Kaynak kayıt defteri | psychology/logic `runtimePackageAvailable: false` — tabloyla **eşit** (sapma sözleşmeyle kırılır) |
+
+Koruyan sözleşme: `tests/psychology-logic-domain-adapter.test.mjs` (5 test) —
+`package.json` → `test:contracts` satırına eklendi. Var olan üç sözleşme güncellendi, çünkü
+durum bilinçli olarak değişti: paket artık "yok" değil, **"kayıtlı ama kapı kapalı"**:
+`tests/curriculum-contract.test.mjs`, `tests/curriculum-core-unification-closure.test.mjs`,
+`tests/sociology-domain-adapter.test.mjs`.
+
+Mutasyonla kanıtlandı (5 mutasyon → sözleşmeler kırıldı): loader kaydı kaldırıldı → kayıt testi;
+aktivasyon filtresi kaldırıldı → ürün yüzeyi testi; alan adaptörü kaydı kaldırıldı → alan adaptörü
+testi; aktivasyon tablosunda "psychology" satırı "enabled" yapıldı → kapı açıldı ve ürün yüzeyi
+testleri kırıldı; loader kapısı devre dışı bırakıldı → aynı şekilde kırıldı.
+
+Canlı işaret: `scripts/live-deployment-markers.mjs` → `psychology@2026.1=disabled` ve
+`logic@2026.1=disabled` satırları eklendi. Bu iki satırın canlı pakette bulunması, aktivasyon
+tablosunun üretimde **kapalı** olduğunun doğrudan kanıtıdır (paket kayıtlı, yüzey açık değil).
+
+Bundle ölçümü: ilk uygulama JS gzip **213.657 → 214.457** bayt (+800); bütçe 307.823 bayt
+(`tests/lazy-module-bundle.test.mjs`). Psikoloji/Mantık paketleri önceden yıllık plan katmanında
+bulunduğu için ilk yükleme şişmedi.
+
+**Kalan adımlar:** 3. üretim içerik adaptörü (sınav + ders içi; sosyoloji motoru biçemi; içerik
+öğretmen incelemesine tabidir) → 4. bayrak açma + kilit testlerini açma → 5. canlı ölçüm.
+3. adım yeni öğrenci metni ürettiği için ayrı bir turda ve öğretmen incelemesiyle yürütülmelidir.
+
+Yerel: 12 Aralık 2026 · gönderen: MCode

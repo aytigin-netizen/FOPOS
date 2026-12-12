@@ -1,5 +1,30 @@
 # FOPOS — Güncel Devir Kaydı
 
+## 12 Aralık 2026 — Psikoloji/Mantık aktivasyonunun 2. adımı yapıldı (kapı kapalı) (gönderen: MCode)
+
+**Sıra düzeltmesi:** "jenerik yuvalar (10.1.1 / 10.2.1 / 10.2.2)" maddesi ölçüm hatasıydı ve
+düşmüştü; bugünkü ölçümde genericStem **0**, `outcomesWithPendingSlots` boş. Gerçek sıra:
+Psikoloji/Mantık aktivasyonu (3-5. adımlar) → FEL.10.3.1'deki 74 benzer tırnak deseni.
+
+**2. adım (aktivasyon yapmadan):** Psikoloji ve Mantık paketleri loader'a ve branş kayıt defterine
+**kaydedildi**; alan adaptörleri yazıldı (`src/core/domain-adapter/psychology-adapter.ts`,
+`logic-adapter.ts`); kapı tek kaynaktan yönetiliyor (`src/core/curriculum/runtime-activation.ts`
+→ `psychology@2026.1=disabled`, `logic@2026.1=disabled`). Loader artık "paketi bulunamadı"
+değil, "aktivasyon kapısı kapalı" hatasıyla fırlatır; `listRegisteredDisciplines()` yine
+[philosophy, sociology] → öğretmen ürün yüzeyi değişmedi. Capability gerekçesi
+`pedagogical_mapping_not_verified` (3. adımda üretim içerik adaptörü yazılacak).
+
+Sözleşme: yeni `tests/psychology-logic-domain-adapter.test.mjs` (5 test); güncellenenler:
+`curriculum-contract`, `curriculum-core-unification-closure`, `sociology-domain-adapter`.
+Mutasyonla kanıtlandı (5 mutasyon → kırıldı). Canlı işaret: `psychology@2026.1=disabled`,
+`logic@2026.1=disabled`.
+
+Yerel ölçüm: typecheck 0 · lint 0 hata (9 uyarı) · sözleşme **1088/1088** (contractBaseline 1083 →
+1088) · build başarılı · ilk uygulama JS gzip +800 bayt (214.457 / bütçe 307.823).
+
+Kalan: **3. adım** üretim içerik adaptörü (sınav + ders içi; yeni öğrenci metni → öğretmen
+incelemesi) → **4. adım** bayrak açma + kilit testlerini açma → **5. adım** canlı ölçüm.
+
 ## 12 Aralık 2026 — FEL.10.9.1 havuz onayı canlıda (kapı açık) (gönderen: MCode)
 
 PR #323 → main `2058cac`; CI (koşu `48978294187`) ve Deploy (koşu `48978294167`) yeşil. Canlı Workers
@@ -11,8 +36,8 @@ Doğrudan kanıt: (1) onay kaydı canlı pakette birebir (`"FEL.10.9.1":{approve
 approvedAt:`2026-12-12`}`) → kapı canlıda açık; (2) **120/120 FEL.10.9.1 havuz kökü** canlı ExamBuilder
 parçasında. Sürüm temeli tazelendi: `2058cac` / `ea531864` / contractBaseline 1083.
 
-Sıra: ~~10.4~~ → ~~10.6~~ → ~~10.5~~ → ~~10.7~~ → ~~10.8~~ → ~~10.9~~ → jenerik yuvalar (10.1.1 /
-10.2.1 / 10.2.2). Açık maddeler: Psikoloji/Mantık aktivasyon kararı (2-5. adımlar; bayrak kapalı);
+Sıra: ~~10.4~~ → ~~10.6~~ → ~~10.5~~ → ~~10.7~~ → ~~10.8~~ → ~~10.9~~ → Psikoloji/Mantık
+aktivasyonu. Açık maddeler: Psikoloji/Mantık aktivasyon kararı (2-5. adımlar; bayrak kapalı);
 FEL.10.3.1 havuzundaki 74 benzer tırnak deseni (onaylı içerik — ayrı öğretmen incelemesi).
 
 ## 12 Aralık 2026 — FEL.10.9.1 havuzu yazıldı ve onaylandı (kapasite 2 → 8); MX kaydı öneri listesinden çıkarıldı (gönderen: MCode)
@@ -277,7 +302,7 @@ D3/D10/D14/D16/D20, OB1 okuryazarlık, SDB2.2 iş birliği, E3.2/E3.7/E3.10; PR 
 alıntı disiplini, havuz-bağlam sözleşmesi ayrımı, ordinal kapasite). **Kapı kapalı yazılır** → havuz
 onayı ayrı kayıt. Sonra FEL.10.9.1 havuz taslağı (SBAB14 + D3/D14/D16, OB1/OB4, SDB2.1/SDB2.2,
 E1.1/E3.7/E3.10). Sıra: ~~10.4~~ → ~~10.6~~ → ~~10.5~~ → ~~10.7~~ → **10.8** (vaka onaylı, havuz
-taslağı sırada) → 10.9 → (10.1.1 / 10.2.1 / 10.2.2 jenerik yuvalar).
+taslağı sırada) → 10.9 → Psikoloji/Mantık aktivasyonu.
 
 Açık maddeler: Psikoloji/Mantık aktivasyonu (2-5. adımlar; öğretmen kararı gerekir, bayrak kapalı
 kalır); FEL.10.3.1 havuzundaki 74 benzer tırnak deseni (onaylı içerik — ayrı öğretmen incelemesi).
@@ -298,7 +323,7 @@ contractBaseline 1058 → 1069.
 güncellemesi → merge + deploy + canlı ölçüm (kapasite 2 → 8). Sonra FEL.10.9.1 havuz taslağı
 (TYMM izi F10_U9 kanonik listesinden okunacak). Sıra:
 ~~10.4~~ → ~~10.6~~ → ~~10.5~~ → ~~10.7~~ → **10.8** (vaka onaylı, havuz taslağı hazır) → 10.9 →
-(10.1.1 / 10.2.1 / 10.2.2 jenerik yuvalar).
+Psikoloji/Mantık aktivasyonu.
 
 Açık maddeler: Psikoloji/Mantık aktivasyon kararı (2-5. adımlar; bayrak kapalı kalır); FEL.10.3.1
 havuzundaki 74 benzer tırnak deseni (onaylı içerik — ayrı öğretmen incelemesi).
@@ -319,8 +344,8 @@ Canlı işaret: `APPROVAL_MARKERS`a Aytekin YILMAZ + 2026-12-12 çifti eklendi (
 
 **Sıradaki adım:** FEL.10.9.1 havuz taslağı (4 bileşen × 30 = 120 özgün görev, kapı kapalı yazılır;
 TYMM izi F10_U9 kanonik listesinden okunacak) → öğretmen havuz onayı → merge + deploy + canlı ölçüm.
-Sıra: ~~10.4~~ → ~~10.6~~ → ~~10.5~~ → ~~10.7~~ → ~~10.8~~ → **10.9** → (10.1.1 / 10.2.1 /
-10.2.2 jenerik yuvalar).
+Sıra: ~~10.4~~ → ~~10.6~~ → ~~10.5~~ → ~~10.7~~ → ~~10.8~~ → **10.9** → Psikoloji/Mantık
+aktivasyonu.
 
 Açık maddeler: Psikoloji/Mantık aktivasyon kararı (2-5. adımlar; bayrak kapalı kalır); FEL.10.3.1
 havuzundaki 74 benzer tırnak deseni (onaylı içerik — ayrı öğretmen incelemesi).
@@ -335,8 +360,8 @@ acceptedLiveVersion `fbf96666`, contractBaseline 1071.
 
 **Sıradaki adım:** FEL.10.9.1 havuz taslağı (4 bileşen × 30 = 120 özgün görev, kapı kapalı yazılır;
 TYMM izi F10_U9 kanonik listesinden okunacak) → öğretmen havuz onayı → merge + deploy + canlı ölçüm.
-Sıra: ~~10.4~~ → ~~10.6~~ → ~~10.5~~ → ~~10.7~~ → ~~10.8~~ → **10.9** → (10.1.1 / 10.2.1 /
-10.2.2 jenerik yuvalar).
+Sıra: ~~10.4~~ → ~~10.6~~ → ~~10.5~~ → ~~10.7~~ → ~~10.8~~ → **10.9** → Psikoloji/Mantık
+aktivasyonu.
 
 Açık maddeler: Psikoloji/Mantık aktivasyon kararı (2-5. adımlar; bayrak kapalı kalır); FEL.10.3.1
 havuzundaki 74 benzer tırnak deseni (onaylı içerik — ayrı öğretmen incelemesi).

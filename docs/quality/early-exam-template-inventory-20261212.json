@@ -1,0 +1,181 @@
+{
+  "revision": "2d6ba99f4307f9760bcf6ee89674098b8e137b75",
+  "path": "app/modules/exam-builder/philosophy-early-units-2026.ts",
+  "sourceSha256": "1f942d7a3da2e43cec32a40b888cf8104612bb2fa9c080d75651d04f38f50636",
+  "method": "Exact final-versus-generic slot comparison; uppercase normalized only",
+  "summary": {
+    "total": 1270,
+    "genericStem": 0,
+    "customStem": 1270,
+    "poolSlots": 870,
+    "genericKey": 15,
+    "genericCriteria": 8,
+    "withFocusPhrase": 0,
+    "genericEvaluationWithGivenJudgment": 0,
+    "genericApplicationWithGivenExample": 0,
+    "outcomesWithPendingSlots": []
+  },
+  "perOutcome": [
+    {
+      "outcomeCode": "FEL.11.1.1",
+      "total": 80,
+      "generic": 0,
+      "pool": 60,
+      "componentSteps": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "outcomeCode": "FEL.11.1.2",
+      "total": 120,
+      "generic": 0,
+      "pool": 90,
+      "componentSteps": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    {
+      "outcomeCode": "FEL.11.2.1",
+      "total": 80,
+      "generic": 0,
+      "pool": 60,
+      "componentSteps": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "outcomeCode": "FEL.11.2.2",
+      "total": 120,
+      "generic": 0,
+      "pool": 90,
+      "componentSteps": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    {
+      "outcomeCode": "FEL.11.3.1",
+      "total": 80,
+      "generic": 0,
+      "pool": 60,
+      "componentSteps": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "outcomeCode": "FEL.11.3.2",
+      "total": 30,
+      "generic": 0,
+      "pool": 0,
+      "componentSteps": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    {
+      "outcomeCode": "FEL.11.4.1",
+      "total": 80,
+      "generic": 0,
+      "pool": 60,
+      "componentSteps": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "outcomeCode": "FEL.11.4.2",
+      "total": 120,
+      "generic": 0,
+      "pool": 90,
+      "componentSteps": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    {
+      "outcomeCode": "FEL.11.5.1",
+      "total": 80,
+      "generic": 0,
+      "pool": 60,
+      "componentSteps": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "outcomeCode": "FEL.11.5.2",
+      "total": 120,
+      "generic": 0,
+      "pool": 90,
+      "componentSteps": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    {
+      "outcomeCode": "FEL.11.6.1",
+      "total": 80,
+      "generic": 0,
+      "pool": 60,
+      "componentSteps": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "outcomeCode": "FEL.11.6.2",
+      "total": 120,
+      "generic": 0,
+      "pool": 90,
+      "componentSteps": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    {
+      "outcomeCode": "FEL.10.1.1",
+      "total": 50,
+      "generic": 0,
+      "pool": 0,
+      "componentSteps": [
+        "a",
+        "b",
+        "c",
+        "ç",
+        "d"
+      ]
+    },
+    {
+      "outcomeCode": "FEL.10.2.1",
+      "total": 80,
+      "generic": 0,
+      "pool": 60,
+      "componentSteps": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "outcomeCode": "FEL.10.2.2",
+      "total": 30,
+      "generic": 0,
+      "pool": 0,
+      "componentSteps": [
+        "a",
+        "b",
+        "c"
+      ]
+    }
+  ],
+  "rows": []
+}
