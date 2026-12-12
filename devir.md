@@ -1,26 +1,53 @@
 # FOPOS — Güncel Devir Kaydı
 
+## 12 Aralık 2026 — FEL.10.9.1 havuzu yazıldı ve onaylandı (kapasite 2 → 8); MX kaydı öneri listesinden çıkarıldı (gönderen: MCode)
+
+**Havuz ve onay.** FEL.10.9.1 (bilim felsefesi) görev havuzu yazıldı: 120 özgün görev (4 bileşen ×
+30, düzey başına 6), TYMM izli (SBAB14 + E1.1/E3.7/E3.10 + D3/D14/D16 + OB1/OB4), vakaya bağlı
+(bilim şenliği stantı, "dolunayda ekilen tohum daha hızlı büyür", Kerem'in sınanabilirlik ölçütü,
+Lale'nin kuram yüklü gözlem itirazı, Mert'in ortak çerçeve görüşü). Öğretmen taslağı aynı oturumda
+onayladı → kayıt `grade10PoolContentApproval` içine yazıldı (Aytekin YILMAZ, 2026-12-12) → üretimde
+A/B kapasitesi **2 → 8** (160 ordinal). Taslak ve onay bu kez tek PR'da (#323) gitti; kapı mekanizması
+aynı (onay kaydı silinince kapasite 2'ye döner — sözleşme testi ölçüyor).
+
+**Yazımda ölçülen beş hata düzeltildi:** geçersiz `TY.gorsel_deger` referansı; bir görevde `value`
+alanına okuryazarlık kodu (OB4) yazılması; **bileşenler arası dört kök tekrarı** (10.8'de çıkan sınıf —
+kökler yeniden yazıldı, 120/120 benzersiz; K4 kuralı altı havuzda geçerli); dört birebir olmayan uzun
+alıntı; bir değerlendirme anahtarında eksik "Gerekçeli değerlendirmeler kabul edilir" ölçütü.
+
+**Onay işareti kararı:** FEL.10.8.1 havuz onayı da 12 Aralık 2026 tarihli olduğu için `APPROVAL_MARKERS`a
+aynı tarih ikinci kez eklenmedi; 10.9.1'in canlı kanıtı **120/120 havuz kökü** ölçümüyle verilir.
+
+**MX kaydı.** Öğretmen kararı: MX kaydı bir daha öneri olarak sunulmayacak; `durum.md`, `devir.md` ve
+`docs/quality/status-assessment-20261210.md` içindeki açık maddeler listesinden çıkarıldı. Alan adının
+MX kaydı olmadığı bilgisi altyapı gerçeği olarak durum kayıtlarında kalıyor.
+
+Yerel ölçüm: typecheck 0 · lint 0 hata (9 uyarı) · sözleşme **1083/1083** (contractBaseline 1071 → 1083)
+· build başarılı. Sıra: ~~10.4~~ → ~~10.6~~ → ~~10.5~~ → ~~10.7~~ → ~~10.8~~ → ~~10.9~~ → jenerik
+yuvalar (10.1.1 / 10.2.1 / 10.2.2). Açık maddeler: Psikoloji/Mantık aktivasyon kararı (2-5. adımlar;
+bayrak kapalı); FEL.10.3.1 havuzundaki 74 benzer tırnak deseni (onaylı içerik — ayrı öğretmen incelemesi).
+
 ## 11 Aralık 2026 — FEL.10.8.1 / 10.9.1 vaka onayları tamam; Psikoloji/Mantık paketi 1. adım yapıldı (gönderen: Vibe)
 
 Öğretmen 10.8.1 (din felsefesi) ve 10.9.1 (bilim felsefesi) vakalarını onayladı; kayıtlar `grade10CaseContentApproval` içine yazıldı (Aytekin YILMAZ, 2026-12-11) ve sözleşme kayıt listesi altı vakaya güncellendi. Onay öncesi öğretmen kararıyla: 10.8'in birebir olmayan kesiti birebir yapıldı; 10.9'da iki analist ifadesi tırnaksız yazıldı ve `answer` listesinden "yasa" çıkarıldı (kapsam notu korundu). **Vaka onayı havuz kapısını açmaz:** A/B kapasitesi 2'de kalır. Sıradaki içerik adımı: 10.8.1 / 10.9.1 havuz taslakları (4 bileşen × 30 görev, PR #301 kuralları) → havuz onayı → merge + deploy + canlı ölçüm. P2 sırasında geriye jenerik yuvalar (FEL.10.1.1 / 10.2.1 / 10.2.2) kaldı.
 
 Psikoloji/Mantık: Seçenek B'ye karar verildi; 1. adım (çalışma zamanı paketi) tamamlandı — `src/curriculum-packages/psychology-2026.ts` + `logic-2026.ts`, sınıfsız kaynaktan 10/11/12 fan-out (`PSK.1.1` → `PSK.10.1.1`), 4 testlik sözleşme `tests/psychology-logic-runtime-packages.test.mjs`. **Kapı kapalı:** bayrak false, loader/adapter değişmedi. Kalan adımlar (aktivasyon kararıyla tek PR'da): alan adaptörü + loader/registry kaydı → üretim içerik adaptörü (sosyoloji motoru biçemi; içerik yazımı öğretmen incelemesine tabi) → bayrak açma + kilit testini açma → canlı ölçüm. Karar belgesi §6: `docs/quality/psychology-logic-runtime-package-decision-20261210.md`.
 
-Yerel ölçüm: typecheck 0 · lint 0 hata (9 uyarı) · sözleşme 1058/1058 (contractBaseline 1058) · build başarılı. Açık maddeler: FEL.10.3.1 havuzundaki 74 benzer tırnak deseni; `foposophos.com` MX kaydı (isteğe bağlı).
+Yerel ölçüm: typecheck 0 · lint 0 hata (9 uyarı) · sözleşme 1058/1058 (contractBaseline 1058) · build başarılı. Açık maddeler: FEL.10.3.1 havuzundaki 74 benzer tırnak deseni.
 
 ## 10 Aralık 2026 — FEL.10.7.1 havuz taslağı hazır (gönderen: MCode)
 
-FEL.10.7.1 görev havuzu taslağı yazıldı: 120 özgün görev (4 bileşen × 30, düzey başına 6), TYMM izli, vakaya bağlı; 11 testlik sözleşmesi `tests/philosophy-grade10-unit7-pool.test.mjs` ile korunuyor. **Kapı kapalı** — havuz onayı (`grade10PoolContentApproval`) olmadan üretime girmez, A/B kapasitesi 2 de kalır. Sıradaki adım: öğretmen havuz onayı → kayıt + sözleşme güncellemesi → merge + deploy + canlı ölçüm (kapasite 2 → 8). Sonra 10.8 → 10.9 → jenerik yuvalar (FEL.10.1.1 / 10.2.1 / 10.2.2). Paralel iş: Psikoloji/Mantık kaynak tablo parite sözleşmesi eklendi; çalışma zamanı paketi ve aktivasyon kapsam dışı (kapı kapalı). Açık madde: FEL.10.3.1 havuzundaki 74 benzer tırnak deseni; foposophos.com MX kaydı.
+FEL.10.7.1 görev havuzu taslağı yazıldı: 120 özgün görev (4 bileşen × 30, düzey başına 6), TYMM izli, vakaya bağlı; 11 testlik sözleşmesi `tests/philosophy-grade10-unit7-pool.test.mjs` ile korunuyor. **Kapı kapalı** — havuz onayı (`grade10PoolContentApproval`) olmadan üretime girmez, A/B kapasitesi 2 de kalır. Sıradaki adım: öğretmen havuz onayı → kayıt + sözleşme güncellemesi → merge + deploy + canlı ölçüm (kapasite 2 → 8). Sonra 10.8 → 10.9 → jenerik yuvalar (FEL.10.1.1 / 10.2.1 / 10.2.2). Paralel iş: Psikoloji/Mantık kaynak tablo parite sözleşmesi eklendi; çalışma zamanı paketi ve aktivasyon kapsam dışı (kapı kapalı). Açık madde: FEL.10.3.1 havuzundaki 74 benzer tırnak deseni.
 ## 10 Aralık 2026 — FEL.10.7.1 vaka onayı tamam (gönderen: MCode)
 
-Öğretmen FEL.10.7.1 vaka metnini onayladı; kayıt `grade10CaseContentApproval` haritasına yazıldı ve sözleşme testinin kayıt listesi güncellendi (dört onaylı vaka: 10.4.1, 10.5.1, 10.6.1, 10.7.1). Vaka onayı havuz kapısını açmaz: FEL.10.7.1 in A/B kapasitesi 2 de (40 ordinal) kalır. Sıradaki adım: FEL.10.7.1 havuz taslağı (4 bileşen × 30 = 120 özgün görev, TYMM izli, PR #301 kurallarıyla) → havuz onayı → merge + deploy + canlı ölçüm. Sıra: ~~10.4~~ → ~~10.6~~ → ~~10.5~~ → ~~10.7~~ (vaka) → 10.8 → 10.9 → jenerik yuvalar. Açık madde: FEL.10.3.1 havuzundaki 74 benzer tırnak deseni; Psikoloji/Mantık paketi; foposophos.com MX kaydı.
+Öğretmen FEL.10.7.1 vaka metnini onayladı; kayıt `grade10CaseContentApproval` haritasına yazıldı ve sözleşme testinin kayıt listesi güncellendi (dört onaylı vaka: 10.4.1, 10.5.1, 10.6.1, 10.7.1). Vaka onayı havuz kapısını açmaz: FEL.10.7.1 in A/B kapasitesi 2 de (40 ordinal) kalır. Sıradaki adım: FEL.10.7.1 havuz taslağı (4 bileşen × 30 = 120 özgün görev, TYMM izli, PR #301 kurallarıyla) → havuz onayı → merge + deploy + canlı ölçüm. Sıra: ~~10.4~~ → ~~10.6~~ → ~~10.5~~ → ~~10.7~~ (vaka) → 10.8 → 10.9 → jenerik yuvalar. Açık madde: FEL.10.3.1 havuzundaki 74 benzer tırnak deseni; Psikoloji/Mantık paketi.
 ## 10 Aralık 2026 — dağıtım kapısı düzeltildi, sürüm temeli tazelendi (gönderen: MCode)
 
 Durum değerlendirmesi tamam: docs/quality/status-assessment-20261210.md. Ölçüm: canlı = main (4dcd251), canlı sürüm a6ad3f8a-085a-4b32-b17a-64d2d9a8eb30, 21/21 canlı işaret, typecheck 0, sözleşme 1026/1026, Workers build çıkış 0.
 
 Yapılanlar: (1) Deploy iş akışındaki "Confirm deployed version is live" adımı artık sınırlı sayıda deneyerek canlı sürümün yayılmasını bekliyor — 10 Aralık 05:03 teki yanlış kırmızı dağıtımın (08f9cad) kök nedeni buydu; koruyan sözleşme tests/deploy-live-version-retry.test.mjs. (2) config/release-baseline-2026.2.json tazelendi (4dcd251… / a6ad3f8a… / 1026) ve sözleşme testinin sabitleri eşlendi.
 
-Sıradaki adım: FEL.10.7.1 vaka onayı → kayıt (grade10CaseContentApproval) + başlık notunun onay notuyla değiştirilmesi → havuz taslağı (4 bileşen × 30 = 120 özgün görev) → havuz onayı → deploy + canlı ölçüm. Sonra 10.8 → 10.9 → jenerik yuvalar (FEL.10.1.1 / 10.2.1 / 10.2.2). Açık madde: FEL.10.3.1 havuzundaki 74 benzer tırnak deseni; Psikoloji/Mantık paketi; foposophos.com MX kaydı.
+Sıradaki adım: FEL.10.7.1 vaka onayı → kayıt (grade10CaseContentApproval) + başlık notunun onay notuyla değiştirilmesi → havuz taslağı (4 bileşen × 30 = 120 özgün görev) → havuz onayı → deploy + canlı ölçüm. Sonra 10.8 → 10.9 → jenerik yuvalar (FEL.10.1.1 / 10.2.1 / 10.2.2). Açık madde: FEL.10.3.1 havuzundaki 74 benzer tırnak deseni; Psikoloji/Mantık paketi.
 ## 10 Aralık 2026 — FEL.10.7.1 vaka inceleme paketi hazır (gönderen: MCode)
 
 P2 sırasının dördüncü çıktısı FEL.10.7.1 (siyaset felsefesi) için vaka inceleme paketi yazıldı: `docs/quality/grade10-case-review-10-7-20261210.md`. Önemli ölçüm: dosyada bekleyen inceleme notu yok ama başlıkta #161 döneminden kalma "ÖĞRETMEN ONAYI" bildiren not var; buna karşılık `grade10CaseContentApproval` içinde FEL.10.7.1 kaydı YOK — onay kararı bu paket üzerinden yeniden teyit edilmeli, kayıt kararla birlikte yazılmalı. Müfredat bağı (F10_U7) ve alıntı sadakati ölçüldü; öğrenci sesi alanları bağlamda birebir; ünitenin TYMM kodları farklı (D1 Adalet, D19 Vatanseverlik, OB6 Vatandaşlık Okuryazarlığı). Sıradaki adım: öğretmen vaka onayı → kayıt + sözleşme güncellemesi → havuz taslağı (4 bileşen × 30). Sıra: ~~10.4~~ → ~~10.6~~ → ~~10.5~~ → **10.7** → 10.8 → 10.9 → jenerik yuvalar. Açık madde: FEL.10.3.1 havuzundaki 74 benzer tırnak deseni.
@@ -89,7 +116,7 @@ Dal triyajı tamamlandı; kanıt `docs/quality/branch-triage-20261208.md`. 19 da
 
 ## 8 Aralık 2026 — denetim tekrarı ve yönetişim kaydı
 
-Denetim tekrarı yapıldı; kanıt `docs/quality/live-deployment-audit-20261208.md`. Durum: tip kontrolü temiz, sözleşme 963/963, Workers derlemesi başarılı, canlı `main`'de (#291, `067836c`) — canlı artık geride değil. GitHub PAT yenilendi (üç depoda admin); Actions secret'ları hâlâ panelden yönetiliyor. Sıradaki üç iş: **(1)** `scripts/verify-live-deployment.mjs` işaretlerini #272–#291'e taşı, **(2)** sürüm temeli sabitlerini (kabul commit'i, canlı sürüm, sözleşme tabanı) güncelle, **(3)** FEL.10.4.1–FEL.10.9.1 görev havuzlarını yaz ve öğretmen onayını kaydet. Psikoloji ve Mantık hâlâ yalnız yıllık plan düzeyinde; AGENTS.md kapısı gereği doğrulanmadan etkinleştirilmez. Alan adında MX yok; posta teslimi açık madde.
+Denetim tekrarı yapıldı; kanıt `docs/quality/live-deployment-audit-20261208.md`. Durum: tip kontrolü temiz, sözleşme 963/963, Workers derlemesi başarılı, canlı `main`'de (#291, `067836c`) — canlı artık geride değil. GitHub PAT yenilendi (üç depoda admin); Actions secret'ları hâlâ panelden yönetiliyor. Sıradaki üç iş: **(1)** `scripts/verify-live-deployment.mjs` işaretlerini #272–#291'e taşı, **(2)** sürüm temeli sabitlerini (kabul commit'i, canlı sürüm, sözleşme tabanı) güncelle, **(3)** FEL.10.4.1–FEL.10.9.1 görev havuzlarını yaz ve öğretmen onayını kaydet. Psikoloji ve Mantık hâlâ yalnız yıllık plan düzeyinde; AGENTS.md kapısı gereği doğrulanmadan etkinleştirilmez. Alan adında MX yok.
 
 ## 29 Kasım 2026 — modern arayüz dalgası
 
@@ -170,8 +197,7 @@ Not silinmedi; paketlerde kararın öğretmene ait olduğu açıkça yazıldı.
 
 **6. Bekleyen işler (bu turun sonunda):** (a) 10.8.1/10.9.1 vaka onayı — öğretmen kararı;
 (b) Psikoloji/Mantık paket şekli kararı (A: sınıfsız çekirdek tipi, B: fan-out paketi, C: ertele —
-öneri B'ye gider); (c) `foposophos.com` MX kaydı — panelden eklenmeli (API erişimi yok); (d)
-10.8/10.9 havuz taslakları (onaydan sonra).
+öneri B'ye gider); (c) 10.8/10.9 havuz taslakları (onaydan sonra).
 
 ## 10 Aralık 2026 19:13 — deploy kapısındaki yayılma yarışı (ölçüldü, düzeltildi)
 
@@ -210,9 +236,7 @@ contractBaseline 1054 (yerel ölçüm 1054/1054).
 10.9 dosyasında ayrıca üç nokta onay öncesi karara bağlı: "yasa" çelişkisi (kapsam notu ile
 `answer` alanı), `gözlem kuramdan bağımsız değildir` kesitinin birebir hâli, iki tırnaklı analist
 ifadesi; (b) Psikoloji/Mantık paket şekli kararı (A çekirdek tip değişikliği / B fan-out paketi /
-C ertele — geçiş yolu B, şimdilik C); (c) 10.8/10.9 havuz taslakları (onaydan sonra);
-(d) MX kaydı — **isteğe bağlı** (site, oturum açma ve dağıtım zinciri etkilenmez; yalnız alan
-adına bağlı posta kullanılacaksa gerekir).
+C ertele — geçiş yolu B, şimdilik C); (c) 10.8/10.9 havuz taslakları (onaydan sonra).
 
 ## 12 Aralık 2026 — PR #318 kapandı: vaka onayları canlıda, canlı ölçüm tamam (gönderen: MCode)
 
@@ -241,8 +265,7 @@ E1.1/E3.7/E3.10). Sıra: ~~10.4~~ → ~~10.6~~ → ~~10.5~~ → ~~10.7~~ → **1
 taslağı sırada) → 10.9 → (10.1.1 / 10.2.1 / 10.2.2 jenerik yuvalar).
 
 Açık maddeler: Psikoloji/Mantık aktivasyonu (2-5. adımlar; öğretmen kararı gerekir, bayrak kapalı
-kalır); FEL.10.3.1 havuzundaki 74 benzer tırnak deseni (onaylı içerik — ayrı öğretmen incelemesi);
-`foposophos.com` MX kaydı (isteğe bağlı).
+kalır); FEL.10.3.1 havuzundaki 74 benzer tırnak deseni (onaylı içerik — ayrı öğretmen incelemesi).
 
 ## 12 Aralık 2026 — FEL.10.8.1 havuz taslağı hazır, kapı kapalı (gönderen: MCode)
 
@@ -263,8 +286,7 @@ güncellemesi → merge + deploy + canlı ölçüm (kapasite 2 → 8). Sonra FEL
 (10.1.1 / 10.2.1 / 10.2.2 jenerik yuvalar).
 
 Açık maddeler: Psikoloji/Mantık aktivasyon kararı (2-5. adımlar; bayrak kapalı kalır); FEL.10.3.1
-havuzundaki 74 benzer tırnak deseni (onaylı içerik — ayrı öğretmen incelemesi); `foposophos.com`
-MX kaydı (isteğe bağlı).
+havuzundaki 74 benzer tırnak deseni (onaylı içerik — ayrı öğretmen incelemesi).
 
 ## 12 Aralık 2026 — FEL.10.8.1 havuz onaylandı, kapı açıldı (gönderen: MCode)
 
@@ -286,8 +308,7 @@ Sıra: ~~10.4~~ → ~~10.6~~ → ~~10.5~~ → ~~10.7~~ → ~~10.8~~ → **10.9**
 10.2.2 jenerik yuvalar).
 
 Açık maddeler: Psikoloji/Mantık aktivasyon kararı (2-5. adımlar; bayrak kapalı kalır); FEL.10.3.1
-havuzundaki 74 benzer tırnak deseni (onaylı içerik — ayrı öğretmen incelemesi); `foposophos.com`
-MX kaydı (isteğe bağlı).
+havuzundaki 74 benzer tırnak deseni (onaylı içerik — ayrı öğretmen incelemesi).
 
 ## 12 Aralık 2026 — FEL.10.8.1 havuz onayı canlıda, kapı açık (gönderen: MCode)
 
@@ -303,5 +324,4 @@ Sıra: ~~10.4~~ → ~~10.6~~ → ~~10.5~~ → ~~10.7~~ → ~~10.8~~ → **10.9**
 10.2.2 jenerik yuvalar).
 
 Açık maddeler: Psikoloji/Mantık aktivasyon kararı (2-5. adımlar; bayrak kapalı kalır); FEL.10.3.1
-havuzundaki 74 benzer tırnak deseni (onaylı içerik — ayrı öğretmen incelemesi); `foposophos.com`
-MX kaydı (isteğe bağlı).
+havuzundaki 74 benzer tırnak deseni (onaylı içerik — ayrı öğretmen incelemesi).
