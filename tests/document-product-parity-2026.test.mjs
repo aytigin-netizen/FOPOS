@@ -39,7 +39,10 @@ test("12/12 temsil haftası gerçek DOCX XML içinde yapılandırılmış ürün
     const { result, xml } = await docxXmlFor(unitCode, week);
     assert.equal(result.phases.length, 9);
     assert.equal(result.phases.reduce((sum, phase) => sum + phase.duration, 0), 80);
-    for (const pattern of [/80 Dakikalık Ders Akışı/u, /Metin, Performans Ürünü ve Kaynak Kaydı/u, /Metin inceleme bağlamı/u, /Performans amacı/u, /Kaynak kaydı/u, /Rubrik bağlantısı/u, /Ölçüt \/ ağırlık/u]) assert.match(xml, pattern);
+    for (const pattern of [/80 Dakikalık Ders Akışı/u, /Süreç Bileşenlerine Dayalı Biçimlendirici Değerlendirme/u]) assert.match(xml, pattern);
+    for (const pattern of [/Metin, Performans Ürünü ve Kaynak Kaydı/u, /Metin inceleme bağlamı/u, /Performans amacı/u, /Kaynak kaydı/u, /Rubrik bağlantısı/u, /Ölçüt \/ ağırlık/u, /analitik rubriği/u]) assert.doesNotMatch(xml, pattern);
+    assert.ok(result.formativeAssessment.length > 0);
+    assert.ok(result.formativeAssessment.every((step) => step.evidence && step.tool && step.teacherPrompt && step.successIndicator && step.feedbackAction));
   }
 });
 
@@ -52,15 +55,16 @@ test("Felsefe ve Sosyoloji DOCX öğretmen içeriğini korur, teknik kayıtları
   }
 });
 
-test("F10_U9 H3 ve F11_U6 H5 DOCX belgelerinde altı boyutlu, düzey tanımlı 100 puanlık analitik rubrik görünür", async () => {
+test("F10_U9 H3 ve F11_U6 H5 analitik rubrikleri ayrı performans ürünü verisinde korunur, günlük DOCX'e basılmaz", async () => {
   for (const [unitCode, week, titlePattern] of [["F10_U9", 3, /Bilim felsefesi kaynaklı metin analitik rubriği/u], ["F11_U6", 5, /Hukuk felsefesi kaynaklı performans analitik rubriği/u]]) {
     const { result, xml } = await docxXmlFor(unitCode, week);
     assert.equal(result.productVisibility.rubric.criteria.length, 6);
     assert.equal(result.productVisibility.rubric.criteria.reduce((sum, item) => sum + item.weight, 0), 100);
     assert.ok(result.productVisibility.rubric.criteria.every((item) => item.levels.length === 4));
-    assert.match(xml, titlePattern);
-    assert.match(xml, /4 — Tam/u);
-    assert.match(xml, /1 — Başlangıç/u);
+    assert.match(result.productVisibility.rubric.title, titlePattern);
+    assert.doesNotMatch(xml, titlePattern);
+    assert.doesNotMatch(xml, /4 — Tam/u);
+    assert.doesNotMatch(xml, /1 — Başlangıç/u);
   }
 });
 
