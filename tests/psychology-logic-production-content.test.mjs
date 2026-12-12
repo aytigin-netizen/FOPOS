@@ -25,14 +25,20 @@ import { psychologyWeeklyContent } from "../app/modules/lesson-studio/psychology
 import { logicWeeklyContent } from "../app/modules/lesson-studio/logic-weekly-content-2026.ts";
 import { getLessonStudioWeekCountByProgramRule } from "../app/modules/lesson-studio/lesson-studio-week-count.ts";
 import { buildWeeklyProductVisibility } from "../app/modules/lesson-studio/product-visibility-2026.ts";
+import { getCurriculumContext } from "../app/data/curriculum-runtime.ts";
+import { makeResult } from "../app/modules/lesson-studio/lesson-engine.ts";
+import { getOutcomeForWeek } from "../app/modules/lesson-studio/week-outcome.ts";
 
 // Psikoloji ve Mantık aktivasyonunun 3. ADIMI: üretim içeriği adaptörü.
 //
 // İki kapı vardır ve birbirinin yerine geçmez:
 //   • Aktivasyon kapısı (runtime-activation.ts): paket ve motorlar ürün yüzeyinde
-//     görünür mü? Şu an KAPALI (psychology@2026.1=disabled, logic@2026.1=disabled).
+//     görünür mü? 4. adımda AÇIK (psychology@2026.1=enabled, logic@2026.1=enabled).
 //   • İçerik kapısı (production-content-approval.ts): yeni yazılan üretim metni
-//     öğretmen tarafından onaylandı mı? Şu an BOŞ (kayıt yok).
+//     öğretmen tarafından onaylandı mı? 4. adımda DOLU (30 çıktının tamamı).
+//
+// Ayrım korunur: aktivasyon kapısı AÇIKken bile onay kaydı boşsa yeni metin
+// üretime girmez (onay defteri motor kapısından bağımsızdır).
 //
 // Ölü assertion ölçütü: içerik kaydı silinirse 1. test, bileşen eşleşmesi bozulursa
 // 1. test, tekrar metni eklenirse 2. test, TYMM izi uydurulursa 3. test,
@@ -376,6 +382,33 @@ test("ders tasarımı yüzeyi psikoloji ve mantık için açık: hafta kuralı v
     () => buildWeeklyProductVisibility("XX.1.1", 1, "unknown"),
     /branşı için haftalık ders tasarımı içeriği henüz yayınlanmadı/u,
   );
+});
+
+test("ders tasarımı motoru psikoloji ve mantık için uçtan uca üretir", () => {
+  // Bayrak açıldıktan sonra ders yüzeyi gerçekten çalışmalıdır: her ünite, her hafta
+  // dokuz aşamalı 80 dakikalık bir ders tasarımı ve kendi rubriğiyle döner.
+  for (const disciplineCode of ["psychology", "logic"]) {
+    const context = getCurriculumContext(disciplineCode);
+    assert.ok(context.units.length > 0, `${disciplineCode} ünitesi yok`);
+    for (const unit of context.units) {
+      const weekCount = getLessonStudioWeekCountByProgramRule(unit.hours, unit.subjectCode);
+      assert.ok(weekCount > 0, `${unit.code} hafta sayısı hesaplanamadı`);
+      const outcome = getOutcomeForWeek(unit, 1);
+      const result = makeResult(unit, outcome.code, "balanced", 1, context.datasetVersion);
+      assert.equal(result.phases.length, 9, `${unit.code} dokuz aşama taşımalı`);
+      assert.equal(
+        result.phases.reduce((sum, phase) => sum + phase.duration, 0),
+        80,
+        `${unit.code} 80 dakika taşımalı`,
+      );
+      assert.equal(result.productVisibility.rubric.totalPoints, 100, `${unit.code} rubrik puanı`);
+      assert.ok(result.week.focus.length > 0, `${unit.code} hafta odağı boş`);
+      assert.ok(
+        result.outcome.processComponents.length >= 1,
+        `${unit.code} süreç bileşenlerini taşımalı`,
+      );
+    }
+  }
 });
 
 test("ders içi akış dokuz aşamalı ve 80 dakikadır; haftalık içerik program kuralına uyar", () => {

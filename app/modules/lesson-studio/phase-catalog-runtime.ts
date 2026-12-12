@@ -16,8 +16,8 @@ export function phaseCatalogForDataset(
   if (subjectCode === "sociology" && datasetVersion === "2026.1") {
     return sociologyPhaseCatalog2026;
   }
-  // Psikoloji ve Mantık katalogları KAYITTIR; aktivasyon kapısı kapalıyaken
-  // ürün yüzeyi açılmaz (aşağıdaki hata aynen korunur).
+  // Psikoloji ve Mantık katalogları kayıtlıdır ve 4. adımda kapı açıldığı için
+  // ürün yüzeyi açılır; kapı kapalı kalan paket için aşağıdaki hata aynen korunur.
   if (
     subjectCode === "psychology" &&
     datasetVersion === "2026.1" &&

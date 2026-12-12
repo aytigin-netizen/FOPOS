@@ -73,8 +73,8 @@ export function getWeekFocus(unit: Unit, week: number) {
     ? getSociologyUnitWeekFocus(unit.code, week)
     : null;
   if (sociologyFocus) return sociologyFocus;
-  // Psikoloji ve Mantık haftalık içeriği kayıtlıdır; aktivasyon kapısı kapalıyken
-  // ders yüzeyi bu branşlara açılmadığı için bu yol ölçülebilir biçimde boş kalır.
+  // Psikoloji ve Mantık haftalık içeriği kayıtlıdır ve 4. adımda ders yüzeyi bu
+  // branşlara açıldığı için bu yol gerçekten kullanılır.
   if (unit.subjectCode === "psychology") {
     const psychologyFocus = getPsychologyUnitWeekFocus(unit.code, week);
     if (psychologyFocus) return psychologyFocus;

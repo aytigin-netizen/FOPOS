@@ -166,9 +166,166 @@ function philosophyUnitsFromPackage(curriculumPackage: CurriculumPackage): Unit[
   });
 }
 
+
+// Psikoloji ve Mantık üretim ders tasarımı adaptörü (aktivasyonun 4. adımı).
+//
+// Bu iki dersin paketi sınıfsız çıktı kodu taşır (PSK.1.1, MAN.4.6) ve ünite
+// kodu sınıf damgalıdır (PSK.10.1). Bu yüzden sosyoloji adaptörünün metin
+// kalıpları kullanılamaz: "toplumsal ilişki" dili Psikoloji/Mantık programına
+// atfedilmemelidir (öğretmen malzemesi öğrenci metnine atfedilmez kuralı).
+//
+// Metinler dersin kendi pedagojisinden türetilir; haftaya özgü içerik ise
+// haftalık ders içeriği modülünden gelir.
+type ProductionPedagogy = {
+  strategy: string;
+  methods: string[];
+  fieldSkill: string;
+  keywordFallback: string[];
+  enrichment: string;
+  support: string;
+  basicAssumptions: string;
+  preAssessment: string;
+  bridging: string;
+  inquiry: string;
+  discussion: string;
+  application: string;
+  evidence: string;
+};
+
+const productionPedagogy: Readonly<Record<string, ProductionPedagogy>> = Object.freeze({
+  psychology: {
+    strategy: "Kanıt Temelli Psikolojik Sorgulama",
+    methods: ["Gözlem kaydı", "Örnek olay incelemesi", "Ölçüm okuma", "Kavram ayrımı"],
+    fieldSkill: "Eleştirel Psikolojik Düşünme",
+    keywordFallback: ["psikoloji", "gözlem"],
+    enrichment:
+      "Yerel gözlem ve okuma parçalarıyla kavram sınırları derinleştirilir.",
+    support:
+      "Kavram kartları, örnek olaylar ve yapılandırılmış soru dizileri kullanılabilir.",
+    basicAssumptions:
+      "Öğrencilerin hazırbulunuşluğu ders öncesinde öğretmen tarafından belirlenir.",
+    preAssessment:
+      "Ünite kavramlarına ilişkin açık uçlu sorular ve kısa gözlem görevleri kullanılabilir.",
+    bridging:
+      "Öğrencilerin kendi gözlemleri ünite kavramlarıyla ilişkilendirilir.",
+    inquiry: "Bu kavram gözlemle nasıl ayırt edilir?",
+    discussion: "Bu kavram hangi ölçütlere göre değerlendirilir?",
+    application:
+      "Bir gözlemini kavram ve kanıt kullanarak yorumlar; tanı koymaz, gizliliği korur.",
+    evidence: "Gerekçeli psikolojik gözlem notu",
+  },
+  logic: {
+    strategy: "Mantıksal Çözümleme ve Örnek Denetimi",
+    methods: ["Örnek denetimi", "Sembolik çözümleme", "Karşı örnek arama", "Sözlü çıkarım"],
+    fieldSkill: "Eleştirel Mantıksal Düşünme",
+    keywordFallback: ["mantık", "çıkarım"],
+    enrichment:
+      "Ek önerme kümeleri ve sahte kanıt denetimleriyle çıkarım kuralları derinleştirilir.",
+    support:
+      "Kavram kartları, örnek olaylar ve yapılandırılmış soru dizileri kullanılabilir.",
+    basicAssumptions:
+      "Öğrencilerin hazırbulunuşluğu ders öncesinde öğretmen tarafından belirlenir.",
+    preAssessment:
+      "Önerme, terim ve çıkarım ayrımına ilişkin açık uçlu sorular kullanılabilir.",
+    bridging:
+      "Öğrencilerin günlük argümanları ünite çıkarım kurallarıyla ilişkilendirilir.",
+    inquiry: "Bu önermenin geçerliliği nasıl denetlenir?",
+    discussion: "Geçerli önerme ile doğru önerme nasıl ayrılır?",
+    application:
+      "Bir argümanı önerme, terim ve çıkarım kurallarına göre çözümler ve karşı örnek arar.",
+    evidence: "Gerekçeli mantıksal çözümleme",
+  },
+});
+
+function productionUnitsFromPackage(curriculumPackage: CurriculumPackage): Unit[] {
+  const disciplineCode = curriculumPackage.manifest.discipline.code;
+  const pedagogy = productionPedagogy[disciplineCode];
+  if (!pedagogy) {
+    throw new CurriculumFeatureUnavailableError(
+      "Ders tasarımı çalışma zamanı",
+      disciplineCode,
+      curriculumPackage.manifest.datasetVersion,
+    );
+  }
+  return curriculumPackage.units.map((unit) => {
+    const concepts =
+      unit.keywords && unit.keywords.length
+        ? [...unit.keywords]
+        : unit.name
+            .toLocaleLowerCase("tr-TR")
+            .split(/\s+/u)
+            .filter((item) => item.length > 3)
+            .slice(0, 4);
+    return {
+      subjectCode: disciplineCode,
+      code: unit.code,
+      name: unit.name,
+      hours: unit.durationHours,
+      grade: unit.grade as Grade,
+      keywords: concepts.length ? concepts : [...pedagogy.keywordFallback],
+      purpose: unit.outcomes.map((outcome) => outcome.description).join("; "),
+      outcomes: unit.outcomes.map((outcome) => ({
+        ...outcome,
+        short: outcome.description,
+        processComponents: outcome.processComponents?.map((component) => ({
+          ...component,
+        })) ?? [],
+      })),
+      competencyFramework: unit.competencyFramework
+        ? {
+            fieldSkills: [...unit.competencyFramework.fieldSkills],
+            conceptualSkills: [...unit.competencyFramework.conceptualSkills],
+            tendencies: [...unit.competencyFramework.tendencies],
+            socialEmotionalLearning: [
+              ...unit.competencyFramework.socialEmotionalLearning,
+            ],
+            values: [...unit.competencyFramework.values],
+            literacy: [...unit.competencyFramework.literacy],
+            interdisciplinaryRelations: [
+              ...unit.competencyFramework.interdisciplinaryRelations,
+            ],
+            interSkillRelations: [...unit.competencyFramework.interSkillRelations],
+          }
+        : {
+            fieldSkills: [pedagogy.fieldSkill],
+            conceptualSkills: [],
+            tendencies: [],
+            socialEmotionalLearning: [],
+            values: [],
+            literacy: [],
+            interdisciplinaryRelations: [],
+            interSkillRelations: [],
+          },
+      contentFramework: [...(unit.contentFramework ?? [unit.name])],
+      canonicalLearningEvidence: unit.canonicalLearningEvidence ?? null,
+      pedagogicalEvidence:
+        unit.canonicalLearningEvidence ??
+        "Öğrenme kanıtı türü, resmî program ve öğretmen kararı birlikte gözetilerek belirlenir.",
+      learningTeachingExperiences: unit.learningTeachingExperiences ?? {
+        basicAssumptions: pedagogy.basicAssumptions,
+        preAssessment: pedagogy.preAssessment,
+        bridging: pedagogy.bridging,
+      },
+      differentiation: unit.differentiation ?? {
+        enrichment: pedagogy.enrichment,
+        support: pedagogy.support,
+      },
+      strategy: pedagogy.strategy,
+      methods: [...pedagogy.methods],
+      opening: `${unit.name} günlük yaşamımızda nerelerde görünür hâle gelir?`,
+      inquiry: `${unit.name} ${pedagogy.inquiry}`,
+      discussion: `${unit.name} ${pedagogy.discussion}`,
+      application: pedagogy.application,
+      evidence: pedagogy.evidence,
+    };
+  });
+}
+
 const runtimeUnitAdapters: Readonly<Record<string, RuntimeUnitAdapter>> = Object.freeze({
   philosophy: philosophyUnitsFromPackage,
   sociology: packageUnitsToRuntime,
+  psychology: productionUnitsFromPackage,
+  logic: productionUnitsFromPackage,
 });
 
 function resolveRuntimeUnits(curriculumPackage: CurriculumPackage): Unit[] {

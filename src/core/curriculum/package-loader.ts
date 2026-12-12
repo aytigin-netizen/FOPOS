@@ -23,8 +23,9 @@ export function curriculumDatasetKey(selector: CurriculumPackageSelector): strin
   return `${disciplineCode}@${datasetVersion}`;
 }
 
-// Kayıt, aktivasyon değildir: Psikoloji ve Mantık paketleri de kayıtlıdır, ancak
-// aktivasyon kapısı kapalı olduğu için loadPackage onları yüklemez (bkz. runtime-activation.ts).
+// Kayıt, aktivasyon değildir: Psikoloji ve Mantık paketleri de kayıtlıdır ve 4. adımda
+// aktivasyon kapısı açık olduğu için loadPackage onları yükler (bkz. runtime-activation.ts).
+// Kayıt defteri kapıdan bağımsızdır: kapı kapalı bir paket kayıtlı kalır ama yüklenmez.
 const packages: Readonly<Record<string, CurriculumPackage>> = Object.freeze({
   [curriculumDatasetKey({ disciplineCode: "philosophy", datasetVersion: "2026.1" })]: philosophy2026Package,
   [curriculumDatasetKey({ disciplineCode: "sociology", datasetVersion: "2026.1" })]: sociology2026Package,
@@ -34,6 +35,7 @@ const packages: Readonly<Record<string, CurriculumPackage>> = Object.freeze({
 
 // Kayıtlı paket anahtarları: yüklemeden listeler. Aktivasyon kapısının kapalı olduğu
 // branşlarda da kayıt görünür; böylece "kayıt var ama kapı kapalı" durumu ölçülebilir.
+// 4. adımda dört paketin de kapısı açıktır.
 export function registeredRuntimePackageKeys(): readonly string[] {
   return Object.keys(packages);
 }

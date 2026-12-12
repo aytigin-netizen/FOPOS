@@ -105,9 +105,9 @@ const philosophyExamEngine: ExamContentEngine = Object.freeze({
   covers: philosophyCoversOutcome,
 });
 
-// Psikoloji ve Mantık motorları KAYITTIR; aktivasyon kapısı kapalı olduğu için ürün
-// yüzeyine sunulmaz (resolveExamContentEngine kapıyı denetler). Kayıt, aktivasyondan
-// ayrı bir katmandır: aynı ilke package-loader kayıtları için de geçerlidir.
+// Psikoloji ve Mantık motorları kayıtlıdır ve 4. adımda kapı açıldığı için ürün
+// yüzeyine sunulur; resolveExamContentEngine yine de kapıyı denetler. Kayıt,
+// aktivasyondan ayrı bir katmandır: aynı ilke package-loader kayıtları için de geçerlidir.
 //
 // İçerik kapısı ayrıdır: yeni yazılan üretim metinleri öğretmen onayı olmadan
 // üretime girmez (awaitsContentApproval).
