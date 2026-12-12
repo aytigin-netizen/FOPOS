@@ -20,8 +20,8 @@ const curriculum = getCurriculumContext("philosophy");
 test("2026.2 sürüm temeli kabul kimliklerini sabit tutar", () => {
   assert.equal(baseline.schemaVersion, "1.0.0");
   assert.equal(baseline.baselineId, "OPUS-FOPOS-2026.2-INTEGRATED-REGRESSION");
-  assert.equal(baseline.acceptedMainCommit, "6adb3feb508ed672d3bb495c04134fec7910e68d");
-  assert.equal(baseline.acceptedLiveVersion, "42629e3a-cc57-4cd0-8bc7-f7a6576db6bc");
+  assert.equal(baseline.acceptedMainCommit, "9c04b42181bc698fa15c3043dffe9366037dde3d");
+  assert.equal(baseline.acceptedLiveVersion, "e2d7f741-e4dc-44eb-90d6-cc3a828663d9");
   assert.equal(baseline.tests.targetedIntegratedBaseline, 60);
   assert.equal(baseline.tests.contractBaseline, 1101);
 });
