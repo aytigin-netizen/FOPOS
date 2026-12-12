@@ -1,5 +1,24 @@
 # FOPOS — Güncel Devir Kaydı
 
+## 12 Aralık 2026 — FEL.10.3.1 tırnak deseni kapandı, K5 sözleşmesi devrede (gönderen: Vibe Code)
+
+Ölçüm: 119 tırnaklı ifadenin 117'si vaka metninde birebir yoktu (88 görevde); 67 örnek / 63 görev
+dört sözcüğü aşan uydurma alıntıydı (ilk kayıt 8 Aralık: 74 görev). Düzeltme: uydurma konuşma
+dolaylı anlatıma, analist cümlesi tırnaksız “Şu … :” sunumuna çevrildi; ≤ 4 sözcüklü kısa bahıs
+tırnakları korundu. Sonra: > 4 sözcük uydurma alıntı 0. İnceleme kaydı:
+docs/quality/grade10-unit3-1-pool-quote-fix-20261212.md
+
+Sözleşme: K5 eklendi (havuz başına en fazla 2 uzun uydurma alıntı; mutasyonla kanıtlandı),
+contractBaseline 1100 → 1101. Onay yenilendi: Aytekin YILMAZ, 2026-12-12; aynı gün kuralı
+gereği #238 (2026-10-17) işareti kaldırıldı, #235/#238 içerik işareti yenilenen köke taşındı;
+yeni onayın canlı kanıtı merge sonrası doğrudan ölçümle verilecek (canlı pakette FEL.10.3.1 +
+2026-12-12 kaydı).
+
+Ölçüm: typecheck 0 · sözleşme 1101/1101 · lint 0 hata (9 uyarı).
+
+**Sıradaki adım yok** — açık içerik maddesi kalmadı; merge + deploy + canlı ölçüm bu kaydın
+devamıdır.
+
 ## 12 Aralık 2026 — Psikoloji/Mantık aktivasyonu tamamlandı, sürüm temeli taze (gönderen: Vibe Code)
 
 PR #331 (4. adım) → main `6adb3fe`; CI ve Deploy yeşil. Canlı Workers sürümü

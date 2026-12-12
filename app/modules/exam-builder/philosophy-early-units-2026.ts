@@ -65,8 +65,12 @@ export const pendingPhilosophyOutcomes: readonly string[] = [];
 // Boş bırakılmış bir çıktının havuzu taslaktır ve öğrenciye sunulamaz.
 // #235 (philosophy-grade10-unit3-pool-2026.ts) bu kayıt olmadan üretime bağlandı; kapı #236'da eklendi.
 // Aytekin YILMAZ, 17 Ekim 2026: FEL.10.3.1 havuzunu (4 bileşen × 30 görev, #235) #237 düzeltmelerinin ardından açıkça onayladı.
+// 12 Aralık 2026: FEL.10.3.1 havuzunun tırnak düzeltmesi (63 görevde uzun uydurma alıntının dolaylı
+// anlatıma çevrilmesi; inceleme kaydı: docs/quality/grade10-unit3-1-pool-quote-fix-20261212.md)
+// öğretmen tarafından incelendi ve onay yenilendi. Aynı gün kuralı gereği canlı işaret defterine
+// ikinci tarih yazılmaz; kanıt doğrudan ölçümle (canlı pakette kaydın bulunması) verilir.
 export const grade10PoolContentApproval: Readonly<Record<string, { approvedBy: string; approvedAt: string }>> = {
-  'FEL.10.3.1': { approvedBy: 'Aytekin YILMAZ', approvedAt: '2026-10-17' },
+  'FEL.10.3.1': { approvedBy: 'Aytekin YILMAZ', approvedAt: '2026-12-12' },
   // 9 Aralık 2026: FEL.10.4.1 ve FEL.10.6.1 havuzları (her biri 4 bileşen × 30 özgün görev) öğretmen
   // tarafından incelendi ve onaylandı. Kayıt açılınca bu çıktılarda A/B kapasitesi 2'den 8'e çıkar.
   'FEL.10.4.1': { approvedBy: 'Aytekin YILMAZ', approvedAt: '2026-12-09' },

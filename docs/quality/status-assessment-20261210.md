@@ -85,9 +85,16 @@ Koruyan sözleşme: `tests/early-exam-template-baseline.test.mjs` (4 test) — s
 başına 2; üretimde hiçbir yuva saf şablonun kopyası değil; eski hatalı taban kalıbı betikte
 kullanılmıyor.
 
-### 6 — FEL.10.3.1 havuzunda 74 benzer tırnak deseni
+### 6 — FEL.10.3.1 havuzunda 74 benzer tırnak deseni (KAPANDI — 12 Aralık 2026)
 
-17 Ekim de onaylanan havuz, alıntı sadakati sözleşmesinden önce yazıldı; ayrı öğretmen incelemesine bırakıldı. **Aynı hatanın 10.8/10.9 havuzlarında tekrarlanmaması için** yazım kuralı: metinden alıntı yapılan yer → vaka metninden birebir; analist cümlesi olan yer → tırnaksız.
+17 Ekim de onaylanan havuz, alıntı sadakati sözleşmesinden önce yazıldı; ayrı öğretmen
+incelemesine bırakılmıştı. **12 Aralık 2026'da kapatıldı:** birebir ölçüm 117 metin-dışı tırnak
+(88 görev) buldu; 67 örnek / 63 görevlik uzun uydurma alıntı dolaylı anlatıma çevrildi, ≤ 4
+sözcüklü kısa bahıs tırnakları korundu (> 4 sözcük uydurma alıntı 0). K5 sözleşmesi eklendi
+(havuz başına en fazla 2; mutasyonla kanıtlandı). Onay yenilendi: Aytekin YILMAZ, 2026-12-12.
+Kayıt: docs/quality/grade10-unit3-1-pool-quote-fix-20261212.md. Aynı hatanın 10.8/10.9
+havuzlarında tekrarlanmaması için yazım kuralı: metinden alıntı yapılan yer → vaka metninden
+birebir; analist cümlesi olan yer → tırnaksız.
 
 ### 7 — Psikoloji ve Mantık için çalışma zamanı paketi yok
 
@@ -354,3 +361,23 @@ kuralı gereği yeni işaret yazılmadı; kanıt doğrudan ölçümle verildi.
 
 **Sıra güncel.** Psikoloji/Mantık aktivasyonu tamamlandı (5/5 adım). Açık maddeler:
 FEL.10.3.1 havuzundaki 74 benzer tırnak deseni (onaylı içerik; ayrı öğretmen incelemesi).
+
+## 12 Aralık 2026 — FEL.10.3.1 tırnak deseni kapatıldı, K5 sözleşmesi devrede
+
+**Ölçüm.** Vaka `context` alanına karşı: 119 tırnaklı ifadenin 117'si metinde birebir yoktu
+(88 görev); 67 örnek / 63 görev dört sözcüğü aşan uydurma alıntıydı (ilk kayıt 8 Aralık: 74
+görev, vaka dosyasının tamamına karşı ölçülmüştü).
+
+**Düzeltme.** Uydurma konuşma dolaylı anlatıma, analist cümlesi tırnaksız “Şu … :” sunumuna
+çevrildi; ≤ 4 sözcüklü kısa bahıs tırnakları korundu. Sonra: > 4 sözcük uydurma alıntı **0**;
+kalan 46 kısa bahıs (34 görev) öteki havuzlarla aynı biçimde.
+
+**Sözleşme ve onay.** K5 eklendi (havuz başına en fazla 2 uzun uydurma alıntı; 2 mutasyonla
+kanıtlı), contractBaseline 1101. Onay yenilendi: Aytekin YILMAZ, 2026-12-12; aynı gün kuralı
+gereği #238 işareti kaldırıldı, #235/#238 içerik işareti yenilenen köke taşındı; onayın canlı
+kanıtı merge sonrası doğrudan ölçümle verilecek. Kayıt:
+docs/quality/grade10-unit3-1-pool-quote-fix-20261212.md
+
+**Ölçüm.** typecheck 0 · sözleşme **1101/1101** · lint 0 hata (9 uyarı).
+
+**Sıra güncel.** Açık içerik maddesi kalmadı. Kalan iş: merge + deploy + canlı ölçüm.

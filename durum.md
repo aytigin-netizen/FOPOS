@@ -1,5 +1,27 @@
 # FOPOS — Güncel düzeltme durumu
 
+## 12 Aralık 2026 — FEL.10.3.1 havuzunun benzer tırnak deseni düzeltildi, K5 sözleşmesi eklendi (gönderen: Vibe Code)
+
+**Ölçüm.** İlk kayıt (8 Aralık): 74 görev. Bugünkü birebir ölçüm (yalnız `context` alanına
+karşı): 119 tırnaklı ifadenin 117'si vaka metninde birebir yok (88 görevde); bunların
+**67 örnek / 63 görevi** dört sözcüğü aşan uydurma alıntıydı.
+
+**Düzeltme.** Yazım kuralı uygulandı: uydurma konuşma dolaylı anlatıma (tırnaksız), analist
+cümlesi “Şu … :” sunumuna çevrildi; metinden alıntı birebir; ≤ 4 sözcüklü terim/etiket/kısa
+söz tırnağı öteki havuzlarla aynı biçimde korundu. Sonra: tırnaklı 48, metin-dışı 46 (34 görev,
+hepsi kısa bahıs), > 4 sözcük uydurma alıntı **0**. İnceleme kaydı:
+docs/quality/grade10-unit3-1-pool-quote-fix-20261212.md
+
+**Sözleşme.** K5 (uzun uydurma alıntı: havuz başına en fazla 2, nesne-analiz istisnası) eklendi;
+2 mutasyonla kanıtlandı (3 alıntı geri kondu → kırıldı; sınır 0 → istisnalarla kırıldı).
+Onay kaydı yenilendi: Aytekin YILMAZ, 2026-12-12; aynı gün kuralı gereği #238 işareti kaldırıldı,
+yeni onayın kanıtı doğrudan ölçümle verilecek; #235/#238 içerik işareti yenilenen köke taşındı.
+
+**Ölçüm.** typecheck 0 · sözleşme **1101/1101** (contractBaseline 1100 → 1101) · lint 0 hata
+(9 uyarı) · kapı testi 22/22 · işaret testi 7/7.
+
+**Açık maddeler kalmadı.** Psikoloji/Mantık aktivasyonu 5/5 tamam; FEL.10.3.1 tırnak deseni kapandı.
+
 ## 12 Aralık 2026 — Psikoloji/Mantık 4. adım canlıda: kapılar açık, aktivasyon tamamlandı (gönderen: Vibe Code)
 
 **Canlı ölçüm.** PR #331 → main `6adb3fe`; CI (koşu `49000208088`) ve Deploy (koşu

@@ -26,8 +26,8 @@ function withoutApproval(fn) {
   try { return fn(); } finally { grade10PoolContentApproval[CODE] = saved; }
 }
 
-test('FEL.10.3.1 havuzu 17 Ekim 2026 öğretmen onayıyla açıktır: kayıt, kapasite 8, havuz görevleri üretilir', () => {
-  assert.deepEqual(grade10PoolContentApproval[CODE], { approvedBy: 'Aytekin YILMAZ', approvedAt: '2026-10-17' });
+test('FEL.10.3.1 havuzu 17 Ekim 2026 onayıyla açıldı; 12 Aralık 2026 tırnak düzeltmesiyle onay yenilendi: kayıt, kapasite 8, havuz görevleri üretilir', () => {
+  assert.deepEqual(grade10PoolContentApproval[CODE], { approvedBy: 'Aytekin YILMAZ', approvedAt: '2026-12-12' });
   assert.equal(philosophyPoolApproved(CODE), true);
   assert.equal(production.covers(CODE, '2026.1'), true);
   assert.equal(philosophyCaseCapacity(CODE), 8);

@@ -31,6 +31,9 @@ import { case1091 } from '../app/modules/exam-builder/philosophy-cases-10-9.ts';
 //        bulunmalıdır; başka türlü öğrenci metinde aradığını bulamaz.
 //   K3 — Metin atfı: havuz görevi, metinde bulunmayan bir öğretmen tarafı malzemeyi
 //        ("metindeki düşünce deneyi" gibi) metindeymiş gibi gösteremez.
+//   K5 — Uzun uydurma alıntı: metinde birebir bulunmayan dört sözcükten uzun tırnaklı ifade,
+//        havuz başına en fazla 2 olabilir (nesne-analiz istisnası); uydurma uzun konuşma
+//        dolaylı anlatımla yazılır.
 //
 // Kural boş bir güvence olmamalıdır: her kuralın "kaç ihlal bulunduğunu" ölçen testleri vardır
 // ve mutasyonla sınanmıştır (bkz. docs/quality/pool-fidelity-contract-20261210.md).
@@ -221,4 +224,30 @@ test('K3 — anahtar metin de aynı yanılgıyı taşımaz (anahtar öğretmen i
     }
   }
   assert.ok(checked === 0, `${checked} anahtar atıfı bulundu`);
+});
+
+// ---- K5: uzun uydurma alıntı ----
+// Metinde birebir bulunmayan tırnaklı ifade, öğrencide "bu söz metinden" izlenimi bırakır.
+// Kısa terim/adlandırma bahsi ve kısa sahne sözü ("aynı nehir", "var mı?", "10-A") serbesttir;
+// dört sözcüğü aşan uydurma alıntı ise dolaylı anlatıma çevrilir. 12 Aralık 2026'da FEL.10.3.1
+// havuzunda bu desenden 63 görev ölçüldü (ilk ölçüm 8 Aralık 2026: 74 görev) ve düzeltildi.
+// Nesne-analiz alıntısı ("...tanımını eleştiriniz" biçiminde, görevin kendi inceleme malzemesi)
+// istisnadır; bugün yalnız FEL.10.5.1 ve FEL.10.6.1'de birer tane kayıtlıdır. Sınır 2'dir.
+const longForeignQuotes = (pool, passage) => {
+  let count = 0;
+  for (const task of tasksOf(pool)) {
+    for (const quote of task.stem.matchAll(/[“"]([^“”"]+)[”"]/g)) {
+      if (!inPassage(passage, quote[1]) && tokens(quote[1]).length > 4) count++;
+    }
+  }
+  return count;
+};
+
+test('K5 — metinde bulunmayan dört sözcükten uzun tırnaklı ifade havuz başına en fazla 2 olabilir', () => {
+  for (const { code, pool, passage } of POOLS) {
+    const count = longForeignQuotes(pool, passage);
+    assert.ok(count <= 2, `${code}: ${count} uzun uydurma alıntı var (sınır 2)`);
+  }
+  const total = POOLS.reduce((n, { pool, passage }) => n + longForeignQuotes(pool, passage), 0);
+  assert.ok(total >= 2, `ölçüm boş dönüyor: ${total} uzun alıntı bulundu (bilinen 2 istisna ölçülmeli)`);
 });
