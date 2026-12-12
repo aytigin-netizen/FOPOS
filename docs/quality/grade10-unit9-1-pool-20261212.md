@@ -110,11 +110,15 @@ canlı paketin içinde 120/120 FEL.10.9.1 havuz kökü bulunur (ölçüm yöntem
 
 | Ölçüm | Değer |
 | --- | --- |
-| PR | #323 → merge `____` (main) |
-| CI (main push) | ____ |
-| Deploy | ____ |
-| Canlı doğrulama | ____ |
-| FEL.10.9.1 havuz kökleri | ____ (canlı ExamBuilder parçasında 120/120) |
-| `https://foposophos.com` / `www` / workers.dev | ____ |
+| PR | #323 → merge `2058cac` (main) |
+| CI (main push) | **başarılı** (koşu `48978294187`) |
+| Deploy | **başarılı** (koşu `48978294167`) — canlı Workers sürümü `ea531864-25d5-470d-ab67-296588311450` |
+| Sürüm doğrulama | 1. denemede eşleşti (yayılma yarışı çıkmadı) |
+| Canlı doğrulama | **tüm işaretler VAR** (21 standart + 4 × #318 + 4 onay işareti), 58 JS parçası, 1 stil dosyası, 0 erişilemeyen aday |
+| FEL.10.9.1 havuz kökleri | **120/120** canlı `assets/ExamBuilder-DEkyPTc4.js` parçasında bulundu (her kökün ilk 55 karakteri paket içinde arandı) |
+| Onay kaydı (doğrudan kanıt) | Canlı pakette birebir: `"FEL.10.9.1":{approvedBy:Aytekin YILMAZ,approvedAt:2026-12-12}` → kapı canlıda **açık** |
+| `https://foposophos.com` / `www` / workers.dev | **200** / **200** / **200** |
+
+Sürüm temeli: acceptedMainCommit → `2058cac`, acceptedLiveVersion → `ea531864` (contractBaseline 1083).
 
 Yerel: 12 Aralık 2026 · gönderen: MCode
