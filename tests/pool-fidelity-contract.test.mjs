@@ -193,6 +193,20 @@ test('K3 — görev kökü, metinde bulunmayan öğretmen tarafı malzemeyi meti
   assert.ok(checked === 0, `${checked} öğretmen tarafı atıfı bulundu`);
 });
 
+// ---- K4: havuz köklerinin bütün havuzda benzersizliği ----
+// Bileşenler arası tekrar, üretimde aynı sorunun iki kez sorulmasına yol açar: kapasite 160
+// ordinalde beklenen farklı soru sayısı düşer. 12 Aralık 2026'da FEL.10.8.1 havuzunda 5 kök iki
+// bileşende birebir aynı yazılmıştı; K1 yalnız şablon ve override karşılaştırdığı için bunu
+// yakalamadı. Kural bu boşluğu kapatır.
+test('K4 — havuz kökleri ve anahtarları tüm havuzda (bileşenler arası dahil) benzersizdir', () => {
+  for (const { code, pool } of POOLS) {
+    const stems = tasksOf(pool).map((task) => task.stem);
+    assert.equal(new Set(stems).size, stems.length, `${code}: havuz kökü tekrarlanıyor`);
+    const keys = tasksOf(pool).map((task) => task.key);
+    assert.equal(new Set(keys).size, keys.length, `${code}: havuz anahtarı tekrarlanıyor`);
+  }
+});
+
 test('K3 — anahtar metin de aynı yanılgıyı taşımaz (anahtar öğretmen içindir ama metni varmış gibi göstermemelidir)', () => {
   let checked = 0;
   for (const { code, pool, passage } of POOLS) {

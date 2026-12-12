@@ -75,3 +75,36 @@ esniği listenin uzunluğuyla sınırlıdır (ölçüt kuralda yazılıdır).
   (FEL.10.1.1 / 10.2.1 / 10.2.2).
 
 Yerel: 12 Aralık 2026 · gönderen: MCode
+
+## Karar (12 Aralık 2026) ve kapının açılması
+
+**Onay verildi.** Öğretmen FEL.10.8.1 görev havuzunu 12 Aralık 2026'da onayladı. Kayıt
+`grade10PoolContentApproval` içine yazıldı:
+
+```
+'FEL.10.8.1': { approvedBy: 'Aytekin YILMAZ', approvedAt: '2026-12-12' },
+```
+
+Kapı açıldığı için bu çıktının üretimdeki **A/B kapasitesi 2 → 8** oldu (160 ordinal).
+
+### Kapı açılınca yakalanan iki gerçek hata
+
+1. **Bileşenler arası tekrar (K1 sözleşmesinin görmediği boşluk).** Beş görev kökü iki bileşende
+   birebir aynı yazılmıştı (bileşen 2 değerlendirme ↔ bileşen 3 inceleme). Kapasite testi bunu
+   "160 beklenirken 155 farklı metin" olarak yakaladı. K1 yalnız şablon bankası ve vaka override'ı
+   karşılaştırır; havuz içi tekrarı görmez. Beş kök ve bir anahtar yeniden yazıldı (120/120 benzersiz).
+   Boşluk kapatıldı: sadakat sözleşmesine **K4 — havuz kökleri ve anahtarları tüm havuzda
+   (bileşenler arası dahil) benzersizdir** kuralı eklendi; kural altı onaylı havuzun tamamında geçerli.
+2. **G permütasyon beklentisi taslak düzeninde kalmıştı.** `tests/sociology-exam-parity.test.mjs`
+   içindeki `poolCapacity` haritasına `FEL.10.8.1: 160` yazıldı; aksi hâlde 40 ordinalde "kapasite
+   aşıldı" hatası beklenirken hata vermezdi.
+
+Ayrıca kapı testinin "onaylı havuz genişletmesi yazılmamış çıktının kapasitesi 2'de kalır"
+başlığındaki örnek çıktı FEL.10.8.1'den FEL.10.9.1'e çevrildi (10.9.1'in havuzu henüz yazılmadı).
+
+### Canlı işaret
+
+`scripts/live-deployment-markers.mjs` → `APPROVAL_MARKERS`a **Aytekin YILMAZ + 2026-12-12** çifti
+eklendi. Tarih kaynakta yalnız bu onay kaydında geçtiği için canlıdaki varlığı doğrudan kanıttır.
+Yerel derlemede doğrulandı: tarih ve ad aynı istemci parçasında (ExamBuilder) bulunuyor.
+(Vaka onay tarihleri istemci paketine girmiyor; onlar için işaret eklenmez.)

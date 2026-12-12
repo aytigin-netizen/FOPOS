@@ -58,4 +58,7 @@ export const APPROVAL_MARKERS = [
   { pr: "#238", who: "Aytekin YILMAZ", date: "2026-10-17" },
   { pr: "#301", who: "Aytekin YILMAZ", date: "2026-12-09" },
   { pr: "#309", who: "Aytekin YILMAZ", date: "2026-12-10" },
+  // 12 Aralık: FEL.10.8.1 havuz onayı (kapasite 2 → 8). Tarih kaynakta yalnız bu onay kaydında
+  // geçtiği için canlıdaki varlığı doğrudan kanıttır (yerel derlemede doğrulandı).
+  { pr: "#320", who: "Aytekin YILMAZ", date: "2026-12-12" },
 ];

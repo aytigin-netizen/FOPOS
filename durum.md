@@ -323,3 +323,28 @@ sözleşme testi bu hataları yakaladı ve düzeltmeden sonra geçti.
 ölçüm (kapasite 2 → 8). Sonra FEL.10.9.1 havuz taslağı. Açık maddeler: Psikoloji/Mantık aktivasyon
 kararı (2-5. adımlar); FEL.10.3.1 havuzundaki 74 benzer tırnak deseni (onaylı içerik, ayrı
 inceleme); `foposophos.com` MX kaydı (isteğe bağlı).
+
+## 12 Aralık 2026 — FEL.10.8.1 havuz onayı: kapasite 2 → 8 (gönderen: MCode)
+
+**Onay kaydı.** Aytekin YILMAZ 12 Aralık 2026'da FEL.10.8.1 görev havuzunu onayladı; kayıt
+`grade10PoolContentApproval` içine yazıldı → bu çıktının üretimdeki A/B kapasitesi **2 → 8**
+(160 ordinal). Vaka onayı (2026-12-11) ile havuz onayı ayrı kayıtlardır; ikisi de açıktır.
+
+**Kapı açılınca yakalanan iki gerçek hata (ölçüldü, düzeltildi):**
+1. **Bileşenler arası tekrar:** 5 görev kökü + 1 anahtar iki bileşende birebir aynıydı → kapasite
+   testi 160 beklerken 155 farklı metin ölçtü. K1 (şablon/override karşılaştırması) havuz içi
+   tekrarı görmüyordu. Kökler yeniden yazıldı (120/120 benzersiz) ve sadakat sözleşmesine
+   **K4 — havuz kökleri ve anahtarları tüm havuzda benzersizdir** kuralı eklendi (altı havuzda geçerli).
+2. **G permütasyon beklentisi:** `tests/sociology-exam-parity.test.mjs` → `poolCapacity` haritasına
+   `FEL.10.8.1: 160` yazıldı; aksi hâlde 40 ordinalde kapasite hatası beklenirdi.
+
+**Canlı işaret.** `APPROVAL_MARKERS`a Aytekin YILMAZ + 2026-12-12 çifti eklendi (yerel derlemede
+doğrulandı: ad ve tarih aynı istemci parçasında).
+
+**Ölçüm.** typecheck 0 · sözleşme **1071/1071** (contractBaseline 1069 → 1071) · lint 0 hata (9 uyarı)
+· build başarılı.
+
+**Sıradaki iş.** FEL.10.9.1 havuz taslağı (4 bileşen × 30 = 120 özgün görev, kapı kapalı yazılır) →
+öğretmen havuz onayı → merge + deploy + canlı ölçüm. Açık maddeler: Psikoloji/Mantık aktivasyon
+kararı (2-5. adımlar); FEL.10.3.1 havuzundaki 74 benzer tırnak deseni (onaylı içerik, ayrı inceleme);
+`foposophos.com` MX kaydı (isteğe bağlı).

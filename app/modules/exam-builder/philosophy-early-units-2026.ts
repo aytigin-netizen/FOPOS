@@ -77,6 +77,10 @@ export const grade10PoolContentApproval: Readonly<Record<string, { approvedBy: s
   // 10 Aralık 2026: FEL.10.7.1 (siyaset felsefesi) havuzu (4 bileşen × 30 özgün görev; taslak PR #313)
   // öğretmen tarafından incelendi ve onaylandı. Kayıt açılınca bu çıktıda A/B kapasitesi 2'den 8'e çıkar.
   'FEL.10.7.1': { approvedBy: 'Aytekin YILMAZ', approvedAt: '2026-12-10' },
+  // 12 Aralık 2026: FEL.10.8.1 (din felsefesi) havuzu (4 bileşen × 30 özgün görev; inceleme kaydı:
+  // docs/quality/grade10-unit8-1-pool-20261212.md) öğretmen tarafından incelendi ve onaylandı.
+  // Kayıt açılınca bu çıktıda A/B kapasitesi 2'den 8'e çıkar.
+  'FEL.10.8.1': { approvedBy: 'Aytekin YILMAZ', approvedAt: '2026-12-12' },
 };
 // Vaka (çıktı metni) onayı, görev havuzu onayından AYRI bir kayıttır: vaka üretime bağlıdır, havuz
 // görevleri ise yukarıdaki kapıya tabidir. İkisi birbirinin yerine geçmez; ikisi de açıkça onaylanır.
