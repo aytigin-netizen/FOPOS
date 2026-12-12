@@ -17,7 +17,9 @@ export const MARKERS = [
   // --- Önceki dönem (sınav havuzu, TYMM izi) ---
   { pr: "#234", text: "Önceki sorularla sınav oluştur", target: "js" },
   { pr: "#235/#238", text: "Sadelik", target: "js" },
-  { pr: "#235/#238", text: "Taş, su ve hava madde midir?", target: "js" },
+  // 12 Aralık: özgün işaret "Taş, su ve hava madde midir?" idi; tırnak düzeltmesi (#332) bu
+  // uydurma konuşmayı dolaylı anlatıma çevirdi. İşaret, yenilenen görev köküyle güncellendi.
+  { pr: "#235/#238", text: "taşın, suyun ve havanın madde olup olmadığını soruyor", target: "js" },
   { pr: "#241", text: "TYMM ÇERÇEVE İZİ", target: "js" },
   { pr: "#242", text: "Sınav aktarımındaki süreç bileşeni boş olamaz.", target: "js" },
   { pr: "#246", text: "Beceriler arası ilişkiler", target: "js" },
@@ -71,8 +73,11 @@ export const MARKERS = [
 // Öğretmen onay kaydı: tek parçada hem ad hem tarih aranır (kapasite 2→8 onayı).
 // Her onay dönemi kendi tarihiyle ayrılır; tarih kaynakta yalnız o onay kaydında geçtiği için
 // canlıdaki varlığı doğrudan kanıttır.
+// 12 Aralık: #238 (2026-10-17) işareti kaldırıldı — FEL.10.3.1 havuz onayı tırnak düzeltmesiyle
+// yenilendi ve kayıt tarihi 2026-12-12 oldu; eski tarih kaynaktan kalktı. Yeni onay için aynı gün
+// kuralı gereği ikinci işaret yazılmaz (#320 aynı tarihi taşır); kanıt doğrudan ölçümle
+// (canlı pakette FEL.10.3.1 kaydının bulunması) verilir.
 export const APPROVAL_MARKERS = [
-  { pr: "#238", who: "Aytekin YILMAZ", date: "2026-10-17" },
   { pr: "#301", who: "Aytekin YILMAZ", date: "2026-12-09" },
   { pr: "#309", who: "Aytekin YILMAZ", date: "2026-12-10" },
   // 12 Aralık: FEL.10.8.1 havuz onayı (kapasite 2 → 8). Tarih kaynakta yalnız bu onay kaydında

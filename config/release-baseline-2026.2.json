@@ -52,7 +52,7 @@
   },
   "tests": {
     "targetedIntegratedBaseline": 60,
-    "contractBaseline": 1100
+    "contractBaseline": 1101
   },
   "compatibility": {
     "preserveDataset": null,
