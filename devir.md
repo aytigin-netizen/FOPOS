@@ -213,3 +213,33 @@ ifadesi; (b) Psikoloji/Mantık paket şekli kararı (A çekirdek tip değişikli
 C ertele — geçiş yolu B, şimdilik C); (c) 10.8/10.9 havuz taslakları (onaydan sonra);
 (d) MX kaydı — **isteğe bağlı** (site, oturum açma ve dağıtım zinciri etkilenmez; yalnız alan
 adına bağlı posta kullanılacaksa gerekir).
+
+## 12 Aralık 2026 — PR #318 kapandı: vaka onayları canlıda, canlı ölçüm tamam (gönderen: MCode)
+
+PR #318 (FEL.10.8.1/10.9.1 vaka onayları + Psikoloji/Mantık çalışma zamanı paketleri, kapı kapalı)
+taslaktan hazıra çevrildi ve squash merge edildi → main `6d921c6`. CI ve Deploy **yeşil**; canlı
+Workers sürümü `e2a73a4a-5580-4b3c-bedd-c93d1eb5f96e` (sürüm doğrulama 1. denemede eşleşti).
+
+Yerel doğrulama (PR dalında, merge öncesi): typecheck 0 · sözleşme **1058/1058** · lint 0 hata
+(9 uyarı) · build başarılı. Canlı ölçüm (merge sonrası): 21/21 standart işaret + 4 yeni #318
+işareti VAR, 58 JS, 0 erişilemeyen; foposophos.com / www / workers.dev → 200/200/200.
+
+**Kayıtlar.** `grade10CaseContentApproval` → altı vaka (10.4.1, 10.5.1, 10.6.1, 10.7.1, 10.8.1,
+10.9.1); Psikoloji/Mantık `runtimePackageAvailable` false (loader/adapter değişmedi → paket canlı
+pakette yok, ölçüldü). Sürüm temeli: acceptedMainCommit `6d921c6`, acceptedLiveVersion
+`e2a73a4a`, contractBaseline 1058.
+
+**Canlı işaret kuralı.** `scripts/live-deployment-markers.mjs` içine dört yeni #318 işareti eklendi
+(düzeltilen dört metin biçimi her dağıtımda doğrulanır; kayma koruması testiyle bağlı). Vaka onay
+tarihleri istemci paketine girmediği için `APPROVAL_MARKERS`a eklenmedi.
+
+**Sıradaki adım.** FEL.10.8.1 havuz taslağı: 4 bileşen × 30 = 120 özgün görev; TYMM izi SBAB14 +
+D3/D10/D14/D16/D20, OB1 okuryazarlık, SDB2.2 iş birliği, E3.2/E3.7/E3.10; PR #301 kuralları (birebir
+alıntı disiplini, havuz-bağlam sözleşmesi ayrımı, ordinal kapasite). **Kapı kapalı yazılır** → havuz
+onayı ayrı kayıt. Sonra FEL.10.9.1 havuz taslağı (SBAB14 + D3/D14/D16, OB1/OB4, SDB2.1/SDB2.2,
+E1.1/E3.7/E3.10). Sıra: ~~10.4~~ → ~~10.6~~ → ~~10.5~~ → ~~10.7~~ → **10.8** (vaka onaylı, havuz
+taslağı sırada) → 10.9 → (10.1.1 / 10.2.1 / 10.2.2 jenerik yuvalar).
+
+Açık maddeler: Psikoloji/Mantık aktivasyonu (2-5. adımlar; öğretmen kararı gerekir, bayrak kapalı
+kalır); FEL.10.3.1 havuzundaki 74 benzer tırnak deseni (onaylı içerik — ayrı öğretmen incelemesi);
+`foposophos.com` MX kaydı (isteğe bağlı).

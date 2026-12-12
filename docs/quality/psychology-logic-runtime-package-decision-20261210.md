@@ -132,3 +132,21 @@ yapıldı, 2–5. adımlar sonraki tura bırakıldı:
   kilit testini açma → 5. canlı ölçüm.
 
 Yerel: 11 Aralık 2026 · gönderen: Vibe
+
+## 7. 12 Aralık 2026 - canlı ölçüm (kapı hâlâ kapalı)
+
+PR #318 merge `6d921c6` -> canlı Workers sürümü `e2a73a4a-5580-4b3c-bedd-c93d1eb5f96e`.
+Canlı paket ölçüldü:
+
+| Sorgu | Sonuç | Yorum |
+| --- | --- | --- |
+| `PSK.10.1.1` | **YOK** | Sınıf damgalı paket kodu canlı pakette yok: loader/adapter değişmediği için paket tree-shaken, ürün yüzeyi açılmadı. **Beklenen davranış.** |
+| `MAN.10.1.1` | **YOK** | Aynı ölçüm, mantık için. |
+| `PSK.1.1` | VAR | Sınıfsız yıllık plan kaynağı canlıda (mevcut yüzey, yeni değil). |
+| `FEL.10.8.1` / `FEL.10.9.1` / `FEL.10.7.1` | VAR | Onaylı vaka içerikleri canlıda. |
+
+Aktivasyonun 2-5. adımları (alan adaptörü + loader/registry kaydı -> üretim içerik adaptörü ->
+bayrak açma -> kilit testini açma -> canlı ölçüm) **yapılmadı**. `runtimePackageAvailable` false
+kalır; karar öğretmendir.
+
+Yerel: 12 Aralık 2026 · gönderen: MCode
