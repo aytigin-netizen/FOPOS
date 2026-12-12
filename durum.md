@@ -1,6 +1,6 @@
 # FOPOS — Güncel düzeltme durumu
 
-## 13 Aralık 2026 — 3. adım kalite denetimi ve 4. adım hazırlığı (gönderen: MCode)
+## 12 Aralık 2026 — 3. adım kalite denetimi ve 4. adım hazırlığı (gönderen: MCode)
 
 **İçerik kalite denetimi.** Yeni metinlerde FEL.10.3.1'deki tespit edilen "benzer tırnak
 deseni" kusurunun tekrarlanmadığı ölçüldü: 301 sınav içeriği alanının **0**'ında tırnak var,
@@ -16,7 +16,7 @@ belirlendi: manifest bayrakları, iki alan adaptörünün `pedagogicalMapping` /
 `productActivation` değerleri ve onay kaydı. Ders içi tarafta ayrıca
 `buildWeeklyProductVisibility` dalının psikoloji/mantık için açılması gerekiyor.
 
-## 13 Aralık 2026 — Psikoloji/Mantık 3. adım canlıda: içerik pakette, kapı üretimde kapalı (gönderen: MCode)
+## 12 Aralık 2026 — Psikoloji/Mantık 3. adım canlıda: içerik pakette, kapı üretimde kapalı (gönderen: MCode)
 
 **Canlı ölçüm.** PR #327 → main `ba8eda62`; CI (koşu `48989070484`) ve Deploy (koşu
 `48989070520`) **yeşil**. Canlı Workers sürümü `cdcf6e1c-51ad-41dd-b2a0-ee9416337f58`.
@@ -37,7 +37,7 @@ onay defteri boş ve kapı kapalı.
 açma → 5. adım canlı ölçüm. Paralel açık madde: FEL.10.3.1 havuzundaki 74 benzer tırnak
 deseni (onaylı içerik; ayrı öğretmen incelemesi).
 
-## 13 Aralık 2026 — Psikoloji/Mantık 3. adım: üretim içeriği adaptörü yazıldı (kapı kapalı) (gönderen: MCode)
+## 12 Aralık 2026 — Psikoloji/Mantık 3. adım: üretim içeriği adaptörü yazıldı (kapı kapalı) (gönderen: MCode)
 
 **Ne yazıldı (ölçülen sayılar).** Psikoloji: 4 ünite, 13 çıktı, 38 süreç bileşeni. Mantık:
 4 ünite, 17 çıktı, 53 süreç bileşeni. Toplam **30 çıktı / 91 bileşen** sınav içeriği +
@@ -52,7 +52,7 @@ bir okuryazarlık kodu (TYMM izi) taşır.
 kapıyı denetlediği için ürün yüzeyi açılmadı. Onay defteri
 (`app/modules/exam-builder/production-content-approval.ts`) **boş**: yeni öğrenci metni
 öğretmen onayı olmadan üretime giremez. Öğretmen inceleme paketi:
-`docs/quality/psychology-logic-production-content-review-20261213.md`.
+`docs/quality/psychology-logic-production-content-review-20261212.md`.
 
 **Ölçüm.** typecheck 0 · sözleşme **1096/1096** (contractBaseline 1088 → 1096) · lint 0 hata
 (9 uyarı) · build başarılı · ilk uygulama JS gzip 214.457 → **232.741** bayt (bütçe 307.823)

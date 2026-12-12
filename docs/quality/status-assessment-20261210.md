@@ -286,7 +286,7 @@ var (kayıt sonucu) ama ürün yüzeyi açılmadı.
 Psikoloji/Mantık 3. adım; FEL.10.3.1 havuzundaki 74 benzer tırnak deseni.
 
 
-## 13 Aralık 2026 — Psikoloji/Mantık 3. adım (üretim içeriği adaptörü, kapı kapalı)
+## 12 Aralık 2026 — Psikoloji/Mantık 3. adım (üretim içeriği adaptörü, kapı kapalı)
 
 **Ne kapandı.** Psikoloji ve Mantık için üretim içeriği yazıldı: **30 çıktı / 91 süreç
 bileşeni** sınav metni, **30 ders içi akış** (dokuz aşama / 80 dakika) ve **68 haftalık**
@@ -306,7 +306,7 @@ boş: yeni öğrenci metni öğretmen onayı olmadan üretime giremez.
 kilit testlerini açma → 5. adım canlı ölçüm. Açık maddeler: Psikoloji/Mantık içerik onayı;
 FEL.10.3.1 havuzundaki 74 benzer tırnak deseni (onaylı içerik, ayrı öğretmen incelemesi).
 
-## 13 Aralık 2026 — Psikoloji/Mantık 3. adım canlı ölçümü
+## 12 Aralık 2026 — Psikoloji/Mantık 3. adım canlı ölçümü
 
 PR #327 → main `ba8eda62`; CI ve Deploy yeşil; canlı Workers sürümü
 `cdcf6e1c-51ad-41dd-b2a0-ee9416337f58`. Canlı doğrulama: 21 standart + 4 × #318 + 4 onay +
@@ -321,7 +321,7 @@ Yeni metin canlı pakette, ancak kapı üretimde kapalı: aktivasyon tablosu bir
 kilit testlerini açma → 5. adım canlı ölçüm. Açık maddeler: Psikoloji/Mantık içerik onayı;
 FEL.10.3.1 havuzundaki 74 benzer tırnak deseni.
 
-## 13 Aralık 2026 — 3. adım kalite denetimi ve 4. adım hazırlığı
+## 12 Aralık 2026 — 3. adım kalite denetimi ve 4. adım hazırlığı
 
 **Denetim.** Yeni sınav içeriğinde tırnak deseni **yok**: 301 alanın 0'ında tırnak, 495
 cümlenin 0'ı tekrarlı, 919 alanda kalıntı yok. Ders içi 618 alanda 16 tırnak (hepsi inquiry

@@ -1,4 +1,4 @@
-# Psikoloji / Mantık üretim içeriği — tam metin onay formu (13 Aralık 2026)
+# Psikoloji / Mantık üretim içeriği — tam metin onay formu (12 Aralık 2026)
 
 Bu form, sınav motorunun üreteceği **tüm öğrenci metnini** tam olarak gösterir: her çıktı için
 öğrenciye gösterilen durum (context), beklenen yanıtlar, kanıt zinciri ve ders içi akış tanımı.

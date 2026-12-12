@@ -1,4 +1,4 @@
-# Psikoloji / Mantık üretim içeriği — öğretmen inceleme paketi (13 Aralık 2026)
+# Psikoloji / Mantık üretim içeriği — öğretmen inceleme paketi (12 Aralık 2026)
 
 Bu belge, aktivasyonun **3. adımında** yazılan Psikoloji ve Mantık üretim metnini öğretmen
 incelemesine sunar. Metinler **öğrenciye gösterilecek** içeriktir; onay kaydı
@@ -15,7 +15,7 @@ incelemesine sunar. Metinler **öğrenciye gösterilecek** içeriktir; onay kayd
 | Haftalık ders içeriği (hafta başına 6 alan) | 34 | 34 | **68** |
 | Sınav varyant kapasitesi (bileşen × 20 varyant) | 760 | 1060 | **1820** |
 
-Ölçüm (yerel, 13 Aralık 2026): tip denetimi 0 hata · sözleşme **1096/1096** · lint 0 hata
+Ölçüm (yerel, 12 Aralık 2026): tip denetimi 0 hata · sözleşme **1096/1096** · lint 0 hata
 (9 uyarı) · derleme başarılı · ilk uygulama JS gzip **214.457 → 232.741** bayt (bütçe
 307.823) · **9 mutasyonun 9'u** sözleşmeleri kırdı (ölü assertion yok).
 
@@ -52,7 +52,7 @@ akışıyla aynı süre ve aşama sırası). Ünite başına haftalık içerik (
 inquiry, discussion, application, evidence) haftalık 2 ders saati program kuralından türetilen
 hafta sayısı kadar yazıldı (Psikoloji 5+9+10+10, Mantık 5+8+8+13 = 34 hafta).
 
-## 5. İçerik kalite denetimi (13 Aralık 2026)
+## 5. İçerik kalite denetimi (12 Aralık 2026)
 
 FEL.10.3.1 havuzunda tespit edilen "benzer tırnak deseni" kusurunun **tekrarlanmadığı** ölçülerek
 doğrulandı:
@@ -116,7 +116,7 @@ satırlar onaylanmış sayılır.
 
 ## 7. Onay nasıl verilir
 
-**Tam metin onay formu:** `docs/quality/psychology-logic-production-content-approval-form-20261213.md`
+**Tam metin onay formu:** `docs/quality/psychology-logic-production-content-approval-form-20261212.md`
 — her çıktının öğrenciye gösterilen metni, beklenen yanıtları, kanıt zinciri ve ders içi
 akışının tamamı, çıktı başına "Karar" satırıyla (onayla / düzeltme gerekli / ayrı tutulsun).
 Bu form okunduktan sonra onay kaydı yazılır.
