@@ -92,6 +92,12 @@ export const grade10CaseContentApproval: Readonly<Record<string, { approvedBy: s
   // grade10-case-review-10-7-20261210.md) üzerinden incelendi ve onaylandı. Kayıt açılınca
   // bu çıktının A/B kapasitesi değişmez: havuz onayı ayrı bir kayıttır.
   'FEL.10.7.1': { approvedBy: 'Aytekin YILMAZ', approvedAt: '2026-12-10' },
+  // 11 Aralık 2026: FEL.10.8.1 (din felsefesi) ve FEL.10.9.1 (bilim felsefesi) vakaları, inceleme
+  // paketleri (docs/quality/grade10-case-review-10-8-20261210.md ve grade10-case-review-10-9-20261210.md)
+  // üzerinden incelendi ve onaylandı. Kayıt açılınca bu çıktıların A/B kapasitesi değişmez:
+  // havuz onayı ayrı bir kayıttır.
+  'FEL.10.8.1': { approvedBy: 'Aytekin YILMAZ', approvedAt: '2026-12-11' },
+  'FEL.10.9.1': { approvedBy: 'Aytekin YILMAZ', approvedAt: '2026-12-11' },
 };
 // Mevcut görevlerin düzeyleri ve konumları korunur; ortak metinde iki etki yönü açıklaştırılır; havuz görevleri sona eklenir.
 function withExtraTasks(focuses: Focus[], extras: Task[][]): Focus[] {

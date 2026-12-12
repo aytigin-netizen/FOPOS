@@ -5,7 +5,8 @@ import type { PhilosophyCase } from './philosophy-exam-case.ts';
 // imanı kanıttan bağımsız güven sayan. Hiçbiri doğru ilan edilmez; hiçbir görev öğrenciden kendi inancını beyan etmesini istemez.
 // Düşünür adı ve alıntı yok. Kapsam notu: evrenin sonluluğu/sonsuzluğu ve ruhun ölümsüzlüğü bu vakanın dışındadır;
 // mucize, vahiy, ibadet ve kutsal anahtar kavramları vakada ele alınmaz.
-// ÖĞRETMEN ONAYI: vaka metni Aytekin tarafından onaylandı.
+// ÖĞRETMEN ONAYI: vaka metni Aytekin tarafından onaylandı. [kayıt öncesi dönem notu — kayıt haritasında karşılığı yoktu]
+// Vaka onayı: 11 Aralık 2026 — kayıt grade10CaseContentApproval içindedir.
 const causal = 'Gökyüzündeki düzen bir sebep olmadan kendiliğinden ortaya çıkamaz; düzenin sebebi, düzeni kuran bilinçli bir varlık olabilir. Bu görüş, düzenin nedenini bilinçli bir düzenleyene bağlar.';
 const suspend = 'Gökyüzündeki düzenin başka açıklamaları da düşünülebilir; bu açıklamalar bilinçli bir düzenleyeni gerektirmeyebilir ya da bilgimizin dışında kalabilir. Bu görüş, düzenden bilinçli düzenleyene geçişi gerekçesiz bulur ve karar vermeyi askıda bırakır.';
 const alternative = 'Düzen ne doğrudan bir düzenleyene işaret eder ne de düzenleyen ihtimalini dışlar: düzenin kaynağına ilişkin bilgimiz sınırlıysa düzen bir düzenleyen için zayıf ya da güçlü bir delil sayılabilir; delilin ağırlığı tartışmalıdır. Bu durumda sonuç, kesin “vardır” ya da “yoktur” yerine delilin derecesine göre verilir.';
@@ -32,7 +33,7 @@ export const case1081: PhilosophyCase = {
     { term: 'din', meaning: 'insanların Tanrı’ya ya da kutsal saydıkları bir gerçekliğe ilişkin inanç, ibadet ve yaşam biçimlerinden oluşan bütün', inText: 'Deniz’in Tanrı sözü, dinin merkezindeki Tanrı anlayışına dayanır' },
     { term: 'Tanrı', meaning: 'dinlerin merkezindeki, evrenin ve insanın kaynağı ya da ötesi olarak tasarlanan varlık anlayışı', inText: 'Deniz’in düzeni kuran olarak andığı varlık Tanrı kavramıdır' },
     { term: 'iman', meaning: 'bir kişinin Tanrı’ya ve dinin bildirdiklerine duyduğu güven ve bağlılık', inText: 'Fidan’ın “iman güvenle ilgilidir” sözü imanı güven olarak ele alır' },
-    { term: 'inanç', meaning: 'bir şeyin doğru olduğunu kabul etme hâli; dinsel olmak zorunda değildir', inText: 'Ekin’in “bilmek için gerekçe göremiyorum” sözü inançla gerekçe arasındaki ilişkiyi gündeme getirir' },
+    { term: 'inanç', meaning: 'bir şeyin doğru olduğunu kabul etme hâli; dinsel olmak zorunda değildir', inText: 'Ekin’in “bilmek için bir gerekçe göremiyorum” sözü inançla gerekçe arasındaki ilişkiyi gündeme getirir' },
     { term: 'teizm', meaning: 'Tanrı’nın var olduğu görüşü', inText: 'Deniz’in “bir Tanrı vardır” sözü bu görüşe örnektir' },
     { term: 'agnostisizm', meaning: 'Tanrı’nın varlığı ya da yokluğu konusunda kesin bir karara varılamayacağı ya da varılmaması gerektiği görüşü', inText: 'Ekin’in “vardır da demem, yoktur da demem” sözü bu görüşe örnektir' },
   ],

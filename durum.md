@@ -1,5 +1,15 @@
 # FOPOS — Güncel düzeltme durumu
 
+## 11 Aralık 2026 — FEL.10.8.1 / FEL.10.9.1 vaka onayları + Psikoloji/Mantık paketi 1. adım (gönderen: Vibe)
+
+**Vaka onayları.** Öğretmen FEL.10.8.1 (din felsefesi) ve FEL.10.9.1 (bilim felsefesi) vaka içeriklerini inceleme paketleri (`docs/quality/grade10-case-review-10-8-20261210.md`, `-10-9-20261210.md`) üzerinden onayladı; kayıtlar `grade10CaseContentApproval` içine yazıldı (Aytekin YILMAZ, 2026-12-11) ve `tests/philosophy-grade10-case-approval.test.mjs` kayıt listesi altı onaylı vakaya güncellendi. **Havuz onayı değildir:** her iki çıktının A/B kapasitesi 2'de (40 ordinal) kalır; `tests/philosophy-grade10-pool-approval-gate.test.mjs` bunu kilitlemeye devam eder.
+
+**Onay öncesi düzeltmeler (öğretmen kararı).** 10.8: `conceptDefs.inText` içindeki birebir olmayan kesit birebir yapıldı ("bilmek için **bir** gerekçe göremiyorum"). 10.9: iki tırnaklı analist ifade tırnaksız yazıldı (PR #301 kuralı) ve `answer` alanındaki "yasa" kavramı, kapsam notuyla çelişkiyi bitirmek için listeden çıkarıldı (kapsam notu değişmedi). Koruyan sözleşme `tests/sociology-exam-parity.test.mjs` G testlerindeki iki beklenen ifade yeni biçime eşlendi.
+
+**Psikoloji/Mantık Seçenek B, 1. adım (kapı kapalı).** `src/curriculum-packages/psychology-2026.ts` ve `logic-2026.ts` yazıldı: sınıfsız kaynak üniteleri (`app/modules/annual-plan/*-annual-source-2026.json`) 10/11/12 için sınıf damgalı kopyalara türüyor (`PSK.1.1` → `PSK.10.1.1`; SOS konvansiyonu). Koruyan sözleşme `tests/psychology-logic-runtime-packages.test.mjs` (4 test; `test:contracts` listesine eklendi): paket doğrulaması, fan-out'un kaynak JSON'la birebir paritesi, manifest `grades` özeti tutarlılığı, **aktivasyon kapısının kapalı kalması** (`runtimePackageAvailable` false; `loadPackage` fırlatır; loader/adapter değişmedi). Karar belgesine §6 eklendi: `docs/quality/psychology-logic-runtime-package-decision-20261210.md`.
+
+Ölçüm: typecheck 0 · lint 0 hata (9 mevcut uyarı) · sözleşme **1058/1058** (contractBaseline 1054 → 1058 tazelendi) · build başarılı.
+
 ## 10 Aralık 2026 — FEL.10.7.1 havuz taslağı yazıldı, Psikoloji/Mantık kaynak doğrulaması derinleştirildi (gönderen: MCode)
 
 **FEL.10.7.1 havuz taslağı:** 4 bileşen × 30 = **120 özgün görev** (düzey başına 6) yazıldı (`app/modules/exam-builder/philosophy-grade10-unit7-pool-2026.ts`), vakaya bağlı (kar fırtınası dinlenme tesisi, Ayşe/Bora/Ceren), TYMM izi F10_U7 kanonik kodlarından (SBAB14 + E3.3/E3.5/E3.7/E3.10 + D1/D3/D16/D19 + OB1/OB6). Koruyan sözleşme `tests/philosophy-grade10-unit7-pool.test.mjs` (11 test). **Kapı kapalı:** `grade10PoolContentApproval` içine kayıt yazılmadı → üretimde A/B kapasitesi 2, hiçbir havuz kökü görünmüyor. Mutasyonla kanıtlandı (iz, alıntı, malzeme, kabul ifadesi, kapı ayrı ayrı bozuldu → ilgili testler kırıldı). Bağımsız ölçüm: 120 kök, 0 alıntı sadakati ihlali, 0 yasaklı desen, tüm TYMM kodları kanonik.
