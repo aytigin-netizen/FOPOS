@@ -4,7 +4,7 @@ import { extname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
 
-import { MARKERS, APPROVAL_MARKERS } from "../scripts/live-deployment-markers.mjs";
+import { MARKERS, APPROVAL_MARKERS, CONTENT_APPROVAL_MARKERS } from "../scripts/live-deployment-markers.mjs";
 import { RUNTIME_PACKAGE_ACTIVATION_SUMMARY } from "../src/core/curriculum/runtime-activation.ts";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
@@ -33,6 +33,7 @@ const scriptFiles = [
 const readAll = async (files) => (await Promise.all(files.map((file) => readFile(file, "utf8")))).join("\n");
 const cssCorpus = await readAll(cssFiles);
 const scriptCorpus = await readAll(scriptFiles);
+const requireSourceCache = new Map(await Promise.all(scriptFiles.map(async (file) => [file, await readFile(file, "utf8")])));
 
 // Minify ve kaynak yazımı arasındaki tek fark: tırnak ve boşluk. Karşılaştırma
 // bu yüzden yalnız anlamlı karakterlere bakar.
@@ -109,5 +110,20 @@ test("işaret metinleri boş değildir ve tekrarlanmaz", () => {
     const key = `${marker.pr}|${marker.text}`;
     assert.ok(!seen.has(key), `tekrarlanan işaret: ${key}`);
     seen.add(key);
+  }
+});
+
+
+test("FEL.10.3.1 içerik onayı canlı doğrulama işaretinde kazanım kodu, öğretmen ve tarihle eşlenir", () => {
+  assert.equal(CONTENT_APPROVAL_MARKERS.length, 1);
+  for (const marker of CONTENT_APPROVAL_MARKERS) {
+    assert.ok(marker.outcomeCode && marker.who && marker.date && marker.pr);
+    const matchingSource = scriptFiles.find((file) => {
+      const source = requireSourceCache.get(file);
+      return source?.includes(marker.outcomeCode)
+        && source.includes(marker.who)
+        && source.includes(marker.date);
+    });
+    assert.ok(matchingSource, `${marker.outcomeCode} onayı kod, öğretmen ve tarihle aynı kaynak dosyada bulunmalı`);
   }
 });

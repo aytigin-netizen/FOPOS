@@ -5,7 +5,7 @@
 // Kullanım: node scripts/verify-live-deployment.mjs <canlı-adres>   (ör. https://foposophos.com)
 // Not: chunk hash'i sürüm kimliği değildir (aynı commit farklı hash üretir);
 // yalnız içerik işaretleri kanıttır.
-import { MARKERS, APPROVAL_MARKERS } from './live-deployment-markers.mjs';
+import { MARKERS, APPROVAL_MARKERS, CONTENT_APPROVAL_MARKERS } from './live-deployment-markers.mjs';
 
 const base = (process.argv[2] || '').replace(/\/+$/, '');
 if (!/^https?:\/\//.test(base)) { console.error('Kullanım: node scripts/verify-live-deployment.mjs https://<canlı-adres>'); process.exit(2); }
@@ -65,6 +65,15 @@ for (const marker of MARKERS) {
 for (const marker of APPROVAL_MARKERS) {
   const approval = [...texts].find(([, t]) => t.includes(marker.who) && t.includes(marker.date));
   console.log(`${approval ? 'VAR  ' : 'YOK  '} ${marker.pr.padEnd(12)} [js]       onay kaydı (${marker.who} + ${marker.date})${approval ? '  ← ' + approval[0] : ''}`);
+  if (!approval) missing++;
+}
+
+// Belirli kazanım havuzunun onayı: kod, öğretmen ve tarih aynı derlenmiş parçada bulunmalı.
+for (const marker of CONTENT_APPROVAL_MARKERS) {
+  const approval = [...texts].find(([, t]) =>
+    t.includes(marker.outcomeCode) && t.includes(marker.who) && t.includes(marker.date)
+  );
+  console.log(`${approval ? 'VAR  ' : 'YOK  '} ${marker.pr.padEnd(12)} [js]       ${marker.outcomeCode} onay kaydı (${marker.who} + ${marker.date})${approval ? '  ← ' + approval[0] : ''}`);
   if (!approval) missing++;
 }
 

@@ -84,3 +84,11 @@ export const APPROVAL_MARKERS = [
   // geçtiği için canlıdaki varlığı doğrudan kanıttır (yerel derlemede doğrulandı).
   { pr: "#320", who: "Aytekin YILMAZ", date: "2026-12-12" },
 ];
+
+
+// İçerik onayı kaydı: aynı öğretmen onayı birden fazla havuz çıktısını kapsayabilir.
+// Tarih tekil olmak zorunda olan genel APPROVAL_MARKERS listesinden ayrı tutulur;
+// burada öğrenme çıktısı kodu + öğretmen + tarih aynı derlenmiş JS parçasında aranır.
+export const CONTENT_APPROVAL_MARKERS = [
+  { pr: "#333", outcomeCode: "FEL.10.3.1", who: "Aytekin YILMAZ", date: "2026-12-12" },
+];
