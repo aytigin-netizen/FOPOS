@@ -268,3 +268,34 @@ contractBaseline 1054.
 nokta da karara bağlı); Psikoloji/Mantık çalışma zamanı paket şekli kararı (A/B/C); 10.8/10.9 havuz
 taslakları (onaydan sonra); `foposophos.com` MX kaydı — **isteğe bağlı**, siteyi etkilemez
 (`docs/design/domain-hardening-20261103.md` §5): yalnız alan adına bağlı posta kullanılacaksa gerekir.
+
+## 12 Aralık 2026 — PR #318 merge edildi: 10.8.1/10.9.1 vaka onayları ve Psikoloji/Mantık paketi 1. adım canlıda (gönderen: MCode)
+
+**Merge ve dağıtım.** PR #318 (taslaktan hazıra çevrildi, squash merge) → main `6d921c6`.
+CI (main push) ve Deploy koşuları **yeşil**. Canlı Workers sürümü
+`e2a73a4a-5580-4b3c-bedd-c93d1eb5f96e`; sürüm doğrulama **1. denemede** eşleşti (yayılma
+yarışı çıkmadı).
+
+**Canlı ölçüm (12 Aralık 2026).** 21/21 standart işaret VAR + **4 yeni #318 işareti** VAR
+(onay öncesi alıntı-kapsam düzeltmelerinin canlı pakette gerçekten bulunduğunun kanıtı) —
+58 JS parçası, 1 stil dosyası, 0 erişilemeyen aday. foposophos.com / www / workers.dev →
+200/200/200. `PSK.10.1.1` ve `MAN.10.1.1` canlı pakette **YOK**: paketler tree-shaken, aktivasyon
+kapısı kapalı kaldı, ürün yüzeyü açılmadı.
+
+**Kapı durumu.** FEL.10.8.1 ve FEL.10.9.1 **vaka onaylı** (2026-12-11); A/B kapasitesi ikisinde
+de 2'de (40 ordinal) kalır. Psikoloji/Mantık `runtimePackageAvailable` false; loader ve alan
+adaptörü değişmedi.
+
+**Sürüm temeli tazelendi.** acceptedMainCommit → `6d921c6`, acceptedLiveVersion → `e2a73a4a`,
+contractBaseline 1058 (değişmedi).
+
+**Canlı işaret kuralı genişletildi.** `scripts/live-deployment-markers.mjs` içine dört yeni #318
+işareti eklendi: onay öncesi düzeltilen her metin biçimi artık her dağıtımda doğrulanır.
+Vaka onay tarihleri istemci paketine girmediği için `APPROVAL_MARKERS`a eklenmedi — bu ölçüldü,
+varsayılmadı.
+
+**Sıradaki iş.** FEL.10.8.1 havuz taslağı (4 bileşen × 30 = 120 özgün görev, kapı kapalı) →
+öğretmen havuz onayı → merge + deploy + canlı ölçüm (kapasite 2 → 8). Sonra FEL.10.9.1 havuz
+taslağı. Açık maddeler: Psikoloji/Mantık aktivasyon kararı (2-5. adımlar), FEL.10.3.1
+havuzundaki 74 benzer tırnak deseni (onaylı içerik, ayrı inceleme), `foposophos.com` MX kaydı
+(isteğe bağlı).

@@ -187,3 +187,27 @@ Değerlendirme yapıldıktan sonra öğretmen kararıyla üç iş yürütüldü:
 Canlı = main `c87d866`, canlı Workers sürümü `72895964-7b66-4286-8831-9aada793a591` (sürüm
 doğrulama 1. denemede, işaret doğrulama 1. denemede eşleşti), 21/21 canlı işaret, foposophos.com /
 www / workers.dev → 200/200/200, 0 açık PR / 0 açık issue.
+
+## 12 Aralık 2026 turu — PR #318 kapandı, canlı ölçüm tamam
+
+**Ne kapandı.** PR #318 (FEL.10.8.1/10.9.1 vaka onayları + Psikoloji/Mantık çalışma zamanı
+paketleri, kapı kapalı) taslaktan hazıra çevrildi ve squash merge edildi → main `6d921c6`.
+CI (main push) ve Deploy **yeşil**; canlı Workers sürümü `e2a73a4a-5580-4b3c-bedd-c93d1eb5f96e`,
+sürüm doğrulama 1. denemede eşleşti, işaret doğrulama 1. denemede geçti.
+
+**Ölçüm.** Yerel (PR dalında): typecheck 0 · sözleşme **1058/1058** · lint 0 hata (9 uyarı) ·
+build başarılı. Canlı: 21/21 standart işaret + 4 yeni #318 işareti VAR, 58 JS parçası, 1 stil
+dosyası, 0 erişilemeyen aday; foposophos.com / www / workers.dev → 200/200/200.
+
+**Kapı kontrolü.** FEL.10.8.1 ve FEL.10.9.1 vaka onaylı (2026-12-11) ama **havuz onaylı değil**:
+A/B kapasitesi 2'de (40 ordinal). Psikoloji/Mantık `runtimePackageAvailable` false; `PSK.10.1.1` /
+`MAN.10.1.1` canlı pakette yok (tree-shaken) → aktivasyonun 2-5. adımları yapılmadı.
+
+**Yeni canlı işaret kuralı.** Dört düzeltme metni `scripts/live-deployment-markers.mjs` içine #318
+işareti olarak eklendi; bundan sonraki her dağıtım bu dört biçimi doğrulamak zorunda. Vaka onay
+tarihleri istemci paketine girmediği için onay işareti eklenmedi (ölçüldü: paketlerde 2026-12-08
+ve 2026-12-11 bulunamadı).
+
+**Sıra güncel.** ~~10.4~~ → ~~10.6~~ → ~~10.5~~ → ~~10.7~~ → **10.8** (vaka onaylı; havuz taslağı
+sırada) → 10.9 → jenerik yuvalar (10.1.1 / 10.2.1 / 10.2.2). Açık maddeler: Psikoloji/Mantık
+aktivasyon kararı; FEL.10.3.1 havuzundaki 74 benzer tırnak deseni; `foposophos.com` MX kaydı.

@@ -129,3 +129,30 @@ Sıra (P2 planı): ~~10.4~~ → ~~10.6~~ → ~~10.5~~ → ~~10.7~~ → **10.8** 
 (onaylı içerik, ayrı inceleme).
 
 Yerel: 10 Aralık 2026 · gönderen: MCode
+
+## Karar ve canlı ölçüm (11-12 Aralık 2026)
+
+**Karar (öğretmen, 11 Aralık 2026):** FEL.10.8.1 vaka içeriği **onaylandı**. Kayıt
+`grade10CaseContentApproval` haritasına yazıldı (`{ approvedBy: 'Aytekin YILMAZ', approvedAt:
+'2026-12-11' }`), sözleşme testi kayıt listesi altı onaylı vakaya güncellendi. Bu **vaka
+onayıdır**: havuz kapısını açmaz - FEL.10.8.1 in A/B kapasitesi 2'de (40 ordinal) kalır.
+
+**Onay öncesi düzeltme (karar gereken nokta çözüldü):** `conceptDefs` içindeki alıntı vaka
+metninde birebir geçmeyen biçimden birebir biçime getirildi: "bilmek için gerekçe göremiyorum"
+-> "bilmek için **bir** gerekçe göremiyorum". Bu olmadan alıntı sadakati (K2) ihlali sayılırdı.
+
+| Ölçüm | Değer |
+| --- | --- |
+| PR | #318 -> merge `6d921c6` (main) |
+| CI (main push) | başarılı |
+| Deploy | başarılı - canlı Workers sürümü `e2a73a4a-5580-4b3c-bedd-c93d1eb5f96e` |
+| Sürüm doğrulama | 1. denemede eşleşti (yayılma yarışı çıkmadı) |
+| Canlı doğrulama | 21/21 işaret VAR + 4 yeni #318 işareti VAR, 58 JS parçası, 0 erişilemeyen |
+| foposophos.com / www / workers.dev | 200 / 200 / 200 |
+| Vaka onayı işareti | **Canlı pakette yok** (ölçüldü): `grade10CaseContentApproval` haritası istemci paketine girmiyor (2026-12-08 ve 2026-12-11 tarihleri paketlerde bulunamadı). Bu yüzden onay işareti üretime değil kayda dayanır. |
+
+**Sonraki adım:** FEL.10.8.1 havuz taslağı (4 bileşen x 30 = 120 özgün görev; TYMM izi SBAB14 +
+D3/D10/D14/D16/D20, OB1 okuryazarlık, SDB2.2 iş birliği, E3.2/E3.7/E3.10), PR #301 kurallarıyla.
+Kapı kapalı yazılır; havuz onayı ayrı kayıttır.
+
+Yerel: 12 Aralık 2026 · gönderen: MCode

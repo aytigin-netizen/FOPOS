@@ -41,6 +41,14 @@ export const MARKERS = [
   { pr: "#290", text: ".studio-workflow li.complete", target: "css" },
   { pr: "#290", text: ".thought-unverified-label", target: "css" },
   { pr: "#291", text: ".today-header>.today-header-art+div", target: "css" },
+
+  // --- 12 Aralık: PR #318 onay öncesi alıntı-kapsam düzeltmeleri ---
+  // Her işaret, onay öncesi öğretmen kararıyla değiştirilen metnin canlı pakette
+  // YENİ biçimde bulunduğunu gösterir; eski biçim canlıda kalmamalıdır.
+  { pr: "#318", text: "bilmek için bir gerekçe göremiyorum", target: "js" },
+  { pr: "#318", text: "gözlem sınama işi göremez demek aynı şey değildir", target: "js" },
+  { pr: "#318", text: "bilimi bilim topluluğunun kabul ettiği bilgi sayan bir tanım da sonucu önceden kurar", target: "js" },
+  { pr: "#318", text: "bilim, bilimsel yöntem, gözlem, hipotez, kuram ve paradigmadır", target: "js" },
 ];
 
 // Öğretmen onay kaydı: tek parçada hem ad hem tarih aranır (kapasite 2→8 onayı).
