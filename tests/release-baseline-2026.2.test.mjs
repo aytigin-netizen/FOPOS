@@ -23,7 +23,7 @@ test("2026.2 sürüm temeli kabul kimliklerini sabit tutar", () => {
   assert.equal(baseline.acceptedMainCommit, "22e2e22ceea43c9ffe38b646c883e23291fb81a2");
   assert.equal(baseline.acceptedLiveVersion, "fbf96666-1ad8-4d13-959e-b49e4d5954c8");
   assert.equal(baseline.tests.targetedIntegratedBaseline, 60);
-  assert.equal(baseline.tests.contractBaseline, 1071);
+  assert.equal(baseline.tests.contractBaseline, 1083);
 });
 
 test("sürüm temeli kanonik runtime ile 15 ünite, 22 çıktı ve 68 hafta eşleşir", () => {

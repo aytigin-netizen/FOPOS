@@ -93,9 +93,13 @@ kullanılmıyor.
 
 PDF ler kayıtlı, paket yok. AGENTS.md kapısı: modüller doğrulanmadan etkinleştirilmez.
 
-### 8 — foposophos.com MX kaydı yok
+### 8 — foposophos.com MX kaydı yok (bulgu; artık öneri olarak sunulmuyor)
 
 Posta teslim edilemez (DoH ile ölçülmüş). Alan adı ve Workers dağıtımı sağlam; yalnız e-posta eksik.
+
+**Karar (12 Aralık 2026, öğretmen):** MX kaydı bir daha öneri olarak sunulmayacak ve açık
+maddeler listesinde tutulmayacak. Alan adına bağlı posta kullanılacaksa gerektiği gün panelden
+eklenir; site, oturum açma ve dağıtım zinciri bu kaydın yokluğundan etkilenmez.
 
 ### 9 — Onaylı havuzlarda 34 görev öğrencinin kitapçığında olmayan malzemeye atıf yapıyordu (düzeltildi)
 
@@ -210,7 +214,7 @@ ve 2026-12-11 bulunamadı).
 
 **Sıra güncel.** ~~10.4~~ → ~~10.6~~ → ~~10.5~~ → ~~10.7~~ → **10.8** (vaka onaylı; havuz taslağı
 sırada) → 10.9 → jenerik yuvalar (10.1.1 / 10.2.1 / 10.2.2). Açık maddeler: Psikoloji/Mantık
-aktivasyon kararı; FEL.10.3.1 havuzundaki 74 benzer tırnak deseni; `foposophos.com` MX kaydı.
+aktivasyon kararı; FEL.10.3.1 havuzundaki 74 benzer tırnak deseni.
 
 ## 12 Aralık 2026 — FEL.10.8.1 havuz onayı ve canlı ölçüm
 
@@ -234,4 +238,4 @@ erişilemeyen; foposophos.com / www / workers.dev → 200/200/200. Doğrudan kan
 
 **Sıra güncel.** ~~10.4~~ → ~~10.6~~ → ~~10.5~~ → ~~10.7~~ → ~~10.8~~ → **10.9** → jenerik
 yuvalar (10.1.1 / 10.2.1 / 10.2.2). Açık maddeler: Psikoloji/Mantık aktivasyon kararı; FEL.10.3.1
-havuzundaki 74 benzer tırnak deseni; `foposophos.com` MX kaydı.
+havuzundaki 74 benzer tırnak deseni.

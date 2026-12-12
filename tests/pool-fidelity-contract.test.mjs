@@ -8,12 +8,14 @@ import { grade10Unit51Pool } from '../app/modules/exam-builder/philosophy-grade1
 import { grade10Unit61Pool } from '../app/modules/exam-builder/philosophy-grade10-unit6-pool-2026.ts';
 import { grade10Unit71Pool } from '../app/modules/exam-builder/philosophy-grade10-unit7-pool-2026.ts';
 import { grade10Unit81Pool } from '../app/modules/exam-builder/philosophy-grade10-unit8-pool-2026.ts';
+import { grade10Unit91Pool } from '../app/modules/exam-builder/philosophy-grade10-unit9-pool-2026.ts';
 import { case1031 } from '../app/modules/exam-builder/philosophy-cases-10-3.ts';
 import { case1041 } from '../app/modules/exam-builder/philosophy-cases-10-4.ts';
 import { case1051 } from '../app/modules/exam-builder/philosophy-cases-10-5.ts';
 import { case1061 } from '../app/modules/exam-builder/philosophy-cases-10-6.ts';
 import { case1071 } from '../app/modules/exam-builder/philosophy-cases-10-7.ts';
 import { case1081 } from '../app/modules/exam-builder/philosophy-cases-10-8.ts';
+import { case1091 } from '../app/modules/exam-builder/philosophy-cases-10-9.ts';
 
 // Görev havuzu sadakat sözleşmesi (10. sınıf, onaylı havuzlar).
 //
@@ -85,6 +87,7 @@ const POOLS = [
   { code: 'FEL.10.6.1', label: '10.6.1', pool: grade10Unit61Pool, passage: case1061.context, overrides: overridesOf('philosophy-cases-10-6.ts') },
   { code: 'FEL.10.7.1', label: '10.7.1', pool: grade10Unit71Pool, passage: case1071.context, overrides: overridesOf('philosophy-cases-10-7.ts') },
   { code: 'FEL.10.8.1', label: '10.8.1', pool: grade10Unit81Pool, passage: case1081.context, overrides: overridesOf('philosophy-cases-10-8.ts') },
+  { code: 'FEL.10.9.1', label: '10.9.1', pool: grade10Unit91Pool, passage: case1091.context, overrides: overridesOf('philosophy-cases-10-9.ts') },
 ];
 
 const tasksOf = (pool) => pool.flat();

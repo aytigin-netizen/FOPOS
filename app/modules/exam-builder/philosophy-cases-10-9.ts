@@ -1,4 +1,5 @@
 import type { PhilosophyCase } from './philosophy-exam-case.ts';
+import { grade10Unit91Pool } from './philosophy-grade10-unit9-pool-2026.ts';
 
 // FEL.10.9.1 — Bilim felsefesi. Özgün vaka: bir iddianın bilimsel sayılmasının ölçütü (sınanabilirlik, gözlemin kuram yüklülüğü,
 // ortak çerçeve) ve gözlem ile kuram arasındaki ilişki. Üç ses de bir yük taşır ve üç geçiş farklı türdendir:
@@ -14,6 +15,9 @@ const hiddenPremise = 'Gizli öncül: Gözlem, iddiayı kuramdan bağımsız ola
 const opposing = 'Lale’nin görüşü (gözlemin kuram yüklü olduğunu söyleyen görüş): Gözlem kuramdan bağımsız değildir; bu yüzden gözlemle sınama tek başına bilimselliği belirleyemez. Gerekçesi: neyin ölçüleceğini ve nasıl ölçüleceğini bir kuramın belirlemesi; ancak kuram yüklü bir gözlemin yine de iddiayı sınayamayacağı bundan kendiliğinden çıkmaz ve ölçütün ne olacağı ayrıca gösterilmelidir. Kerem’in görüşü ise gerekçesini iddianın sınanabilir olmasından alır; ikisinin dayandığı varsayımlar farklıdır.';
 
 export const case1091: PhilosophyCase = {
+  // Görev havuzu: 12 Aralık 2026 öğretmen onayıyla üretime açıldı (kapasite 2 → 8).
+  // Kayıt: grade10PoolContentApproval; kapı: tests/philosophy-grade10-unit9-pool.test.mjs.
+  pool: grade10Unit91Pool,
   context: 'Okul bilim şenliğinde bir stant, “dolunayda ekilen tohum daha hızlı büyür” diyor. Jüri üyesi üç öğrenci bu iddianın bilimsel sayılıp sayılmayacağını tartışıyor. Kerem der ki: “Gözlemle sınanabilen bir iddia bilimseldir; sınanamayan bilimsel değildir.” Lale karşılık verir: “Gözlem kuramdan bağımsız değildir; neyi nasıl ölçeceğimizi bir kuram belirler. Bu yüzden gözlemle sınama, bir iddianın bilimsel olup olmadığını tek başına belirleyemez.” Üçüncü öğrenci Mert ekler: “Bilimsel olup olmadığını bilim insanlarının ortak çerçevesi belirler; çerçevenin dışında kalan bir soruya bilimsel ya da değil demek anlamsızdır.” Öğretmen, bilimin ne olduğu ile bilimi oluşturan unsurların (gözlem, hipotez, kuram) ayrı felsefi problemler olduğunu belirtir.',
   concepts: 'bilim, gözlem, kuram, paradigma',
   roles: ['concept', 'problem', 'evaluate', 'inspect'],
