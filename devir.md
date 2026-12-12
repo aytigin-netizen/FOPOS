@@ -1,6 +1,6 @@
 # FOPOS — Güncel Devir Kaydı
 
-## 13 Aralık 2026 — 3. adım kalite denetimi ve 4. adım hazırlığı (gönderen: MCode)
+## 12 Aralık 2026 — 3. adım kalite denetimi ve 4. adım hazırlığı (gönderen: MCode)
 
 Denetim: 301 sınav alanında 0 tırnak, 495 cümlenin 0'ı tekrarlı, 919 alanda kalıntı yok;
 ders içi 618 alanda 16 tırnak (hepsi inquiry kavram tırnağı) ve 12 tutarlılık tekrarı.
@@ -11,7 +11,7 @@ dosya; liste karar belgesi §10'da). 4. adımda değişecek üç yer: manifest `
 bayrakları, iki alan adaptörü (`pedagogicalMapping`, `productActivation`) ve onay kaydı.
 Ders içi tarafta `buildWeeklyProductVisibility` dalı açılmalı.
 
-## 13 Aralık 2026 — Psikoloji/Mantık 3. adım canlıda, kapı kapalı (gönderen: MCode)
+## 12 Aralık 2026 — Psikoloji/Mantık 3. adım canlıda, kapı kapalı (gönderen: MCode)
 
 PR #327 → main `ba8eda62`; CI ve Deploy yeşil. Canlı Workers sürümü `cdcf6e1c-51ad-41dd-b2a0-ee9416337f58`.
 Canlı doğrulama: 21 standart + 4 × #318 + 4 onay + 2 × #325 + 5 × #327 işaret hepsi VAR; 59 JS,
@@ -26,7 +26,7 @@ Sürüm temeli: `ba8eda62` / `cdcf6e1c` / contractBaseline 1096.
 Sıra: 3b. içerik onayı (öğretmen kararı) → 4. adım bayrak açma → 5. adım canlı ölçüm →
 FEL.10.3.1'deki 74 benzer tırnak deseni.
 
-## 13 Aralık 2026 — Psikoloji/Mantık 3. adım: üretim içeriği adaptörü (kapı kapalı) (gönderen: MCode)
+## 12 Aralık 2026 — Psikoloji/Mantık 3. adım: üretim içeriği adaptörü (kapı kapalı) (gönderen: MCode)
 
 **Ne yazıldı.** Ortak sınav motoru `production-exam-content-2026.ts`; Psikoloji içeriği
 (13 çıktı / 38 bileşen) ve Mantık içeriği (17 çıktı / 53 bileşen); ders içi akış motoru
@@ -43,7 +43,7 @@ FEL.10.3.1'deki 74 benzer tırnak deseni.
 
 **Sıra.** 3b. içerik onayı (öğretmen kararı) → 4. adım bayrak açma → 5. adım canlı ölçüm →
 FEL.10.3.1'deki 74 benzer tırnak deseni. İnceleme paketi:
-`docs/quality/psychology-logic-production-content-review-20261213.md`.
+`docs/quality/psychology-logic-production-content-review-20261212.md`.
 
 ## 12 Aralık 2026 — Psikoloji/Mantık 2. adım canlıda, kapı kapalı (gönderen: MCode)
 

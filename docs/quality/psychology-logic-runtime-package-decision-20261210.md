@@ -229,7 +229,7 @@ durum kodun içinden okunur; ürün yüzeyi açılmamıştır.
 
 Sürüm temeli: acceptedMainCommit → `b343776`, acceptedLiveVersion → `749c51b0` (contractBaseline 1088).
 
-## 9. 13 Aralık 2026 güncellemesi — 3. adım yapıldı: üretim içeriği adaptörü (kapı kapalı)
+## 9. 12 Aralık 2026 güncellemesi — 3. adım yapıldı: üretim içeriği adaptörü (kapı kapalı)
 
 Kullanıcı kararı: içerik **sosyoloji motoru biçiminde** olsun (felsefe vaka+havuz modeli
 değil): çıktı başına bağlam + bileşen başına beklenen yanıt + düzey şablonları.
@@ -263,12 +263,12 @@ döner. Ders içi tarafta `phaseCatalogForDataset` aynı kapıya bağlandı: kap
 bugünkü `CurriculumFeatureUnavailableError` hatası aynen atılır. Onay defteri boş olduğu için
 kapı 4. adımda açılsa bile bu metinler üretime girmez.
 
-**Ölçüm (yerel, 13 Aralık 2026):** tip denetimi 0 hata · sözleşme **1096/1096**
+**Ölçüm (yerel, 12 Aralık 2026):** tip denetimi 0 hata · sözleşme **1096/1096**
 (contractBaseline 1088 → 1096) · lint 0 hata (9 uyarı) · derleme başarılı · ilk uygulama JS
 gzip 214.457 → **232.741** bayt (bütçe 307.823; ders içi metin ilk pakete, sınav metni
 ertelenmiş ExamBuilder parçasına girdi) · **9 mutasyonun 9'u** sözleşmeleri kırdı.
 
-**Öğretmen incelemesi:** `docs/quality/psychology-logic-production-content-review-20261213.md`
+**Öğretmen incelemesi:** `docs/quality/psychology-logic-production-content-review-20261212.md`
 — 30 çıktının tamamı için öğrenciye gösterilen durum cümlesi, bağlamın kurumu ve TYMM izi.
 
 **Kalan adımlar:** 3b. içerik onayı (öğretmen kararı) → 4. adım bayrak açma + kilit testlerini
