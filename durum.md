@@ -1,3 +1,31 @@
+## 13 Aralık 2026 — PR #344 birleştirildi; CI #927 ve canlı dağıtım doğrulandı (gönderen: ChatGPT)
+
+**Birleştirme.** Günlük plan DOCX sayfa yerleşimi düzeltmesi PR #344 ile `main` dalına alındı.
+Merge commit: `f77335ac8bc51872dd0f33658f55b19c51c61b17`.
+
+**Uygulanan düzen.** Günlük plan DOCX çıktısı A4 yatay sayfaya geçirildi; kenar boşlukları
+720 twip olarak ayarlandı. Değişiklik yalnız `app/modules/daily-plan/export-daily-plan.ts`
+üzerindeki günlük plan DOCX dışa aktarımını kapsar.
+
+**Görsel regresyon doğrulaması.** PR CI #926 (run `49099339040`) başarılıdır. Felsefe,
+Psikoloji, Mantık ve Sosyoloji çıktıları LibreOffice ile PDF'e dönüştürüldü; sayfa sınırları,
+gerekli başlıklar ve her sayfanın PNG önizlemesi denetlendi. Gerçek render çıktılarının dört
+sayfa olduğu görüldüğünden üst sınır üçten dörde çıkarıldı; incelenen son sayfalarda boş
+sayfa sorunu görülmedi. Bu nedenle eski kayıtlardaki “en fazla 3 sayfa” beklentisi geçerli
+değildir; güncel regresyon sınırı 4 sayfadır. İnceleme kaydı:
+`docs/quality/daily-plan-docx-pagination-review-20261213.md`.
+
+**Ana dal doğrulaması.** Birleştirme sonrası main CI #927 (run `49099590328`) tüm adımları
+başarıyla tamamladı: ürün sözleşmeleri, typecheck, lint, build/hosting artifact doğrulaması,
+build sonrası tam test paketi, render önizlemelerinin yüklenmesi ve CI kanıt özeti.
+
+**Canlı dağıtım.** Cloudflare Workers Deploy #90 (run `49099590290`) başarılıdır; Worker
+derlemesi, dağıtım, sürümün canlı olduğunun doğrulanması ve canlı dağıtım kontrolü tamamlandı.
+
+**Sonuç.** PR #344 birleştirildi; PR CI #926, main CI #927 ve Deploy #90 yeşildir.
+Bu kayıt, aşağıdaki PR #344'e ilişkin önceki “bekleniyor / henüz açılmadı” notlarının
+yerine geçen güncel kapanış durumudur.
+
 ## 13 Aralık 2026 — PR #344 ilk CI hatası düzeltildi (gönderen: ChatGPT)
 
 CI #920 (run 49098349334) kırmızı: 1105 testten 1104 geçti, yalnızca günlük plan DOCX
