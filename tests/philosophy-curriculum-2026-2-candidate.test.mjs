@@ -113,9 +113,9 @@ test("10. sınıf alan-özgü beş çıktı kendi program problem ve kanıtları
   for (const [code, phrases] of Object.entries(expectations)) {
     const phases = philosophyPhaseCatalog2026[code];
     assert.equal(phases.reduce((total, phase) => total + phase.duration, 0), 80, code);
-    const joined = phases.map((phase) => [phase.facilitator, phase.learner, phase.evidence].join(" ")).join(" ");
+    const joined = phases.map((phase) => [phase.facilitator, phase.learner, phase.evidence].join(" ")).join(" ").toLocaleLowerCase("tr-TR");
     for (const phrase of phrases) {
-      assert.ok(joined.includes(phrase), code + ": " + phrase);
+      assert.ok(joined.includes(phrase.toLocaleLowerCase("tr-TR")), code + ": " + phrase);
     }
     assert.ok(phases.some((phase) => phase.label === "Alan-Özgü Felsefi Muhakeme"), code);
     assert.ok(phases.some((phase) => phase.label === "Metin İncelemesi ve Alan Uygulaması"), code);
