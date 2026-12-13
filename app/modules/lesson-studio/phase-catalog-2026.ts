@@ -95,9 +95,23 @@ function makeDomainPhases(flow: DomainFlow): PhaseDefinition[] {
 
 function makeThoughtPhases(flow: DomainFlow): PhaseDefinition[] {
   const phases = makeDomainPhases(flow);
+  // 80 dakikalık akışta yazma çıktısı taslakta bırakılmaz:
+  // çözümleme ve görüş geliştirme korunurken tam metin üretimi ile revizyona süre ayrılır.
+  phases[1] = {
+    ...phases[1],
+    duration: 5,
+  };
+  phases[2] = {
+    ...phases[2],
+    duration: 10,
+  };
+  phases[3] = {
+    ...phases[3],
+    duration: 12,
+  };
   phases[4] = {
     label: "Argüman Çözümleme",
-    duration: 17,
+    duration: 14,
     facilitator: `${flow.textFocus} odağındaki karşıt argümanları iddia, gerekçe, varsayım ve sonuç bakımından çözümler.`,
     learner: "Argümanları çözümler, güçlü ve zayıf yönlerini karşılaştırır ve kendi konumunun dayanaklarını seçer.",
     evidence: "Karşılaştırmalı argüman çözümlemesi",
@@ -111,17 +125,17 @@ function makeThoughtPhases(flow: DomainFlow): PhaseDefinition[] {
   };
   phases[6] = {
     label: "Felsefi Metin Yazma",
-    duration: 8,
-    facilitator: "Açık tez, tutarlı gerekçe, kavramsal doğruluk ve karşı görüş ölçütlerini içeren yazma kontrol listesini uygular.",
-    learner: "Görüş ve argümanını kısa, tutarlı ve kavramsal olarak doğru bir felsefi metne dönüştürür.",
-    evidence: "Felsefi metin taslağı",
+    duration: 16,
+    facilitator: "Açık tez, kavramsal doğruluk, tutarlı gerekçe ve karşı görüş ölçütlerini içeren yazma çerçevesiyle öğrencinin kısa felsefi metnini tamamlamasını sağlar; sınıfta tamamlanamayan metin için aynı ölçütlerle ders sonrası tamamlama ve teslim yönergesi verir.",
+    learner: "Görüş ve argümanını giriş, gerekçelendirme ve sonuç bütünlüğü taşıyan tamamlanmış kısa bir felsefi metne dönüştürür.",
+    evidence: "Tamamlanmış kısa felsefi metin",
   };
   phases[7] = {
     label: "Akran Dönütü ve Yansıtma",
     duration: 5,
-    facilitator: "Öğrencilerin metinlerini kanıta dayalı, saygılı ve geliştirici dönütle incelemesini sağlar.",
-    learner: "Akran dönütünü değerlendirir ve metninde yapacağı bir gerekçe ya da kavram düzeltmesini açıklar.",
-    evidence: "Akran dönütü ve revizyon kararı",
+    facilitator: "Öğrencilerin metinlerini tez açıklığı, gerekçe tutarlılığı ve kavramsal doğruluk ölçütleriyle kanıta dayalı incelemesini; en az bir düzeltmeyi metne işlemesini sağlar.",
+    learner: "Akran dönütünü değerlendirir, metninde en az bir gerekçe veya kavram düzeltmesi yapar ve revizyonunu kısaca açıklar.",
+    evidence: "Revize edilmiş felsefi metin ve revizyon notu",
   };
   phases[8] = {
     label: "Kapanış",
