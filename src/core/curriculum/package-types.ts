@@ -36,7 +36,7 @@ export type CurriculumApplicabilityRule = {
 export type CurriculumManifest = {
   schemaVersion: "1.0.0";
   datasetVersion: string;
-  lifecycle: "ACTIVE" | "ARCHIVED";
+  lifecycle: "ACTIVE" | "ARCHIVED" | "CANDIDATE";
   discipline: Discipline;
   defaultGrade: number;
   source: {
