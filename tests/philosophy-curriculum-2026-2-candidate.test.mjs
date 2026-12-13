@@ -101,6 +101,31 @@ test("altı felsefi yazma çıktısı tamamlanmış metin ve revizyon kanıtı �
   }
 });
 
+
+test("10. sınıf alan-özgü beş çıktı kendi program problem ve kanıtlarını taşır", () => {
+  const expectations = {
+    "FEL.10.5.1": ["evrensel ahlak yasası", "Gyges'in Yüzüğü", "Ahlaki ikilem çözümlemesi"],
+    "FEL.10.6.1": ["taklit, yaratım ve oyun", "estetik yargı", "Eser incelemesi"],
+    "FEL.10.7.1": ["devletin ortaya çıkışını", "meşruiyet", "adil toplum ilkeleri"],
+    "FEL.10.8.1": ["teoloji", "teleolojik, kozmolojik, ontolojik ve kötülük", "Din felsefesi argüman haritası"],
+    "FEL.10.9.1": ["bilim olan ve olmayan", "Carnap, Popper ve Kuhn", "yöntem akış diyagramı"],
+  };
+  for (const [code, phrases] of Object.entries(expectations)) {
+    const phases = philosophyPhaseCatalog2026[code];
+    assert.equal(phases.reduce((total, phase) => total + phase.duration, 0), 80, code);
+    const joined = phases.map((phase) => [phase.facilitator, phase.learner, phase.evidence].join(" ")).join(" ");
+    for (const phrase of phrases) {
+      assert.ok(joined.includes(phrase), code + ": " + phrase);
+    }
+    assert.ok(phases.some((phase) => phase.label === "Alan-Özgü Felsefi Muhakeme"), code);
+    assert.ok(phases.some((phase) => phase.label === "Metin İncelemesi ve Alan Uygulaması"), code);
+  }
+  const evidence = Object.keys(expectations).map((code) =>
+    philosophyPhaseCatalog2026[code].map((phase) => phase.evidence).join(" "),
+  );
+  assert.equal(new Set(evidence).size, 5, "Beş alanın öğrenme kanıtları birbirinden ayrışmalıdır.");
+});
+
 test("2026.2 paketi kayıtlıdır ancak doğrulama ve aktivasyon kapısı kapalıdır", () => {
   assert.ok(registeredRuntimePackageKeys().includes("philosophy@2026.2"));
   assert.equal(runtimePackageActivated("philosophy", "2026.2"), false);
