@@ -32,7 +32,7 @@ test("varlık felsefesi çıktısının dört süreç bileşeni birbirinden fark
     { step: "ç", description: "Varlık felsefesiyle ilgili metinlerde yer alan kavram, problem ve argümanları inceler." },
   ]);
 
-  assert.match(result[0].tool, /Kavram kontrolü/u);
+  assert.match(result[0].tool, /Kavram kontrol kartı/u);
   assert.match(result[1].tool, /problem haritası/u);
   assert.match(result[2].tool, /Argüman çözümleme/u);
   assert.match(result[3].tool, /metin inceleme formu/u);
