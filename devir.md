@@ -519,3 +519,12 @@ aktivasyonu.
 
 Açık maddeler: Psikoloji/Mantık aktivasyon kararı (2-5. adımlar; bayrak kapalı kalır); FEL.10.3.1
 havuzundaki 74 benzer tırnak deseni (onaylı içerik — ayrı öğretmen incelemesi).
+## 13 Aralık 2026 — 2026.2 aday runtime (gönderen: ChatGPT)
+
+PR #346 / `feat/tymm-2026-2-philosophy-runtime`: 2026.2 katalog ayrı `CANDIDATE` lifecycle
+ile paketlendi; doğrulama `UNVERIFIED`. Loader ve registry'ye kayıtlı, aktivasyon tablosunda
+`philosophy@2026.2=disabled`. Varsayılan müfredat 2026.1 olarak kaldı. Runtime adapter ve
+faz kataloğu rotası yalnızca kapı açılırsa erişilebilir. 15 ünite, 22 çıktı, öğrenme yaşantıları,
+farklılaştırma ve uygulama metinleri pakete taşındı. Resmî kaynak registry'ye eklenmedi; PDF
+SHA-256 uyuşmazlığı çözülmeden etkinleştirme yok. Yeni testler eklendi; CI henüz doğrulanmadı.
+PR açık, merge/deploy yok.
