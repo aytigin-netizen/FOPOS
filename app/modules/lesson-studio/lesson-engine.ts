@@ -6,9 +6,9 @@ import {type PhaseDefinition} from "./phase-catalog.ts";
 import { phaseCatalogForDataset } from "./phase-catalog-runtime.ts";
 import {selectPhaseSequence} from "./phase-selector.ts";
 import {getUnitWeekFocus, specializePhasesForWeek} from "./weekly-content-2026.ts";
-import {getSociologyUnitWeekFocus} from "./sociology-weekly-content-2026.ts";
-import { getPsychologyUnitWeekFocus } from "./psychology-weekly-content-2026.ts";
-import { getLogicUnitWeekFocus } from "./logic-weekly-content-2026.ts";
+import {getSociologyUnitWeekFocus, getSociologyWeeklyContent} from "./sociology-weekly-content-2026.ts";
+import { getPsychologyUnitWeekFocus, getPsychologyWeeklyContent } from "./psychology-weekly-content-2026.ts";
+import { getLogicUnitWeekFocus, getLogicWeeklyContent } from "./logic-weekly-content-2026.ts";
 import {getLessonStudioWeekCountByProgramRule} from "./lesson-studio-week-count.ts";
 import { buildWeeklyProductVisibility, type WeeklyProductVisibility } from "./product-visibility-2026.ts";
 import { buildProcessAlignedAssessment, type FormativeAssessmentStep } from "./formative-assessment-2026.ts";
@@ -113,6 +113,89 @@ inquiry} Soruyu ${weekFocus.toLocaleLowerCase("tr-TR")} odağında sınırlar.`,
   ];
 }
 
+function specializeProgramWeeklyPhases(
+  subjectCode: string,
+  outcomeCode: string,
+  week: number,
+  phases: readonly PhaseDefinition[],
+): PhaseDefinition[] {
+  const weeklyContent =
+    subjectCode === "sociology"
+      ? getSociologyWeeklyContent(outcomeCode, week)
+      : subjectCode === "psychology"
+        ? getPsychologyWeeklyContent(outcomeCode, week)
+        : subjectCode === "logic"
+          ? getLogicWeeklyContent(outcomeCode, week)
+          : null;
+
+  if (!weeklyContent) {
+    throw new Error(
+      `${subjectCode} / ${outcomeCode} / ${week}. hafta için çıktı ile eşleşen doğrulanmış haftalık içerik kaydı bulunamadı.`,
+    );
+  }
+
+  if (phases.length !== 9) {
+    throw new Error(`${outcomeCode} için dokuz aşamalı ders akışı bekleniyordu.`);
+  }
+
+  const updated = structuredClone(phases) as PhaseDefinition[];
+  updated[0] = {
+    ...updated[0],
+    facilitator: `“${weeklyContent.title}” odağını önceki öğrenme kanıtları ve ön bilgilerle ilişkilendirir.`,
+    learner: "Ön bilgisini, ilk varsayımını ve haftanın odağına ilişkin merak sorusunu kaydeder.",
+    evidence: `${weeklyContent.title} başlangıç ve ön bilgi kaydı`,
+  };
+  updated[1] = {
+    ...updated[1],
+    facilitator: `“${weeklyContent.inquiry}” sorusunu gündelik veya alanla ilgili iki karşıt örnekle görünür kılar.`,
+    learner: "Örneklerdeki ortak problemi belirler ve araştırılabilir bir soru oluşturur.",
+    evidence: `${weeklyContent.title} problem fark etme notu`,
+  };
+  updated[2] = {
+    ...updated[2],
+    facilitator: `${weeklyContent.inquiry} Soruyu haftanın kavramları ve bağlamıyla sınırlar.`,
+    learner: "Sorunun varsayımlarını, olası yanıtlarını ve dayanaklarını çözümler.",
+    evidence: `${weeklyContent.title} sorgulama zinciri`,
+  };
+  updated[3] = {
+    ...updated[3],
+    facilitator: `${weeklyContent.concepts} kavramlarını tanım, örnek, karşı örnek ve ilişkileriyle yapılandırır.`,
+    learner: "Kavramlar arasındaki ayrım ve ilişkileri şema veya karşılaştırma tablosuyla gösterir.",
+    evidence: `${weeklyContent.title} kavram ve ilişki şeması`,
+  };
+  updated[4] = {
+    ...updated[4],
+    facilitator: `“${weeklyContent.discussion}” sorusu etrafında gerekçe, itiraz ve karşılaştırmayı yönetir.`,
+    learner: "Görüşünü gerekçelendirir; karşı görüşü adil biçimde yeniden kurup değerlendirir.",
+    evidence: `${weeklyContent.title} görüş ve gerekçe kaydı`,
+  };
+  updated[5] = {
+    ...updated[5],
+    facilitator: "Haftanın uygulamasını açık görev, kaynak ve ürün ölçütleriyle sunar.",
+    learner: weeklyContent.application,
+    evidence: weeklyContent.evidence,
+  };
+  updated[6] = {
+    ...updated[6],
+    facilitator: "Öğrenme çıktısının süreç bileşenlerine bağlı kısa kanıtları toplar ve anlık dönüt verir.",
+    learner: "Haftanın kavram, problem veya uygulama görevine ilişkin yanıtını kanıtla destekleyerek geliştirir.",
+    evidence: `${weeklyContent.title} biçimlendirici değerlendirme kanıtı`,
+  };
+  updated[7] = {
+    ...updated[7],
+    facilitator: "Başlangıç düşüncesiyle son yanıtı karşılaştırır; kanıta dayalı öz değerlendirme yaptırır.",
+    learner: "Öğrenme sürecindeki değişimi, bir kanıt ve bir sonraki öğrenme ihtiyacıyla açıklar.",
+    evidence: `${weeklyContent.title} öz değerlendirme ve sonraki adım`,
+  };
+  updated[8] = {
+    ...updated[8],
+    facilitator: "Haftanın temel kavram, problem ve kanıt ilişkisini kısa bir sentezle tamamlar.",
+    learner: "Bir sonuç cümlesi ve ileride araştırılabilecek yeni bir soru teslim eder.",
+    evidence: `${weeklyContent.title} sonuç ve çıkış sorusu`,
+  };
+  return updated;
+}
+
 export function makeResult(unit: Unit, outcome: OutcomeCode, profile: ProfileKey, week: number, datasetVersion: string): PlanResult {
   const lessonStudioWeekCount = getLessonStudioWeekCountByProgramRule(unit.hours, unit.subjectCode);
   if (!Number.isInteger(week) || week < 1 || week > lessonStudioWeekCount) {
@@ -123,7 +206,9 @@ export function makeResult(unit: Unit, outcome: OutcomeCode, profile: ProfileKey
   const profileInfo = profiles[profile];
   const phaseCatalog = phaseCatalogForDataset(unit.subjectCode, datasetVersion);
   const basePhases = selectPhaseSequence(phaseCatalog, outcome, () => makePhases(unit, week));
-  const selectedPhases = specializePhasesForWeek(outcome, week, basePhases);
+  const selectedPhases = unit.subjectCode === "philosophy"
+    ? specializePhasesForWeek(outcome, week, basePhases)
+    : specializeProgramWeeklyPhases(unit.subjectCode, outcome, week, basePhases);
   const pedagogicalRecord=createPedagogicalRecord({unit,outcomeCode:outcome,week,profile:profileInfo.label,datasetVersion});
   const product=deriveProduct(pedagogicalRecord,"lesson_design");
   const profileAdaptation =
