@@ -3,6 +3,7 @@ import type { CurriculumPackage, SchoolType } from "../../src/core/curriculum/pa
 import { type Grade, type Unit } from "./curriculum.ts";
 import { CurriculumFeatureUnavailableError } from "../core/curriculum-feature-unavailable.ts";
 import { philosophy2026RuntimeUnits } from "./philosophy-2026-runtime.ts";
+import { philosophyPhaseCatalog2026 } from "../modules/lesson-studio/phase-catalog-2026.ts";
 
 export type CurriculumContext = {
   subjectCode: string;
