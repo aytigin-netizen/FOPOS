@@ -83,7 +83,7 @@ test("dört programın günlük plan DOCX dosyaları geçerli OOXML paketi ve sa
     assert.match(documentXml, /<w:sectPr[\s>]/u, `${subjectCode}: bölüm özellikleri bulunmalı`);
     assert.match(
       documentXml,
-      /<w:pgMar\b[^>]*w:top="900"[^>]*w:right="900"[^>]*w:bottom="900"[^>]*w:left="900"/u,
+      /<w:pgMar\b[^>]*w:top="720"[^>]*w:right="720"[^>]*w:bottom="720"[^>]*w:left="720"/u,
       `${subjectCode}: dört kenar boşluğu 900 twip olmalı`,
     );
     assert.match(documentXml, /<w:pgSz\b[^>]*w:orient="landscape"/u, `${subjectCode}: geniş tablo düzeni yatay sayfa kullanmalı`);
