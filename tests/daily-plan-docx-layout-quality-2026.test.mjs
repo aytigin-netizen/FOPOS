@@ -106,11 +106,11 @@ test("günlük plan tabloları genişlik, hücre ve satır bölünmesi sözleşm
       assert.ok(rows.length > 0, `${subjectCode}: tablo ${tableIndex + 1} satır içermeli`);
 
       for (const [rowIndex, row] of rows.entries()) {
-        const cells = [...row.matchAll(/<w:tcW\\b([^>]*)\\/?\\s*>/gu)];
+        const cells = [...row.matchAll(/<w:tcW\b([^>]*)\/?\s*>/gu)];
         const widths = cells
           .map(([, attributes]) => ({
-            width: attributes.match(/\\bw:w="(\\d+)"/u)?.[1],
-            type: attributes.match(/\\bw:type="([^"]+)"/u)?.[1],
+            width: attributes.match(/\bw:w="(\d+)"/u)?.[1],
+            type: attributes.match(/\bw:type="([^"]+)"/u)?.[1],
           }))
           .filter((cell) => cell.type === "pct" && cell.width !== undefined)
           .map((cell) => Number(cell.width));
