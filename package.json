@@ -39,7 +39,8 @@
     "test:curriculum-2026-document-assessment": "node --experimental-strip-types --test tests/philosophy-curriculum-2026-document-assessment.test.mjs",
     "test:curriculum-2026-runtime": "node --experimental-strip-types --test tests/philosophy-curriculum-2026-runtime-activation.test.mjs",
     "test:curriculum-2026-quality": "node --experimental-strip-types --test tests/philosophy-curriculum-2026-quality-enrichment.test.mjs",
-    "test:all": "npm run build && node --experimental-strip-types --test tests/*.test.mjs"
+    "test:all": "npm run build && node --experimental-strip-types --test tests/*.test.mjs",
+    "test:daily-plan-docx-layout-quality": "node --experimental-strip-types --test tests/daily-plan-docx-layout-quality-2026.test.mjs"
   },
   "dependencies": {
     "docx": "^9.7.1",
