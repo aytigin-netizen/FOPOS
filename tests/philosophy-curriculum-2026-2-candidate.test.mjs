@@ -5,7 +5,7 @@ import { philosophy2026_2Package } from "../src/curriculum-packages/philosophy-2
 import { validateCurriculumPackage } from "../src/core/curriculum/validation.ts";
 import { loadPackage, registeredRuntimePackageKeys } from "../src/core/curriculum/package-loader.ts";
 import { runtimePackageActivated } from "../src/core/curriculum/runtime-activation.ts";
-import { getCurriculumContext } from "../app/data/curriculum-runtime.ts";
+import { adaptPhilosophy2026_2PackageToRuntimeUnits, getCurriculumContext } from "../app/data/curriculum-runtime.ts";
 import { phaseCatalogForDataset } from "../app/modules/lesson-studio/phase-catalog-runtime.ts";
 import { philosophyPhaseCatalog2026 } from "../app/modules/lesson-studio/phase-catalog-2026.ts";
 
@@ -45,6 +45,26 @@ test("2026.2 kaynak içeriği ünite düzeyindeki yaşantı, farklılaştırma v
     assert.ok(unit.differentiation?.support, unit.code);
     assert.ok(unit.differentiation?.enrichment, unit.code);
     assert.ok(unit.learningTeachingExperiences?.applications, unit.code);
+  }
+});
+
+test("2026.2 runtime adaptörü kaynak verisini 15 çalışma ünitesine dönüştürür", () => {
+  const runtimeUnits = adaptPhilosophy2026_2PackageToRuntimeUnits(philosophy2026_2Package);
+  assert.equal(runtimeUnits.length, 15);
+  assert.equal(runtimeUnits.flatMap((unit) => unit.outcomes).length, 22);
+  for (const unit of runtimeUnits) {
+    assert.equal(unit.subjectCode, "philosophy");
+    assert.ok(unit.keywords.length > 0, unit.code);
+    assert.ok(unit.contentFramework.length > 0, unit.code);
+    assert.ok(unit.competencyFramework.fieldSkills.length > 0, unit.code);
+    assert.ok(unit.learningTeachingExperiences.basicAssumptions, unit.code);
+    assert.ok(unit.learningTeachingExperiences.preAssessment, unit.code);
+    assert.ok(unit.learningTeachingExperiences.bridging, unit.code);
+    assert.ok(unit.differentiation.support, unit.code);
+    assert.ok(unit.differentiation.enrichment, unit.code);
+    assert.ok(unit.application, unit.code);
+    assert.ok(unit.methods.length > 0, unit.code);
+    assert.ok(unit.evidence, unit.code);
   }
 });
 
