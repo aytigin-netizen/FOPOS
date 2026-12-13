@@ -112,7 +112,7 @@ function packageUnitsToRuntime(curriculumPackage: CurriculumPackage): Unit[] {
 
 type RuntimeUnitAdapter = (curriculumPackage: CurriculumPackage) => Unit[];
 
-function philosophyCandidateUnitsFromPackage(curriculumPackage: CurriculumPackage): Unit[] {
+export function adaptPhilosophy2026_2PackageToRuntimeUnits(curriculumPackage: CurriculumPackage): Unit[] {
   const phasesByOutcome = new Map(
     Object.entries(philosophyPhaseCatalog2026),
   );
@@ -185,7 +185,7 @@ function philosophyCandidateUnitsFromPackage(curriculumPackage: CurriculumPackag
 
 function philosophyUnitsFromPackage(curriculumPackage: CurriculumPackage): Unit[] {
   if (curriculumPackage.manifest.datasetVersion === "2026.2") {
-    return philosophyCandidateUnitsFromPackage(curriculumPackage);
+    return adaptPhilosophy2026_2PackageToRuntimeUnits(curriculumPackage);
   }
   if (curriculumPackage.manifest.datasetVersion !== "2026.1") {
     throw new CurriculumFeatureUnavailableError(
