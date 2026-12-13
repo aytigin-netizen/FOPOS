@@ -75,8 +75,14 @@ test("soru ve problem odaklı çıktılar muhakeme, metin ve hayatla ilişkilend
   const inquiryCodes = ["FEL.11.1.1", "FEL.11.2.1", "FEL.11.3.1", "FEL.11.4.1", "FEL.11.5.1", "FEL.11.6.1"];
   for (const code of inquiryCodes) {
     const phases = philosophyPhaseCatalog2026[code];
-    assert.ok(phases.some((phase) => phase.label === "Felsefi Muhakeme"));
-    assert.ok(phases.some((phase) => phase.label === "Metin İncelemesi ve Uygulama"));
+    assert.ok(
+      phases.some((phase) => /Felsefi Muhakeme/u.test(phase.label)),
+      `${code} felsefi muhakeme aşaması taşımalıdır.`,
+    );
+    assert.ok(
+      phases.some((phase) => /Metin İncelemesi ve .*Uygulama/u.test(phase.label)),
+      `${code} metin incelemesi ve uygulama aşaması taşımalıdır.`,
+    );
     assert.ok(
       phases.some((phase) => /günlük|güncel|hayat|yerel|toplumsal|eser|teknoloji|inanç|hukuk/u.test(
         normalize(`${phase.facilitator} ${phase.learner}`),

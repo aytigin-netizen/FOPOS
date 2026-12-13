@@ -599,7 +599,7 @@ const catalog2026Source: Record<string, PhaseDefinition[]> = {
     evidence: "Bilim-olmayan ayrımı, yöntem akış diyagramı ve paradigma karşılaştırması",
   }),
 
-  "FEL.11.1.1": makeDomainPhases({
+  "FEL.11.1.1": makeDomainSpecificPhases({
     opening: "Doğanın yalnız insan için değeri olabilir mi",
     concepts: "çevre, doğa, değer, çevre etiği, insan merkezcilik, canlı merkezcilik ve çevre merkezcilik",
     problems: "çevre ile insan ilişkisi ve doğanın ahlaki statüsü",
@@ -607,6 +607,12 @@ const catalog2026Source: Record<string, PhaseDefinition[]> = {
     application: "yerel bir çevre sorununu üç çevre etiği yaklaşımıyla değerlendir",
     textFocus: "çevre etiği görüşleri",
     evidence: "Çevre etiği yaklaşım karşılaştırması",
+  }, {
+    inquiry: "Öğrencilerin yaşadıkları çevreden bir sorun seçmesini sağlar; sorunun insan, diğer canlılar ve ekosistem üzerindeki etkilerini kanıt türleriyle ayırt ettirir.",
+    reasoning: "İnsan merkezci, canlı merkezci ve çevre merkezci yaklaşımları aynı yerel sorun üzerinde değer ölçütleri, gerekçeler ve olası çatışmalar bakımından karşılaştırır.",
+    application: "Yerel sorun için gözlem, haber veya güvenilir veri içeren kısa bir vaka dosyası sunar; öğrenciden üç yaklaşımın çözüm önerilerini karşılaştırmasını ister.",
+    assessment: "Öğrencinin yerel çevre sorununu, seçtiği etik yaklaşımın değer ölçütünü ve önerisinin olası sonuçlarını kanıtla ilişkilendirmesini ister.",
+    evidence: "Yerel çevre vakası, üç yaklaşım karşılaştırması ve gerekçeli çözüm önerisi",
   }),
   "FEL.11.1.2": makeThoughtPhases({
     opening: "Çevreye karşı sorumluluğumuzu hangi ilke temellendirmelidir",
@@ -617,7 +623,7 @@ const catalog2026Source: Record<string, PhaseDefinition[]> = {
     textFocus: "çevre sorunlarına ilişkin karşıt felsefi argümanlar",
     evidence: "Çevre etiği iddia–gerekçe taslağı",
   }),
-  "FEL.11.2.1": makeDomainPhases({
+  "FEL.11.2.1": makeDomainSpecificPhases({
     opening: "Teknoloji yalnızca kullandığımız tarafsız bir araç mıdır",
     concepts: "tekhne, teknoloji, ontolojik anlam, yabancılaşma, zaman, mekân, mahremiyet ve değer",
     problems: "ontolojik anlam kaybı, yabancılaşma, güvenlik ve değerlerin tahribatı",
@@ -625,6 +631,12 @@ const catalog2026Source: Record<string, PhaseDefinition[]> = {
     application: "günlük bir teknolojiyi ontolojik ve aksiyolojik etkileriyle değerlendir",
     textFocus: "teknoloji taraftarlığı ve karşıtlığı",
     evidence: "Teknoloji–hayat etki matrisi",
+  }, {
+    inquiry: "Günlük kullanılan bir dijital teknoloji veya yapay zekâ uygulaması üzerinden kullanım amacı, kullanıcı davranışı ve teknolojinin insan deneyimini nasıl biçimlendirdiğini sorgulatır.",
+    reasoning: "Teknoloji taraftarlığı ve karşıtlığını özgürlük, mahremiyet, güvenlik, zaman, mekân ve yabancılaşma ölçütleriyle karşılaştırır; aynı teknolojinin farklı kullanıcılar üzerindeki etkilerini tartıştırır.",
+    application: "Öğrencinin seçtiği bir teknoloji için kullanım öncesi-sonrası deneyim, veri/mahremiyet ve değer etkilerini içeren bir etki matrisi hazırlatır.",
+    assessment: "Teknolojinin tarafsız olup olmadığına ilişkin öğrencinin görüşünü en az iki etki alanı, bir gerekçe ve bir karşı örnekle değerlendirmesini ister.",
+    evidence: "Gündelik teknoloji vaka incelemesi ve ontolojik-aksiyolojik etki matrisi",
   }),
   "FEL.11.2.2": makeThoughtPhases({
     opening: "İyi bir teknolojik gelecek hangi değerleri korumalıdır",
@@ -635,7 +647,7 @@ const catalog2026Source: Record<string, PhaseDefinition[]> = {
     textFocus: "teknoloji ve hayat ilişkisine yönelik karşıt argümanlar",
     evidence: "Teknoloji etiği argüman taslağı",
   }),
-  "FEL.11.3.1": makeDomainPhases({
+  "FEL.11.3.1": makeDomainSpecificPhases({
     opening: "Akıl ile inanç birbirini dışlamak zorunda mıdır",
     concepts: "akıl, inanç, gönül, bilgi, gerekçelendirme ve anlam",
     problems: "akıl ile inancın sınırları, uyumu ve çatışması",
@@ -643,6 +655,12 @@ const catalog2026Source: Record<string, PhaseDefinition[]> = {
     application: "gündelik bir inanç iddiasını akıl–inanç ilişkisi açısından değerlendir",
     textFocus: "akıl ve inanç ilişkisine yönelik felsefi görüşler",
     evidence: "Akıl–inanç ilişki haritası",
+  }, {
+    inquiry: "Gündelik yaşamda karşılaşılan bir inanç veya kanaat iddiasını kişisel inanç açıklamaya zorlamadan ele alır; bilme, inanma ve gerekçelendirme ayrımlarını sorgulatır.",
+    reasoning: "Akıl ve inanç ilişkisine dair uyum, ayrım ve çatışma yaklaşımlarını gerekçelendirme ölçütleri, iddia türleri ve sınır durumlar üzerinden karşılaştırır.",
+    application: "Kurgusal bir gündelik karar senaryosunda hangi önermelerin bilgi, inanç veya değer yargısı olduğunu sınıflandırıp gerekçelerini gösteren ilişki haritası hazırlatır.",
+    assessment: "Öğrencinin seçtiği yaklaşımı kavramsal ayrım, tutarlı gerekçe ve karşı görüşü doğru temsil etme ölçütleriyle değerlendirmesini ister.",
+    evidence: "Gündelik karar senaryosu ve akıl–inanç gerekçelendirme haritası",
   }),
   "FEL.11.3.2": makeThoughtPhases({
     opening: "Akıl ve inanç arasında nasıl bir ilişki kurulmalıdır",
@@ -653,7 +671,7 @@ const catalog2026Source: Record<string, PhaseDefinition[]> = {
     textFocus: "akıl–inanç ilişkisine yönelik karşıt felsefi argümanlar",
     evidence: "Akıl–inanç görüş ve argüman taslağı",
   }),
-  "FEL.11.4.1": makeDomainPhases({
+  "FEL.11.4.1": makeDomainSpecificPhases({
     opening: "Bir edebî eser felsefe yapabilir mi",
     concepts: "edebiyat, felsefe, felsefi roman, felsefi şiir, kurmaca ve düşünce",
     problems: "edebî unsurlara felsefi bakış ve edebî unsurlarla felsefe yapma",
@@ -661,6 +679,12 @@ const catalog2026Source: Record<string, PhaseDefinition[]> = {
     application: "bir edebî parçadaki felsefi problem ve görüşü belirle",
     textFocus: "edebiyat–felsefe ilişkisini kuran metinler",
     evidence: "Edebî metin felsefi inceleme formu",
+  }, {
+    inquiry: "Kısa bir edebî parçada karakterin seçimi, çatışması veya anlatıcının varsayımı üzerinden özgürlük, adalet, kimlik ya da anlam gibi felsefi problemi görünür kılar.",
+    reasoning: "Edebî anlatıdaki görüşü felsefi iddiadan ayırır; kurmaca örneğin kavramsal düşünmeyi nasıl açtığını ve hangi noktalarda kanıt yerine geçemeyeceğini tartıştırır.",
+    application: "Öğrencinin seçtiği kısa edebî parçadan felsefi problem, temel iddia, dayanak ve gündelik yaşamdaki karşılığını içeren inceleme formu oluşturmasını sağlar.",
+    assessment: "Metin yorumunu metinden somut bir ayrıntı, doğru kavram kullanımı ve gerekçeli felsefi çıkarımla desteklemesini ister.",
+    evidence: "Edebî metinden hareketle felsefi problem ve yaşam bağlantısı inceleme formu",
   }),
   "FEL.11.4.2": makeThoughtPhases({
     opening: "Felsefi bir düşünce edebî biçimle nasıl dönüştürülür",
@@ -671,7 +695,7 @@ const catalog2026Source: Record<string, PhaseDefinition[]> = {
     textFocus: "edebî biçimde sunulan felsefi görüş ve argümanlar",
     evidence: "Edebiyat–felsefe argüman taslağı",
   }),
-  "FEL.11.5.1": makeDomainPhases({
+  "FEL.11.5.1": makeDomainSpecificPhases({
     opening: "Hayatı anlamlı kılan nedir",
     concepts: "mutluluk, varoluş, kendi olma, ölüm, kaygı, saçma, umutsuzluk ve yabancılaşma",
     problems: "mutluluk ve hayat ilişkisi, varoluş ve kendi olma",
@@ -679,6 +703,12 @@ const catalog2026Source: Record<string, PhaseDefinition[]> = {
     application: "hayatın anlamına ilişkin bir görüşü kişisel olmayan gerekçelerle değerlendir",
     textFocus: "hayatın anlamına yönelik felsefi görüşler",
     evidence: "Anlam görüşleri karşılaştırma çizelgesi",
+  }, {
+    inquiry: "Kurgusal bir yaşam durumu veya anonimleştirilmiş gündelik örnek üzerinden mutluluk, amaç, sorumluluk, ölüm ve kendi olma kavramlarının hangi problemi doğurduğunu sorgulatır.",
+    reasoning: "Hayatın anlamının bulunması veya kurulmasına ilişkin yaklaşımları mutluluk, özgürlük, sorumluluk ve sonluluk ölçütleriyle karşılaştırır; tek bir yaşam biçimini evrensel ölçüt sayan genellemeleri sınar.",
+    application: "Öğrencinin kişisel ve mahrem deneyim paylaşmasını zorunlu tutmadan, bir karakterin yaşam tercihlerini iki felsefi yaklaşımla değerlendiren gerekçeli karşılaştırma çizelgesi hazırlatır.",
+    assessment: "Öğrencinin bir yaklaşımı kavramsal doğruluk, gerekçe, karşı görüş ve yaşam durumuna uygulanabilirlik ölçütleriyle değerlendirmesini ister.",
+    evidence: "Kurgusal yaşam durumu üzerinden anlam yaklaşımları karşılaştırması",
   }),
   "FEL.11.5.2": makeThoughtPhases({
     opening: "İnsan kendi hayatına nasıl anlam verebilir",
@@ -689,7 +719,7 @@ const catalog2026Source: Record<string, PhaseDefinition[]> = {
     textFocus: "hayatın anlamına ilişkin karşıt argümanlar",
     evidence: "Hayatın anlamı tez–gerekçe taslağı",
   }),
-  "FEL.11.6.1": makeDomainPhases({
+  "FEL.11.6.1": makeDomainSpecificPhases({
     opening: "Bir yasayı adil ve bağlayıcı yapan nedir",
     concepts: "hukuk, yasa, hak, özgürlük, suç, ceza, adalet ve hakkaniyet",
     problems: "hukukun gereği, kaynağı, doğal hukuk–pozitif hukuk ayrımı ve ahlak–hukuk ilişkisi",
@@ -697,6 +727,12 @@ const catalog2026Source: Record<string, PhaseDefinition[]> = {
     application: "toplumsal bir hukuk sorununu doğal ve pozitif hukuk açısından değerlendir",
     textFocus: "hukukun kaynağı ve ahlakla ilişkisine yönelik görüşler",
     evidence: "Hukuk yaklaşımı karşılaştırma matrisi",
+  }, {
+    inquiry: "Gündelik yaşamdan hak, özgürlük, eşitlik veya yaptırım içeren kurgusal bir olay sunar; yasal düzenleme ile adalet değerlendirmesinin aynı şey olup olmadığını sorgulatır.",
+    reasoning: "Doğal hukuk ve pozitif hukuk yaklaşımlarını hukukun kaynağı, geçerliliği, ahlaki ölçüt ve adalet bakımından karşılaştırır; yasal fakat adaletsiz olabilecek durumları tartıştırır.",
+    application: "Bir okul, kamusal alan veya dijital ortam kuralına ilişkin kurgusal vakayı hak, özgürlük, eşitlik ve hakkaniyet ölçütleriyle değerlendiren karar matrisi hazırlatır.",
+    assessment: "Öğrencinin vakaya ilişkin kararını ilgili hukuk yaklaşımı, hak ilkesi, gerekçe ve olası itirazla temellendirmesini ister.",
+    evidence: "Gündelik hak ve adalet vakası için doğal-pozitif hukuk karşılaştırma matrisi",
   }),
   "FEL.11.6.2": makeThoughtPhases({
     opening: "Hak ve özgürlüklerin hukuksal temeli ne olmalıdır",
