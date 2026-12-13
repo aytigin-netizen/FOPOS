@@ -670,4 +670,4 @@ eklendi; `philosophy@2026.2=disabled` kapısı kapalıdır. Varsayılan bağlam 
 2026.2 runtime adaptörü ve faz kataloğu yolu kapı arkasında tanımlandı. Kaynak SHA uyuşmazlığı
 nedeniyle resmî kaynak kayıt defterine eklenmedi ve VERIFIED yapılmadı. Yeni sözleşme testleri
 paket bütünlüğünü, 22 çıktının 80 dakikalık faz kapsamasını ve kapalı kapıyı denetler.
-CI/typecheck/lint/build sonucu henüz alınmadı; PR merge veya dağıtım yapılmadı.
+CI run #935 başarılı: 1.105 sözleşme testi + derleme sonrası 1.272 test geçti; typecheck, lint ve build başarılı (lintte mevcut uyarılar sürüyor). PR açık; merge veya dağıtım yapılmadı.
