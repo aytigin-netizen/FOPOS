@@ -238,15 +238,42 @@ export async function buildDailyPlanArtifact(
             ],
           }),
           new Paragraph({
-            text: result.unit.canonicalLearningEvidence
-              ? "Resmî Programdaki Öğrenme Kanıtları"
-              : "FOPOS Pedagojik Kanıt Önerileri",
+            text: "Resmî Programdaki Öğrenme Kanıtları",
             heading: HeadingLevel.HEADING_1,
           }),
           new Paragraph({
-            text: cleanCurriculumText(result.unit.canonicalLearningEvidence ?? result.unit.pedagogicalEvidence),
-            spacing: { after: 180 },
+            text: result.evidenceProvenance.officialProgramEvidence
+              ? cleanCurriculumText(result.evidenceProvenance.officialProgramEvidence)
+              : "Seçili ünite için veri setinde ayrı bir resmî öğrenme kanıtı kaydı bulunmuyor. Bu alan boş bırakılmıştır; FOPOS önerileri resmî kanıt yerine kullanılmamıştır.",
+            spacing: { after: 160 },
           }),
+          new Paragraph({
+            text: "FOPOS Pedagojik Kanıt Önerileri",
+            heading: HeadingLevel.HEADING_1,
+          }),
+          new Paragraph({
+            text: cleanCurriculumText(result.evidenceProvenance.foposPedagogicalEvidence),
+            spacing: { after: 160 },
+          }),
+          new Paragraph({
+            text: "Haftalık Ders Akışında Önerilen Kanıtlar (FOPOS)",
+            heading: HeadingLevel.HEADING_1,
+          }),
+          new Paragraph({
+            text: "Aşağıdaki kanıtlar seçilen hafta ve ders aşamalarına göre FOPOS tarafından önerilmiştir; resmî programda tanımlanmış öğrenme kanıtı olarak değerlendirilmemelidir.",
+            spacing: { after: 100 },
+          }),
+          ...result.evidenceProvenance.weeklyPhaseEvidence.map((item) =>
+            new Paragraph({
+              bullet: { level: 0 },
+              children: [
+                new TextRun({ text: `${item.phaseLabel}: `, bold: true }),
+                new TextRun(cleanCurriculumText(item.evidence)),
+                new TextRun({ text: " [FOPOS pedagojik önerisi]", italics: true, color: "64748B" }),
+              ],
+              spacing: { after: 60 },
+            }),
+          ),
           new Paragraph({
             text: "Süreç Bileşenlerine Dayalı Biçimlendirici Değerlendirme",
             heading: HeadingLevel.HEADING_1,
