@@ -41,6 +41,11 @@ export type PlanResult = {
   phases: Phase[];
   productVisibility: WeeklyProductVisibility;
   formativeAssessment: FormativeAssessmentStep[];
+  evidenceProvenance: {
+    officialProgramEvidence: string | null;
+    foposPedagogicalEvidence: string;
+    weeklyPhaseEvidence: { phaseId: string; phaseLabel: string; evidence: string; source: "FOPOS_WEEKLY_PLAN_RECOMMENDATION" }[];
+  };
   validation: {
     status: "RULE_CHECKED";
     checks: {code:string;label:string;status:"passed"|"teacher_review";source:string;note:string}[];
@@ -250,6 +255,16 @@ export function makeResult(unit: Unit, outcome: OutcomeCode, profile: ProfileKey
     })),
     productVisibility: buildWeeklyProductVisibility(outcome, week, unit.subjectCode),
     formativeAssessment: buildProcessAlignedAssessment(selectedOutcome.processComponents),
+    evidenceProvenance: {
+      officialProgramEvidence: unit.canonicalLearningEvidence,
+      foposPedagogicalEvidence: unit.pedagogicalEvidence,
+      weeklyPhaseEvidence: selectedPhases.map((phase, index) => ({
+        phaseId: `P${String(index + 1).padStart(2, "0")}`,
+        phaseLabel: phase.label,
+        evidence: phase.evidence,
+        source: "FOPOS_WEEKLY_PLAN_RECOMMENDATION" as const,
+      })),
+    },
     validation: {
       status: "RULE_CHECKED",
       checks: [
