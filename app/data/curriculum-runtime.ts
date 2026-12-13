@@ -111,8 +111,75 @@ function packageUnitsToRuntime(curriculumPackage: CurriculumPackage): Unit[] {
 
 type RuntimeUnitAdapter = (curriculumPackage: CurriculumPackage) => Unit[];
 
+function philosophyCandidateUnitsFromPackage(curriculumPackage: CurriculumPackage): Unit[] {
+  const phasesByOutcome = new Map(
+    Object.entries(philosophyPhaseCatalog2026),
+  );
+  return curriculumPackage.units.map((packageUnit) => {
+    const phases = packageUnit.outcomes.flatMap((outcome) => {
+      const outcomePhases = phasesByOutcome.get(outcome.code);
+      if (!outcomePhases?.length) {
+        throw new Error(`${packageUnit.code}/${outcome.code} için 2026.2 pedagojik akış eşlemesi bulunamadı.`);
+      }
+      return outcomePhases;
+    });
+    const unique = (values: string[]) => [...new Set(values)];
+    const firstOutcome = packageUnit.outcomes[0];
+    const learningTeachingExperiences = packageUnit.learningTeachingExperiences ?? {
+      basicAssumptions: "",
+      preAssessment: "",
+      bridging: "",
+    };
+    const differentiation = packageUnit.differentiation ?? {
+      enrichment: "",
+      support: "",
+    };
+    const concepts = packageUnit.keywords ?? [];
+    return {
+      subjectCode: "philosophy",
+      code: packageUnit.code,
+      name: packageUnit.name,
+      hours: packageUnit.durationHours,
+      grade: packageUnit.grade as Grade,
+      purpose: packageUnit.outcomes.map((outcome) => outcome.description).join("; "),
+      keywords: [...concepts],
+      outcomes: packageUnit.outcomes.map((outcome) => ({
+        code: outcome.code,
+        description: outcome.description,
+        short: outcome.description,
+        processComponents: outcome.processComponents?.map((component) => ({ ...component })) ?? [],
+      })),
+      competencyFramework: packageUnit.competencyFramework
+        ? structuredClone(packageUnit.competencyFramework)
+        : {
+            fieldSkills: [],
+            conceptualSkills: [],
+            tendencies: [],
+            socialEmotionalLearning: [],
+            values: [],
+            literacy: [],
+            interdisciplinaryRelations: [],
+            interSkillRelations: [],
+          },
+      contentFramework: [...(packageUnit.contentFramework ?? [packageUnit.name])],
+      canonicalLearningEvidence: packageUnit.canonicalLearningEvidence ?? null,
+      pedagogicalEvidence: unique(phases.map((phase) => phase.evidence)).join(" • "),
+      learningTeachingExperiences: structuredClone(learningTeachingExperiences),
+      differentiation: structuredClone(differentiation),
+      strategy: "Alan-Özgü Felsefi Sorgulama ve Muhakeme",
+      methods: unique(phases.map((phase) => phase.label)),
+      opening: `${packageUnit.name} alanındaki temel problem hangi gündelik deneyimde görünür?`,
+      inquiry: firstOutcome?.description ?? `${packageUnit.name} hangi felsefi soruları doğurur?`,
+      discussion: `${packageUnit.name} alanındaki farklı görüşler hangi gerekçelerle savunulabilir?`,
+      application: learningTeachingExperiences.applications
+        || "Öğrenci, ünite kavramlarıyla gerekçeli felsefi bir görüş geliştirir.",
+      evidence: packageUnit.canonicalLearningEvidence ?? "Gerekçeli felsefi ürün",
+    };
+  });
+}
+
 function philosophyUnitsFromPackage(curriculumPackage: CurriculumPackage): Unit[] {
-  if (curriculumPackage.manifest.datasetVersion !== "2026.1") {
+  if (curriculumPackage.manifest.datasetVersion === "2026.2") {\n    return philosophyCandidateUnitsFromPackage(curriculumPackage);\n  }\n  if (curriculumPackage.manifest.datasetVersion !== "2026.1") {
     throw new CurriculumFeatureUnavailableError(
       "Felsefe ders tasarımı çalışma zamanı",
       "philosophy",
