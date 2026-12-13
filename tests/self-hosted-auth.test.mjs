@@ -58,10 +58,12 @@ test("öğretmen e-postası küçük harfe indirgenir", async () => {
 test("kurcalanmış çerez reddedilir", async () => {
   const token = await createSessionToken({ email: EMAIL }, SECRET);
   const [payloadPart, signature] = token.split(".");
-  const tamperedPayload = `${payloadPart.slice(0, -2)}XY.${signature}`;
+  const changedPayloadPart = `${payloadPart[0] === "A" ? "B" : "A"}${payloadPart.slice(1)}`;
+  const tamperedPayload = `${changedPayloadPart}.${signature}`;
   assert.equal(await verifySessionToken(tamperedPayload, SECRET), null);
 
-  const tamperedSignature = `${payloadPart}.${signature.slice(0, -2)}XY`;
+  const changedSignature = `${signature[0] === "A" ? "B" : "A"}${signature.slice(1)}`;
+  const tamperedSignature = `${payloadPart}.${changedSignature}`;
   assert.equal(await verifySessionToken(tamperedSignature, SECRET), null);
 });
 
