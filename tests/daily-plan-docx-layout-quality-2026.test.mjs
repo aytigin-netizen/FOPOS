@@ -115,19 +115,27 @@ test("günlük plan tabloları genişlik, hücre ve satır bölünmesi sözleşm
         const invalidWidths = widths.filter((cell) => {
           if (cell.type === "auto" || cell.width === undefined) return false;
           const numeric = Number(cell.width);
-          const percent = /^\\d+(?:\\.\\d+)?%$/u.test(cell.width);
+          // Percent-form widths arrive as "25%" (docx PERCENTAGE width) and
+          // fiftieths-of-a-percent widths as "2500". Both are valid OOXML.
+          const percent = /^\d+(?:\.\d+)?%$/u.test(cell.width);
           return !(Number.isFinite(numeric) && numeric > 0) && !percent;
         });
         assert.deepEqual(invalidWidths, [], `${subjectCode}: geçersiz hücre genişliği: ${JSON.stringify(invalidWidths)}`);
         const percentageCells = widths.filter((cell) => cell.type === "pct");
         if (percentageCells.length === widths.length) {
-          const hasPercentSuffix = percentageCells.every((cell) => cell.width?.endsWith("%"));
-          const percentageWidths = percentageCells.map((cell) => Number.parseFloat(cell.width));
+          // Normalise both OOXML percent encodings to percent before summing:
+          // "25%" -> 25, "2500" -> 50 (fiftieths of a percent).
+          const percentageWidths = percentageCells.map((cell) => {
+            const raw = cell.width ?? "";
+            const value = Number.parseFloat(raw);
+            if (!Number.isFinite(value)) return Number.NaN;
+            return raw.trim().endsWith("%") ? value : value / 50;
+          });
           assert.ok(percentageWidths.every((width) => Number.isFinite(width) && width > 0), `${subjectCode}: yüzde hücre genişlikleri pozitif olmalı`);
-          assert.equal(
-            percentageWidths.reduce((sum, width) => sum + width, 0),
-            hasPercentSuffix ? 100 : 5000,
-            `${subjectCode}: tablo ${tableIndex + 1}, satır ${rowIndex + 1} yüzde genişlikleri toplamı %100 olmalı`,
+          const percentageTotal = percentageWidths.reduce((sum, width) => sum + width, 0);
+          assert.ok(
+            Math.abs(percentageTotal - 100) < 0.01,
+            `${subjectCode}: tablo ${tableIndex + 1}, satır ${rowIndex + 1} yüzde genişlikleri toplamı %100 olmalı (ölçülen: %${percentageTotal})`,
           );
         }
       }
