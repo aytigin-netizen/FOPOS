@@ -179,7 +179,10 @@ function philosophyCandidateUnitsFromPackage(curriculumPackage: CurriculumPackag
 }
 
 function philosophyUnitsFromPackage(curriculumPackage: CurriculumPackage): Unit[] {
-  if (curriculumPackage.manifest.datasetVersion === "2026.2") {\n    return philosophyCandidateUnitsFromPackage(curriculumPackage);\n  }\n  if (curriculumPackage.manifest.datasetVersion !== "2026.1") {
+  if (curriculumPackage.manifest.datasetVersion === "2026.2") {
+    return philosophyCandidateUnitsFromPackage(curriculumPackage);
+  }
+  if (curriculumPackage.manifest.datasetVersion !== "2026.1") {
     throw new CurriculumFeatureUnavailableError(
       "Felsefe ders tasarımı çalışma zamanı",
       "philosophy",
