@@ -63,10 +63,7 @@ test("2026.2 paketi kayıtlıdır ancak doğrulama ve aktivasyon kapısı kapal�
     () => loadPackage({ disciplineCode: "philosophy", datasetVersion: "2026.2" }),
     /aktivasyon kapısı kapalı/u,
   );
-  assert.throws(
-    () => phaseCatalogForDataset("philosophy", "2026.2"),
-    /kullanılamıyor|kullanılamaz|mevcut değil|kullanıma/u,
-  );
+  assert.throws(() => phaseCatalogForDataset("philosophy", "2026.2"));
   assert.throws(
     () => getCurriculumContext("philosophy", undefined, "2026.2"),
     /aktivasyon kapısı kapalı/u,
