@@ -414,10 +414,11 @@ function resolveRuntimeUnits(curriculumPackage: CurriculumPackage): Unit[] {
 export function getCurriculumContext(
   subjectCode: string,
   schoolType?: SchoolType,
+  datasetVersion = "2026.1",
 ): CurriculumContext {
   const { curriculumPackage } = resolveCurriculumPackage({
     disciplineCode: subjectCode,
-    datasetVersion: "2026.1",
+    datasetVersion,
   });
   const allPackageUnits = resolveRuntimeUnits(curriculumPackage);
   const applicabilityRules = curriculumPackage.manifest.applicability?.rules ?? [];
