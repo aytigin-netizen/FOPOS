@@ -36,6 +36,19 @@ test("desteklenen tüm programların her ünite-hafta kombinasyonu geçerli gün
         assert.ok(result.week.focus.trim(), `${subjectCode} ${unit.code} ${week}. hafta odağı`);
         assert.equal(result.phases.length, 9);
         assert.equal(
+          result.evidenceProvenance.officialProgramEvidence,
+          unit.canonicalLearningEvidence,
+          `${subjectCode} ${unit.code} resmî kanıt kaynağı korunmalı`,
+        );
+        assert.equal(
+          result.evidenceProvenance.foposPedagogicalEvidence,
+          unit.pedagogicalEvidence,
+        );
+        assert.equal(result.evidenceProvenance.weeklyPhaseEvidence.length, 9);
+        assert.ok(result.evidenceProvenance.weeklyPhaseEvidence.every((item) =>
+          item.source === "FOPOS_WEEKLY_PLAN_RECOMMENDATION" && item.evidence.trim()
+        ));
+        assert.equal(
           result.phases.reduce((sum, phase) => sum + phase.duration, 0),
           80,
           `${subjectCode} ${unit.code} ${week}. hafta süresi`,
@@ -108,4 +121,8 @@ test("DOCX dışa aktarımı ekrandaki aynı plan aşamalarını ve değerlendir
   assert.match(source, /phase\.facilitator/u);
   assert.match(source, /phase\.learner/u);
   assert.match(source, /phase\.evidence/u);
+  assert.match(source, /Resmî Programdaki Öğrenme Kanıtları/u);
+  assert.match(source, /FOPOS Pedagojik Kanıt Önerileri/u);
+  assert.match(source, /Haftalık Ders Akışında Önerilen Kanıtlar/u);
+  assert.match(source, /FOPOS pedagojik önerisi/u);
 });
