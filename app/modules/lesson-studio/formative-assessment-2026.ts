@@ -14,6 +14,37 @@ type AssessmentPattern = Omit<FormativeAssessmentStep, "processStep" | "processD
 
 const patterns: readonly { test: RegExp; pattern: AssessmentPattern }[] = [
   {
+    // Metin inceleme, genel "inceler" fiilinden önce eşleştirilmelidir.
+    test: /metin(?:lerde|de|leri|i)?.*(?:kavram|problem|argüman)|metin.*inceler/iu,
+    pattern: {
+      evidence: "Metinden seçilen kavram, problem, tez, gerekçe ve sonuç; her seçim için metin kanıtı",
+      tool: "Felsefi metin inceleme formu",
+      teacherPrompt: "Metindeki temel problemi ve savunulan iddiayı belirle. İddianı destekleyen ifadeyi göster; alıntı ile kendi açıklamanı ayır.",
+      successIndicator: "Kavram, problem ve argüman metne dayanarak doğru belirlenir; gerekçe ve sonuç birbirine karıştırılmaz.",
+      feedbackAction: "Metin kanıtı bulunmayan çıkarımı yeniden kontrol ettir; eksik kavram veya argüman basamağı için metne dönük ipucu ver.",
+    },
+  },
+  {
+    test: /argüman(?:ları|ı|ları) değerlendirir|değerlendirir|çözümler|karşılaştırır|eleştirel yaklaşır|muhakeme eder/iu,
+    pattern: {
+      evidence: "İddia, gerekçe, kanıt, varsayım ve karşı görüş çözümlemesi",
+      tool: "Argüman çözümleme ve karşılaştırma çizelgesi",
+      teacherPrompt: "Sonuca hangi gerekçeyle ulaşıldığını göster. Hangi karşı örnek veya itiraz bu görüşü sınayabilir?",
+      successIndicator: "Öğrenci değerlendirme ölçütü kullanır; gerekçe, kanıt ve sonuç arasındaki bağı açıklar.",
+      feedbackAction: "Eksik gerekçe, kanıt veya karşı görüş için hedefli dönüt ver; yanıtı kanıta dayalı biçimde revize ettir.",
+    },
+  },
+  {
+    test: /problemler(?:ini|i)? açıklar|felsefi problemi açıklar|temel problemleri açıklar/iu,
+    pattern: {
+      evidence: "Problem tanımı, temel soru, olası yanıtlar ve problem sınırını gösteren örnek",
+      tool: "Felsefi problem haritası ve soru kontrol listesi",
+      teacherPrompt: "Bu problem hangi temel soruyu soruyor? Onu benzer bir sorudan ayıran varsayım veya kavram nedir?",
+      successIndicator: "Problem açık bir felsefi soruya dönüştürülür; kapsamı ve ilişkili kavramları doğru belirlenir.",
+      feedbackAction: "Sorunun kapsamını daralt; kavram karışıklığı varsa karşılaştırmalı örnekle yeniden kurdur.",
+    },
+  },
+  {
     test: /merak eder|şüphe duyar|soru sorar|soru üretir/iu,
     pattern: {
       evidence: "Öğrencinin oluşturduğu soru ve ilk gerekçesi",
@@ -21,16 +52,6 @@ const patterns: readonly { test: RegExp; pattern: AssessmentPattern }[] = [
       teacherPrompt: "Bu soruyu felsefi yapan özelliği ve dayandığı varsayımı belirt.",
       successIndicator: "Soru açık, tartışılabilir ve kavramsal bir problem içerir.",
       feedbackAction: "Soruyu kapsamı daraltacak ve varsayımı görünür kılacak biçimde yeniden kurdur.",
-    },
-  },
-  {
-    test: /açıklar|inceler|ayırt eder|ifade eder/iu,
-    pattern: {
-      evidence: "Kavram ayrımı ve örnek–karşı örnek gerekçesi",
-      tool: "Kavram kontrol kartı",
-      teacherPrompt: "Kavramı kendi cümlenle açıkla; bir örnek ve sınır örneği ver.",
-      successIndicator: "Tanım, örnek ve karşı örnek birbiriyle tutarlıdır.",
-      feedbackAction: "Karıştırılan kavramları karşılaştırmalı örnekle yeniden ele al.",
     },
   },
   {
@@ -44,13 +65,13 @@ const patterns: readonly { test: RegExp; pattern: AssessmentPattern }[] = [
     },
   },
   {
-    test: /çözümler|değerlendirir|karşılaştırır|eleştirel yaklaşır|muhakeme eder/iu,
+    test: /açıklar|ayırt eder|tanımlar|ifade eder/iu,
     pattern: {
-      evidence: "İddia, gerekçe, kanıt ve karşı görüş çözümlemesi",
-      tool: "Argüman / karşılaştırma çizelgesi",
-      teacherPrompt: "Sonuca hangi gerekçeyle ulaşıldığını ve hangi karşı örneğin görüşü sınayacağını göster.",
-      successIndicator: "Değerlendirme ölçüt kullanır; gerekçe ile sonucu birbirine bağlar.",
-      feedbackAction: "Eksik gerekçe, kanıt veya karşı görüş için hedefli dönüt ver ve yanıtı revize ettir.",
+      evidence: "Kavram açıklaması, örnek ve karşı örnek gerekçesi",
+      tool: "Kavram kontrol kartı",
+      teacherPrompt: "Kavramı kendi cümlenle açıkla; bir örnek ve kavramın sınırını gösteren karşı örnek ver.",
+      successIndicator: "Açıklama doğru; örnek ve karşı örnek kavramın kapsamıyla tutarlıdır.",
+      feedbackAction: "Karıştırılan kavramları karşılaştırmalı örnekle yeniden ele al ve kısa bir yeni örnekle kontrol et.",
     },
   },
   {
