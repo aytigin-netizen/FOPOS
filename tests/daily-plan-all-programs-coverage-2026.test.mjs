@@ -5,6 +5,9 @@ import { getCurriculumContext } from "../app/data/curriculum-runtime.ts";
 import { getLessonStudioWeekCountByProgramRule } from "../app/modules/lesson-studio/lesson-studio-week-count.ts";
 import { getOutcomeForWeek } from "../app/modules/lesson-studio/week-outcome.ts";
 import { makeResult } from "../app/modules/lesson-studio/lesson-engine.ts";
+import { getSociologyWeeklyContent } from "../app/modules/lesson-studio/sociology-weekly-content-2026.ts";
+import { getPsychologyWeeklyContent } from "../app/modules/lesson-studio/psychology-weekly-content-2026.ts";
+import { getLogicWeeklyContent } from "../app/modules/lesson-studio/logic-weekly-content-2026.ts";
 
 const supportedSubjects = ["philosophy", "psychology", "logic", "sociology"];
 
@@ -58,16 +61,14 @@ test("desteklenen tüm programların her ünite-hafta kombinasyonu geçerli gün
 
         if (subjectCode !== "philosophy") {
           const applicationPhase = result.phases[5];
-          assert.notEqual(
-            applicationPhase.learner,
-            unit.application,
-            `${subjectCode} ${unit.code} ${week}. hafta genel ünite uygulaması yerine haftalık uygulamayı kullanmalı`,
-          );
-          assert.match(
-            applicationPhase.evidence,
-            /.+/,
-            `${subjectCode} ${unit.code} ${week}. hafta haftalık kanıtı görünür olmalı`,
-          );
+          const weekly = subjectCode === "sociology"
+            ? getSociologyWeeklyContent(outcome.code, week)
+            : subjectCode === "psychology"
+              ? getPsychologyWeeklyContent(outcome.code, week)
+              : getLogicWeeklyContent(outcome.code, week);
+          assert.ok(weekly, `${subjectCode} ${outcome.code} ${week}. hafta içeriği bulunmalı`);
+          assert.equal(applicationPhase.learner, weekly.application);
+          assert.equal(applicationPhase.evidence, weekly.evidence);
         }
 
         coverage.push(`${subjectCode}:${unit.code}:${week}`);
