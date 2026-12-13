@@ -164,7 +164,11 @@ function philosophyCandidateUnitsFromPackage(curriculumPackage: CurriculumPackag
       contentFramework: [...(packageUnit.contentFramework ?? [packageUnit.name])],
       canonicalLearningEvidence: packageUnit.canonicalLearningEvidence ?? null,
       pedagogicalEvidence: unique(phases.map((phase) => phase.evidence)).join(" • "),
-      learningTeachingExperiences: structuredClone(learningTeachingExperiences),
+      learningTeachingExperiences: {
+        basicAssumptions: learningTeachingExperiences.basicAssumptions,
+        preAssessment: learningTeachingExperiences.preAssessment,
+        bridging: learningTeachingExperiences.bridging,
+      },
       differentiation: structuredClone(differentiation),
       strategy: "Alan-Özgü Felsefi Sorgulama ve Muhakeme",
       methods: unique(phases.map((phase) => phase.label)),
