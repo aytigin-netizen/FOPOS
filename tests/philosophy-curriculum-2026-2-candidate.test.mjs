@@ -126,6 +126,27 @@ test("10. sınıf alan-özgü beş çıktı kendi program problem ve kanıtları
   assert.equal(new Set(evidence).size, 5, "Beş alanın öğrenme kanıtları birbirinden ayrışmalıdır.");
 });
 
+test("11. sınıf ilk altı çıktı yaşam durumlarını alana özgü kanıta dönüştürür", () => {
+  const expectations = {
+    "FEL.11.1.1": ["yerel çevre", "insan merkezci", "çözüm önerisi"],
+    "FEL.11.2.1": ["dijital teknoloji", "mahremiyet", "etki matrisi"],
+    "FEL.11.3.1": ["gündelik yaşam", "gerekçelendirme", "kişisel inanç"],
+    "FEL.11.4.1": ["edebî parça", "felsefi problem", "yaşam bağlantısı"],
+    "FEL.11.5.1": ["kurgusal yaşam", "mahrem", "anlam yaklaşımları"],
+    "FEL.11.6.1": ["gündelik", "doğal hukuk", "adalet"],
+  };
+  for (const [code, phrases] of Object.entries(expectations)) {
+    const phases = philosophyPhaseCatalog2026[code];
+    assert.equal(phases.reduce((total, phase) => total + phase.duration, 0), 80, code);
+    assert.ok(phases.some((phase) => phase.label === "Alan-Özgü Felsefi Muhakeme"), code);
+    assert.ok(phases.some((phase) => phase.label === "Metin İncelemesi ve Alan Uygulaması"), code);
+    const joined = phases.map((phase) => [phase.facilitator, phase.learner, phase.evidence].join(" ")).join(" ").toLocaleLowerCase("tr-TR");
+    for (const phrase of phrases) assert.ok(joined.includes(phrase.toLocaleLowerCase("tr-TR")), code + ": " + phrase);
+  }
+  const evidence = Object.keys(expectations).map((code) => philosophyPhaseCatalog2026[code].map((phase) => phase.evidence).join(" "));
+  assert.equal(new Set(evidence).size, 6, "Altı ünitenin öğrenme kanıtları birbirinden ayrışmalıdır.");
+});
+
 test("2026.2 paketi kayıtlıdır ancak doğrulama ve aktivasyon kapısı kapalıdır", () => {
   assert.ok(registeredRuntimePackageKeys().includes("philosophy@2026.2"));
   assert.equal(runtimePackageActivated("philosophy", "2026.2"), false);
