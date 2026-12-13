@@ -526,5 +526,5 @@ ile paketlendi; doğrulama `UNVERIFIED`. Loader ve registry'ye kayıtlı, aktiva
 `philosophy@2026.2=disabled`. Varsayılan müfredat 2026.1 olarak kaldı. Runtime adapter ve
 faz kataloğu rotası yalnızca kapı açılırsa erişilebilir. 15 ünite, 22 çıktı, öğrenme yaşantıları,
 farklılaştırma ve uygulama metinleri pakete taşındı. Resmî kaynak registry'ye eklenmedi; PDF
-SHA-256 uyuşmazlığı çözülmeden etkinleştirme yok. Yeni testler eklendi; CI henüz doğrulanmadı.
+SHA-256 uyuşmazlığı çözülmeden etkinleştirme yok. Yeni testler eklendi ve CI run #935 geçti: 1.105 sözleşme testi, 1.272 tam test; typecheck, lint ve build başarılı (mevcut lint uyarıları dışında hata yok).
 PR açık, merge/deploy yok.
