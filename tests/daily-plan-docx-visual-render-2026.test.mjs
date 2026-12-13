@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readdirSync, unlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
+import { basename, join, resolve } from "node:path";
 import test from "node:test";
 
 import { toApprovedGenerationDecision } from "../app/core/opus-generation-bridge.ts";
@@ -50,7 +50,7 @@ function assertPdfTextInsidePage(bboxXml, subjectCode) {
     assert.ok(words.length > 0, `${subjectCode}: ${pageIndex + 1}. sayfada metin bulunmalı`);
     for (const [wordIndex, [, attributes]] of words.entries()) {
       const coordinates = Object.fromEntries(
-        [...attributes.matchAll(/([A-Za-z]+)="([\\d.]+)"/gu)].map(([, name, value]) => [name, Number(value)]),
+        [...attributes.matchAll(/([A-Za-z]+)="(-?\d+(?:\.\d+)?)"/gu)].map(([, name, value]) => [name, Number(value)]),
       );
       const { xMin, yMin, xMax, yMax } = coordinates;
       assert.ok(
@@ -117,7 +117,22 @@ async function createDailyPlan(subjectCode, subjectName, outputDirectory) {
   assertPdfTextInsidePage(bboxXml, subjectCode);
 
   const previewPrefix = docxPath.replace(/\.docx$/iu, "-page");
+  const previewBase = basename(previewPrefix);
+  // Eski önizlemeler temizlenir; sayfa sayısı denetimi eski dosyalardan etkilenmez.
+  for (const file of readdirSync(outputDirectory)) {
+    if (file.startsWith(previewBase) && file.endsWith(".png")) {
+      unlinkSync(join(outputDirectory, file));
+    }
+  }
   run("pdftoppm", ["-png", "-r", "110", pdfPath, previewPrefix]);
+  const previewFiles = readdirSync(outputDirectory).filter(
+    (file) => file.startsWith(previewBase) && file.endsWith(".png"),
+  );
+  assert.equal(
+    previewFiles.length,
+    pageCount,
+    `${subjectCode}: her PDF sayfası için PNG önizlemesi üretilmeli (beklenen: ${pageCount}, bulunan: ${previewFiles.length})`,
+  );
 
   return { docxPath, pdfPath, pageCount };
 }

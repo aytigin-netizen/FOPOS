@@ -9,7 +9,7 @@ The daily-plan layout contract tests inspect the DOCX/OOXML package. This compan
 3. Convert each DOCX to PDF with headless LibreOffice.
 4. Check that the PDF contains the expected major sections and a non-empty page count.
 5. Read word bounding boxes with `pdftotext -bbox` and fail if any extracted word falls outside its PDF page bounds.
-6. Render each PDF page to PNG at 110 DPI with `pdftoppm`.
+6. Render each PDF page to PNG at 110 DPI with `pdftoppm` and verify that exactly one preview exists per PDF page.
 7. Upload DOCX, PDF, and PNG previews as the `fopos-daily-plan-docx-visual-previews` Actions artifact for seven days.
 
 Run locally on a machine with LibreOffice Writer and Poppler installed:
