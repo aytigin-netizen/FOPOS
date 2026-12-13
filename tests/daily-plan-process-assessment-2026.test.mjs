@@ -21,9 +21,23 @@ test("her resmî süreç bileşeni ayrı biçimlendirici kanıt ve öğretmen ka
     item.successIndicator.trim() &&
     item.feedbackAction.trim()
   ));
-  assert.notEqual(result[0].tool, result[1].tool);
-  assert.notEqual(result[1].tool, result[2].tool);
-  assert.notEqual(result[2].tool, result[3].tool);
+  assert.equal(new Set(result.map((item) => item.tool)).size, components.length);
+});
+
+test("varlık felsefesi çıktısının dört süreç bileşeni birbirinden farklı kanıt üretir", () => {
+  const result = buildProcessAlignedAssessment([
+    { step: "a", description: "Varlık felsefesinin konusunu ve temel kavramlarını açıklar." },
+    { step: "b", description: "Varlık felsefesinin temel problemlerini açıklar." },
+    { step: "c", description: "Varlık felsefesinin temel problemlerine yönelik düşünce ve argümanları değerlendirir." },
+    { step: "ç", description: "Varlık felsefesiyle ilgili metinlerde yer alan kavram, problem ve argümanları inceler." },
+  ]);
+
+  assert.match(result[0].tool, /Kavram kontrolü/u);
+  assert.match(result[1].tool, /problem haritası/u);
+  assert.match(result[2].tool, /Argüman çözümleme/u);
+  assert.match(result[3].tool, /metin inceleme formu/u);
+  assert.equal(new Set(result.map((item) => item.tool)).size, 4);
+  assert.match(result[3].successIndicator, /metne dayanarak/u);
 });
 
 test("ilişki kurma ve ürün oluşturma eylemleri kendilerine uygun kanıtlarla eşleşir", () => {
