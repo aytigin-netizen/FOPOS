@@ -112,14 +112,21 @@ test("günlük plan tabloları genişlik, hücre ve satır bölünmesi sözleşm
           type: attributes.match(/\bw:type="([^"]+)"/u)?.[1],
         }));
         assert.ok(cells.length > 0, `${subjectCode}: tablo ${tableIndex + 1}, satır ${rowIndex + 1} hücre genişliği tanımı içermeli`);
-        const invalidWidths = widths.filter((cell) => cell.type !== "auto" && cell.width !== undefined && !(Number.isFinite(Number(cell.width)) && Number(cell.width) > 0));
+        const invalidWidths = widths.filter((cell) => {
+          if (cell.type === "auto" || cell.width === undefined) return false;
+          const numeric = Number(cell.width);
+          const percent = /^\\d+(?:\\.\\d+)?%$/u.test(cell.width);
+          return !(Number.isFinite(numeric) && numeric > 0) && !percent;
+        });
         assert.deepEqual(invalidWidths, [], `${subjectCode}: geçersiz hücre genişliği: ${JSON.stringify(invalidWidths)}`);
-        const percentageWidths = widths.filter((cell) => cell.type === "pct").map((cell) => Number(cell.width));
-        if (percentageWidths.length === widths.length) {
+        const percentageCells = widths.filter((cell) => cell.type === "pct");
+        if (percentageCells.length === widths.length) {
+          const hasPercentSuffix = percentageCells.every((cell) => cell.width?.endsWith("%"));
+          const percentageWidths = percentageCells.map((cell) => Number.parseFloat(cell.width));
           assert.ok(percentageWidths.every((width) => Number.isFinite(width) && width > 0), `${subjectCode}: yüzde hücre genişlikleri pozitif olmalı`);
           assert.equal(
             percentageWidths.reduce((sum, width) => sum + width, 0),
-            5000,
+            hasPercentSuffix ? 100 : 5000,
             `${subjectCode}: tablo ${tableIndex + 1}, satır ${rowIndex + 1} yüzde genişlikleri toplamı %100 olmalı`,
           );
         }
