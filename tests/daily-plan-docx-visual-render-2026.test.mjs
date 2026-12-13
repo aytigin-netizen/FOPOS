@@ -49,11 +49,10 @@ function assertPdfTextInsidePage(bboxXml, subjectCode) {
     const words = [...pageContent.matchAll(/<word\b([^>]*)>/gu)];
     assert.ok(words.length > 0, `${subjectCode}: ${pageIndex + 1}. sayfada metin bulunmalı`);
     for (const [wordIndex, [, attributes]] of words.entries()) {
-      const read = (name) => Number(attributes.match(new RegExp(`\\\\b${name}="([\\\\d.]+)"`,"u"))?.[1]);
-      const xMin = read("xMin");
-      const yMin = read("yMin");
-      const xMax = read("xMax");
-      const yMax = read("yMax");
+      const coordinates = Object.fromEntries(
+        [...attributes.matchAll(/([A-Za-z]+)="([\\d.]+)"/gu)].map(([, name, value]) => [name, Number(value)]),
+      );
+      const { xMin, yMin, xMax, yMax } = coordinates;
       assert.ok(
         [xMin, yMin, xMax, yMax].every(Number.isFinite) &&
           xMin >= -0.5 && yMin >= -0.5 &&
