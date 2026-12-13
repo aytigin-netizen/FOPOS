@@ -20,7 +20,8 @@
 // belgesi §10'da) ve canlı işaret defterindeki #325 satırları.
 
 export const RUNTIME_PACKAGE_ACTIVATION_SUMMARY: readonly string[] = Object.freeze([
-  "philosophy@2026.1=enabled",\n  "philosophy@2026.2=disabled",
+  "philosophy@2026.1=enabled",
+  "philosophy@2026.2=disabled",
   "sociology@2026.1=enabled",
   "psychology@2026.1=enabled",
   "logic@2026.1=enabled",
