@@ -45,12 +45,14 @@ test("aktivasyon tablosu tek kaynaktan: dört ders açık (4. adım)", () => {
     [...RUNTIME_PACKAGE_ACTIVATION_SUMMARY],
     [
       "philosophy@2026.1=enabled",
+      "philosophy@2026.2=disabled",
       "sociology@2026.1=enabled",
       "psychology@2026.1=enabled",
       "logic@2026.1=enabled",
     ],
   );
   assert.equal(runtimePackageActivated("philosophy"), true);
+  assert.equal(runtimePackageActivated("philosophy", "2026.2"), false);
   assert.equal(runtimePackageActivated("sociology"), true);
   assert.equal(runtimePackageActivated("psychology"), true);
   assert.equal(runtimePackageActivated("logic"), true);
@@ -58,7 +60,7 @@ test("aktivasyon tablosu tek kaynaktan: dört ders açık (4. adım)", () => {
   // Kayıt, aktivasyondan ayrı bir katmandır: kapı açıkken de kayıt defteri aynıdır.
   assert.deepEqual(
     [...registeredRuntimePackageKeys()].sort(),
-    ["logic@2026.1", "philosophy@2026.1", "psychology@2026.1", "sociology@2026.1"],
+    ["logic@2026.1", "philosophy@2026.1", "philosophy@2026.2", "psychology@2026.1", "sociology@2026.1"],
   );
 });
 
@@ -69,6 +71,11 @@ test("Psikoloji ve Mantık paketleri kayıtlıdır ve 4. adımda yüklenir", () 
   // Branş kaydı da vardır: kayıt, aktivasyondan ayrı bir katmandır.
   assert.ok(getCurriculumRegistration("psychology", "2026.1"), "psikoloji branş kaydı olmalı");
   assert.ok(getCurriculumRegistration("logic", "2026.1"), "mantık branş kaydı olmalı");
+  assert.ok(getCurriculumRegistration("philosophy", "2026.2"), "2026.2 aday branş kaydı olmalı");
+  assert.throws(
+    () => loadPackage({ disciplineCode: "philosophy", datasetVersion: "2026.2" }),
+    /aktivasyon kapısı kapalı/u,
+  );
   // Kapı açık olduğu için yükleme artık fırlatmaz ve doğru paketi döner.
   for (const disciplineCode of ["psychology", "logic"]) {
     assert.equal(

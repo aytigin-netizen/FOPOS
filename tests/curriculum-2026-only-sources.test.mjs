@@ -14,9 +14,9 @@ const normalize = (text) => text.normalize("NFKC")
 
 test("desteklenmeyen sürüm paketi ve kaynak verisi yoktur; eski sürüm yeni kaynağa sessizce düşmez", async () => {
   const dataFiles = (await readdir(new URL("app/data/", root))).filter((path) => /^felsefe_curriculum_/u.test(path));
-  assert.deepEqual(dataFiles.sort(), ["felsefe_curriculum_2026.json", "felsefe_curriculum_2026_transition.json"]);
+  assert.deepEqual(dataFiles.sort(), ["felsefe_curriculum_2026.json", "felsefe_curriculum_2026_2.json", "felsefe_curriculum_2026_transition.json"]);
   const packageFiles = await readdir(new URL("src/curriculum-packages/", root));
-  assert.deepEqual(packageFiles.filter((path) => /^philosophy-/u.test(path)), ["philosophy-2026.ts"]);
+  assert.deepEqual(packageFiles.filter((path) => /^philosophy-/u.test(path)).sort(), ["philosophy-2026-2.ts", "philosophy-2026.ts"]);
   assert.equal(getOfficialSource("meb:philosophy:unsupported"), null);
   assert.ok(listOfficialSources().every((source) => source.datasetVersion === "2026.1"));
   assert.throws(() => loadPackage({ disciplineCode: "philosophy", datasetVersion: "0000.1" }));

@@ -636,6 +636,15 @@ doğrulandı: ad ve tarih aynı istemci parçasında).
 öğretmen havuz onayı → merge + deploy + canlı ölçüm. Açık maddeler: Psikoloji/Mantık aktivasyon
 kararı (2-5. adımlar); FEL.10.3.1 havuzundaki 74 benzer tırnak deseni (onaylı içerik, ayrı inceleme).
 
+## 13 Aralık 2026 — 2026.2 Felsefe aday kataloğu dalda kaydedildi (gönderen: Copilot)
+
+`feat/tymm-2026-2-philosophy-runtime` dalına `app/data/felsefe_curriculum_2026_2.json`
+eklendi. Dosya katalog sürümü 1.0.1, dataset sürümü 2026.2 ve
+`candidate-not-activated` durumundadır; etkin 2026.1 kaynak değiştirilmedi. JSON
+ayrıştırma ve sayım doğrulaması geçti: 15 ünite, 22 çıktı, 333 ünite bileşeni,
+294 çıktı-bileşen bağlantısı, 120 ünite-bileşen bağlantısı, 15 öğrenme deneyimi,
+15 farklılaştırma ve 22 uygulama bloğu.
+
 ## 12 Aralık 2026 — FEL.10.8.1 havuz onayı canlıda (gönderen: MCode)
 
 **Canlı ölçüm.** PR #321 → main `22e2e22`; CI ve Deploy **yeşil**. Canlı Workers sürümü
@@ -653,3 +662,12 @@ contractBaseline 1071.
 **Sıradaki iş.** FEL.10.9.1 havuz taslağı (4 bileşen × 30 = 120 özgün görev, kapı kapalı yazılır) →
 öğretmen havuz onayı → merge + deploy + canlı ölçüm. Açık maddeler: Psikoloji/Mantık aktivasyon
 kararı (2-5. adımlar); FEL.10.3.1 havuzundaki 74 benzer tırnak deseni (onaylı içerik, ayrı inceleme).
+## 13 Aralık 2026 — 2026.2 aday paket ve runtime adaptörü (gönderen: ChatGPT)
+
+PR #346 dalında 2026.2 kataloğu ayrı `CANDIDATE` pakete dönüştürüldü. Paket 15 ünite, 22 çıktı,
+öğrenme yaşantıları, farklılaştırma ve 22 çıktı uygulama metnini korur. Loader ve registry kaydı
+eklendi; `philosophy@2026.2=disabled` kapısı kapalıdır. Varsayılan bağlam 2026.1 kalır.
+2026.2 runtime adaptörü ve faz kataloğu yolu kapı arkasında tanımlandı. Kaynak SHA uyuşmazlığı
+nedeniyle resmî kaynak kayıt defterine eklenmedi ve VERIFIED yapılmadı. Yeni sözleşme testleri
+paket bütünlüğünü, 22 çıktının 80 dakikalık faz kapsamasını ve kapalı kapıyı denetler.
+CI run #935 başarılı: 1.105 sözleşme testi + derleme sonrası 1.272 test geçti; typecheck, lint ve build başarılı (lintte mevcut uyarılar sürüyor). PR açık; merge veya dağıtım yapılmadı.

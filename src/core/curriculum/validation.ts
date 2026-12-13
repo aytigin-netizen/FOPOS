@@ -67,7 +67,7 @@ export function validateCurriculumPackage(value: CurriculumPackage) {
   if (!value.manifest.datasetVersion.trim()) {
     throw new Error("Müfredat paketinin veri seti sürümü gereklidir.");
   }
-  if (!new Set(["ACTIVE", "ARCHIVED"]).has(value.manifest.lifecycle)) {
+  if (!new Set(["ACTIVE", "ARCHIVED", "CANDIDATE"]).has(value.manifest.lifecycle)) {
     throw new Error("Müfredat paketinin yaşam döngüsü geçersiz.");
   }
   if (

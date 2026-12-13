@@ -3,6 +3,7 @@ import type {
   CurriculumPackageSelector,
 } from "./package-types.ts";
 import { philosophy2026Package } from "../../curriculum-packages/philosophy-2026.ts";
+import { philosophy2026_2Package } from "../../curriculum-packages/philosophy-2026-2.ts";
 import { validateCurriculumPackage } from "./validation.ts";
 import { sociology2026Package } from "../../curriculum-packages/sociology-2026.ts";
 import { logic2026Package } from "../../curriculum-packages/logic-2026.ts";
@@ -28,6 +29,7 @@ export function curriculumDatasetKey(selector: CurriculumPackageSelector): strin
 // Kayıt defteri kapıdan bağımsızdır: kapı kapalı bir paket kayıtlı kalır ama yüklenmez.
 const packages: Readonly<Record<string, CurriculumPackage>> = Object.freeze({
   [curriculumDatasetKey({ disciplineCode: "philosophy", datasetVersion: "2026.1" })]: philosophy2026Package,
+  [curriculumDatasetKey({ disciplineCode: "philosophy", datasetVersion: "2026.2" })]: philosophy2026_2Package,
   [curriculumDatasetKey({ disciplineCode: "sociology", datasetVersion: "2026.1" })]: sociology2026Package,
   [curriculumDatasetKey({ disciplineCode: "psychology", datasetVersion: "2026.1" })]: psychology2026Package,
   [curriculumDatasetKey({ disciplineCode: "logic", datasetVersion: "2026.1" })]: logic2026Package,

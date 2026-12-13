@@ -1,0 +1,99 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import candidateCatalog from "../app/data/felsefe_curriculum_2026_2.json" with { type: "json" };
+import { philosophy2026_2Package } from "../src/curriculum-packages/philosophy-2026-2.ts";
+import { validateCurriculumPackage } from "../src/core/curriculum/validation.ts";
+import { loadPackage, registeredRuntimePackageKeys } from "../src/core/curriculum/package-loader.ts";
+import { runtimePackageActivated } from "../src/core/curriculum/runtime-activation.ts";
+import { adaptPhilosophy2026_2PackageToRuntimeUnits, getCurriculumContext } from "../app/data/curriculum-runtime.ts";
+import { phaseCatalogForDataset } from "../app/modules/lesson-studio/phase-catalog-runtime.ts";
+import { philosophyPhaseCatalog2026 } from "../app/modules/lesson-studio/phase-catalog-2026.ts";
+
+const outcomeCodes = philosophy2026_2Package.units.flatMap((unit) =>
+  unit.outcomes.map((outcome) => outcome.code),
+);
+
+test("2026.2 aday paketi canonical paket sözleşmesini karşılar", () => {
+  const validated = validateCurriculumPackage(structuredClone(philosophy2026_2Package));
+  assert.equal(validated.manifest.datasetVersion, "2026.2");
+  assert.equal(validated.manifest.lifecycle, "CANDIDATE");
+  assert.equal(validated.manifest.verification.status, "UNVERIFIED");
+  assert.equal(validated.manifest.verification.verifiedAt, null);
+  assert.equal(validated.units.length, 15);
+  assert.equal(outcomeCodes.length, 22);
+  assert.equal(new Set(outcomeCodes).size, 22);
+  assert.deepEqual(
+    Object.fromEntries(Object.entries(validated.manifest.grades).map(([grade, summary]) => [
+      grade,
+      [summary.unitCount, summary.learningOutcomeCount, summary.instructionHours, summary.schoolBasedPlanningHours],
+    ])),
+    {
+      "10": [9, 10, 68, 4],
+      "11": [6, 12, 68, 4],
+    },
+  );
+});
+
+test("2026.2 kaynak içeriği ünite düzeyindeki yaşantı, farklılaştırma ve çıktı uygulamalarını korur", () => {
+  assert.equal(candidateCatalog.learning_experiences.length, 15);
+  assert.equal(candidateCatalog.differentiation.length, 15);
+  assert.equal(candidateCatalog.application_blocks.length, 22);
+  for (const unit of philosophy2026_2Package.units) {
+    assert.ok(unit.learningTeachingExperiences?.basicAssumptions, unit.code);
+    assert.ok(unit.learningTeachingExperiences?.preAssessment, unit.code);
+    assert.ok(unit.learningTeachingExperiences?.bridging, unit.code);
+    assert.ok(unit.differentiation?.support, unit.code);
+    assert.ok(unit.differentiation?.enrichment, unit.code);
+    assert.ok(unit.learningTeachingExperiences?.applications, unit.code);
+  }
+});
+
+test("2026.2 runtime adaptörü kaynak verisini 15 çalışma ünitesine dönüştürür", () => {
+  const runtimeUnits = adaptPhilosophy2026_2PackageToRuntimeUnits(philosophy2026_2Package);
+  assert.equal(runtimeUnits.length, 15);
+  assert.equal(runtimeUnits.flatMap((unit) => unit.outcomes).length, 22);
+  for (const unit of runtimeUnits) {
+    assert.equal(unit.subjectCode, "philosophy");
+    assert.ok(unit.keywords.length > 0, unit.code);
+    assert.ok(unit.contentFramework.length > 0, unit.code);
+    assert.ok(unit.competencyFramework.fieldSkills.length > 0, unit.code);
+    assert.ok(unit.learningTeachingExperiences.basicAssumptions, unit.code);
+    assert.ok(unit.learningTeachingExperiences.preAssessment, unit.code);
+    assert.ok(unit.learningTeachingExperiences.bridging, unit.code);
+    assert.ok(unit.differentiation.support, unit.code);
+    assert.ok(unit.differentiation.enrichment, unit.code);
+    assert.ok(unit.application, unit.code);
+    assert.ok(unit.methods.length > 0, unit.code);
+    assert.ok(unit.evidence, unit.code);
+  }
+});
+
+test("2026.2 için 22 çıktı mevcut felsefe aşama kataloğunda eşleşir ve 80 dakikayı tamamlar", () => {
+  for (const code of outcomeCodes) {
+    const phases = philosophyPhaseCatalog2026[code];
+    assert.ok(phases?.length, code);
+    assert.equal(phases.reduce((total, phase) => total + phase.duration, 0), 80, code);
+  }
+});
+
+test("2026.2 paketi kayıtlıdır ancak doğrulama ve aktivasyon kapısı kapalıdır", () => {
+  assert.ok(registeredRuntimePackageKeys().includes("philosophy@2026.2"));
+  assert.equal(runtimePackageActivated("philosophy", "2026.2"), false);
+  assert.throws(
+    () => loadPackage({ disciplineCode: "philosophy", datasetVersion: "2026.2" }),
+    /aktivasyon kapısı kapalı/u,
+  );
+  assert.throws(() => phaseCatalogForDataset("philosophy", "2026.2"));
+  assert.throws(
+    () => getCurriculumContext("philosophy", undefined, "2026.2"),
+    /aktivasyon kapısı kapalı/u,
+  );
+});
+
+test("varsayılan Felsefe çalışma zamanı 2026.1 olarak kalır", () => {
+  const context = getCurriculumContext("philosophy");
+  assert.equal(context.datasetVersion, "2026.1");
+  assert.equal(context.units.length, 15);
+  assert.equal(context.units.flatMap((unit) => unit.outcomes).length, 22);
+  assert.equal(runtimePackageActivated("philosophy", "2026.1"), true);
+});
