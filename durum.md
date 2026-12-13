@@ -662,3 +662,12 @@ contractBaseline 1071.
 **Sıradaki iş.** FEL.10.9.1 havuz taslağı (4 bileşen × 30 = 120 özgün görev, kapı kapalı yazılır) →
 öğretmen havuz onayı → merge + deploy + canlı ölçüm. Açık maddeler: Psikoloji/Mantık aktivasyon
 kararı (2-5. adımlar); FEL.10.3.1 havuzundaki 74 benzer tırnak deseni (onaylı içerik, ayrı inceleme).
+## 13 Aralık 2026 — 2026.2 aday paket ve runtime adaptörü (gönderen: ChatGPT)
+
+PR #346 dalında 2026.2 kataloğu ayrı `CANDIDATE` pakete dönüştürüldü. Paket 15 ünite, 22 çıktı,
+öğrenme yaşantıları, farklılaştırma ve 22 çıktı uygulama metnini korur. Loader ve registry kaydı
+eklendi; `philosophy@2026.2=disabled` kapısı kapalıdır. Varsayılan bağlam 2026.1 kalır.
+2026.2 runtime adaptörü ve faz kataloğu yolu kapı arkasında tanımlandı. Kaynak SHA uyuşmazlığı
+nedeniyle resmî kaynak kayıt defterine eklenmedi ve VERIFIED yapılmadı. Yeni sözleşme testleri
+paket bütünlüğünü, 22 çıktının 80 dakikalık faz kapsamasını ve kapalı kapıyı denetler.
+CI/typecheck/lint/build sonucu henüz alınmadı; PR merge veya dağıtım yapılmadı.
