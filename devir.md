@@ -474,6 +474,14 @@ Psikoloji/Mantık aktivasyonu.
 Açık maddeler: Psikoloji/Mantık aktivasyon kararı (2-5. adımlar; bayrak kapalı kalır); FEL.10.3.1
 havuzundaki 74 benzer tırnak deseni (onaylı içerik — ayrı öğretmen incelemesi).
 
+## 13 Aralık 2026 — 2026.2 Felsefe aday kataloğu (gönderen: Copilot)
+
+`feat/tymm-2026-2-philosophy-runtime` dalında
+`app/data/felsefe_curriculum_2026_2.json` kaydedildi. Dosya kullanıcı ekinden
+`catalog_version: 1.0.1`, `dataset_version: 2026.2` ve
+`status: candidate-not-activated` olarak taşındı. Etkin 2026.1 kaynağı ve
+`package-lock.json` değişikliği bu kayda dahil edilmedi.
+
 ## 12 Aralık 2026 — FEL.10.8.1 havuz onaylandı, kapı açıldı (gönderen: MCode)
 
 Öğretmen FEL.10.8.1 görev havuzunu onayladı (Aytekin YILMAZ, 12 Aralık 2026); kayıt

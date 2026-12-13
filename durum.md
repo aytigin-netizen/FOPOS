@@ -636,6 +636,15 @@ doğrulandı: ad ve tarih aynı istemci parçasında).
 öğretmen havuz onayı → merge + deploy + canlı ölçüm. Açık maddeler: Psikoloji/Mantık aktivasyon
 kararı (2-5. adımlar); FEL.10.3.1 havuzundaki 74 benzer tırnak deseni (onaylı içerik, ayrı inceleme).
 
+## 13 Aralık 2026 — 2026.2 Felsefe aday kataloğu dalda kaydedildi (gönderen: Copilot)
+
+`feat/tymm-2026-2-philosophy-runtime` dalına `app/data/felsefe_curriculum_2026_2.json`
+eklendi. Dosya katalog sürümü 1.0.1, dataset sürümü 2026.2 ve
+`candidate-not-activated` durumundadır; etkin 2026.1 kaynak değiştirilmedi. JSON
+ayrıştırma ve sayım doğrulaması geçti: 15 ünite, 22 çıktı, 333 ünite bileşeni,
+294 çıktı-bileşen bağlantısı, 120 ünite-bileşen bağlantısı, 15 öğrenme deneyimi,
+15 farklılaştırma ve 22 uygulama bloğu.
+
 ## 12 Aralık 2026 — FEL.10.8.1 havuz onayı canlıda (gönderen: MCode)
 
 **Canlı ölçüm.** PR #321 → main `22e2e22`; CI ve Deploy **yeşil**. Canlı Workers sürümü
