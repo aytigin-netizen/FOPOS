@@ -76,6 +76,31 @@ test("2026.2 için 22 çıktı mevcut felsefe aşama kataloğunda eşleşir ve 8
   }
 });
 
+
+test("altı felsefi yazma çıktısı tamamlanmış metin ve revizyon kanıtı üretir", () => {
+  const writingOutcomeCodes = [
+    "FEL.11.1.2",
+    "FEL.11.2.2",
+    "FEL.11.3.2",
+    "FEL.11.4.2",
+    "FEL.11.5.2",
+    "FEL.11.6.2",
+  ];
+  for (const code of writingOutcomeCodes) {
+    const phases = philosophyPhaseCatalog2026[code];
+    assert.equal(phases.reduce((total, phase) => total + phase.duration, 0), 80, code);
+    const writing = phases.find((phase) => phase.label === "Felsefi Metin Yazma");
+    const revision = phases.find((phase) => phase.label === "Akran Dönütü ve Yansıtma");
+    assert.ok(writing, `${code}: yazma aşaması bulunamadı`);
+    assert.equal(writing.duration, 16, code);
+    assert.equal(writing.evidence, "Tamamlanmış kısa felsefi metin", code);
+    assert.ok(writing.facilitator.includes("ders sonrası tamamlama"), code);
+    assert.ok(revision, `${code}: revizyon aşaması bulunamadı`);
+    assert.equal(revision.duration, 5, code);
+    assert.equal(revision.evidence, "Revize edilmiş felsefi metin ve revizyon notu", code);
+  }
+});
+
 test("2026.2 paketi kayıtlıdır ancak doğrulama ve aktivasyon kapısı kapalıdır", () => {
   assert.ok(registeredRuntimePackageKeys().includes("philosophy@2026.2"));
   assert.equal(runtimePackageActivated("philosophy", "2026.2"), false);
