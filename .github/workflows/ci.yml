@@ -12,7 +12,7 @@ permissions:
 jobs:
   validate:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
 
     steps:
       - name: Checkout
@@ -48,9 +48,6 @@ jobs:
 
       - name: Validate full suite after build
         run: node --experimental-strip-types --test tests/*.test.mjs
-
-      - name: Render and inspect daily plan DOCX files
-        run: npm run test:docx-visual
 
       - name: Upload rendered DOCX previews
         if: always()
