@@ -27,6 +27,11 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Install DOCX rendering tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y libreoffice-writer poppler-utils fonts-liberation
+
       - name: Validate product contracts
         run: |
           set -o pipefail
@@ -43,6 +48,18 @@ jobs:
 
       - name: Validate full suite after build
         run: node --experimental-strip-types --test tests/*.test.mjs
+
+      - name: Render and inspect daily plan DOCX files
+        run: npm run test:docx-visual
+
+      - name: Upload rendered DOCX previews
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fopos-daily-plan-docx-visual-previews
+          path: artifacts/docx-visual/**
+          if-no-files-found: warn
+          retention-days: 7
 
       - name: Publish CI evidence summary
         run: npm run ci:evidence-summary
