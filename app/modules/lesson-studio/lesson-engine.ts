@@ -63,13 +63,6 @@ export const profiles: Record<ProfileKey, { label: string; description: string }
   },
 };
 
-const weeklyStages = [
-  "Problemi fark etme", "Temel kavramları ayırt etme", "Görüşleri karşılaştırma",
-  "Argümanları çözümleme", "Karşı örneklerle sınama", "Metin üzerinden muhakeme",
-  "Yeni duruma aktarma", "Sentez ve değerlendirme", "Ürün geliştirme", "Üniteyi yansıtma",
-  "Geri bildirimle geliştirme", "Ünite performansını tamamlama",
-];
-
 export function getWeekFocus(unit: Unit, week: number) {
   const sociologyFocus = unit.subjectCode === "sociology"
     ? getSociologyUnitWeekFocus(unit.code, week)
@@ -87,9 +80,9 @@ export function getWeekFocus(unit: Unit, week: number) {
   }
   const curriculumFocus = getUnitWeekFocus(unit.code, week);
   if (curriculumFocus) return curriculumFocus;
-  const first = unit.keywords[(week - 1) % unit.keywords.length];
-  const second = unit.keywords[week % unit.keywords.length];
-  return `${weeklyStages[week - 1]} • ${first}–${second}`;
+  throw new Error(
+    `${unit.subjectCode} / ${unit.code} / ${week}. hafta için doğrulanmış haftalık içerik odağı bulunamadı. Program-geneli içerik kaydı tamamlanmadan genel anahtar kelimelerden plan üretilemez.`,
+  );
 }
 
 function makePhases(unit: Unit, week: number): Omit<Phase, "id">[] {
