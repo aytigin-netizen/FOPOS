@@ -11,6 +11,15 @@ export type CurriculumRegistration = {
 
 const registrations = new Map<string, CurriculumRegistration>([
   [
+    "philosophy@2026.2",
+    {
+      discipline: { code: "philosophy", name: "Felsefe" },
+      datasetVersion: "2026.2",
+      supportedGrades: [10, 11],
+      load: () => loadPackage({ disciplineCode: "philosophy", datasetVersion: "2026.2" }),
+    },
+  ],
+  [
     "philosophy@2026.1",
     {
       discipline: { code: "philosophy", name: "Felsefe" },
