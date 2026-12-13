@@ -1,3 +1,11 @@
+## 13 Aralık 2026 — PR #344 ilk CI hatası düzeltildi (gönderen: ChatGPT)
+
+CI #920 (run 49098349334) kırmızı: 1105 testten 1104 geçti, yalnızca günlük plan DOCX
+sayfa geometrisi sözleşmesi eski 900 twip kenar boşluğunu beklediği için başarısız oldu.
+Üretim kodu 720 twip'e alınmıştı; test beklentisi güncellenmemişti. Sözleşme 720 twip'e
+uyarlandı (commit `a22df9d`). CI #921 yeniden başladı; sonucu bekleniyor. İlk hata DOCX render
+adımına ulaşmadığından bu koşuda önizleme artefaktı oluşmadı.
+
 ## 13 Aralık 2026 — Günlük plan DOCX sayfa yerleşimi düzeltmesi (gönderen: ChatGPT)
 
 #343 önizlemelerinin manuel incelemesinde Felsefe ve Mantık çıktılarında son sayfaya tek/az sayıda
