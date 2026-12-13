@@ -123,22 +123,6 @@ test("günlük plan tabloları genişlik, hücre ve satır bölünmesi sözleşm
             `${subjectCode}: tablo ${tableIndex + 1}, satır ${rowIndex + 1} yüzde genişlikleri toplamı %100 olmalı`,
           );
         }
-        const percentageWidths = widths.filter((cell) => cell.type === "pct" && cell.width !== undefined).map((cell) => Number(cell.width));
-        if (percentageWidths.length === widths.length) {
-          assert.equal(
-            percentageWidths.reduce((sum, width) => sum + width, 0),
-            5000,
-            `${subjectCode}: tablo ${tableIndex + 1}, satır ${rowIndex + 1} yüzde genişlikleri toplamı %100 olmalı`,
-          );
-        }
-        const percentageWidths = widths.filter((cell) => cell.type === "pct").map((cell) => Number(cell.width));
-        if (percentageWidths.length === widths.length) {
-          assert.equal(
-            percentageWidths.reduce((sum, width) => sum + width, 0),
-            5000,
-            `${subjectCode}: tablo ${tableIndex + 1}, satır ${rowIndex + 1} yüzde genişlikleri toplamı %100 olmalı`,
-          );
-        }
       }
     }
 
