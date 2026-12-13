@@ -613,7 +613,7 @@ const catalog2026Source: Record<string, PhaseDefinition[]> = {
     application: "Yerel sorun için gözlem, haber veya güvenilir veri içeren kısa bir vaka dosyası sunar; öğrenciden üç yaklaşımın çözüm önerilerini karşılaştırmasını ister.",
     assessment: "Öğrencinin yerel çevre sorununu, seçtiği etik yaklaşımın değer ölçütünü ve önerisinin olası sonuçlarını kanıtla ilişkilendirmesini ister.",
     evidence: "Yerel çevre vakası, üç yaklaşım karşılaştırması ve gerekçeli çözüm önerisi",
-  })
+  }),
   "FEL.11.1.2": makeThoughtPhases({
     opening: "Çevreye karşı sorumluluğumuzu hangi ilke temellendirmelidir",
     concepts: "çevre, doğa, değer, sorumluluk ve sürdürülebilirlik",
@@ -637,7 +637,7 @@ const catalog2026Source: Record<string, PhaseDefinition[]> = {
     application: "Öğrencinin seçtiği bir teknoloji için kullanım öncesi-sonrası deneyim, veri/mahremiyet ve değer etkilerini içeren bir etki matrisi hazırlatır.",
     assessment: "Teknolojinin tarafsız olup olmadığına ilişkin öğrencinin görüşünü en az iki etki alanı, bir gerekçe ve bir karşı örnekle değerlendirmesini ister.",
     evidence: "Gündelik teknoloji vaka incelemesi ve ontolojik-aksiyolojik etki matrisi",
-  })
+  }),
   "FEL.11.2.2": makeThoughtPhases({
     opening: "İyi bir teknolojik gelecek hangi değerleri korumalıdır",
     concepts: "tekhne, teknoloji, ontolojik anlam, yabancılaşma, teknoloji taraftarlığı, teknoloji karşıtlığı, zaman ve mekân, mahremiyet, güvenlik, sorumluluk ve ahlaki eylem",
@@ -661,7 +661,7 @@ const catalog2026Source: Record<string, PhaseDefinition[]> = {
     application: "Kurgusal bir gündelik karar senaryosunda hangi önermelerin bilgi, inanç veya değer yargısı olduğunu sınıflandırıp gerekçelerini gösteren ilişki haritası hazırlatır.",
     assessment: "Öğrencinin seçtiği yaklaşımı kavramsal ayrım, tutarlı gerekçe ve karşı görüşü doğru temsil etme ölçütleriyle değerlendirmesini ister.",
     evidence: "Gündelik karar senaryosu ve akıl–inanç gerekçelendirme haritası",
-  })
+  }),
   "FEL.11.3.2": makeThoughtPhases({
     opening: "Akıl ve inanç arasında nasıl bir ilişki kurulmalıdır",
     concepts: "akıl, inanç, gönül, eleştiri, gerekçe ve tutarlılık",
@@ -685,7 +685,7 @@ const catalog2026Source: Record<string, PhaseDefinition[]> = {
     application: "Öğrencinin seçtiği kısa edebî parçadan felsefi problem, temel iddia, dayanak ve gündelik yaşamdaki karşılığını içeren inceleme formu oluşturmasını sağlar.",
     assessment: "Metin yorumunu metinden somut bir ayrıntı, doğru kavram kullanımı ve gerekçeli felsefi çıkarımla desteklemesini ister.",
     evidence: "Edebî metinden hareketle felsefi problem ve yaşam bağlantısı inceleme formu",
-  })
+  }),
   "FEL.11.4.2": makeThoughtPhases({
     opening: "Felsefi bir düşünce edebî biçimle nasıl dönüştürülür",
     concepts: "edebiyat, felsefe, felsefi roman, felsefi şiir, kurmaca, imge, kavram, tez ve argüman",
@@ -709,7 +709,7 @@ const catalog2026Source: Record<string, PhaseDefinition[]> = {
     application: "Öğrencinin kişisel ve mahrem deneyim paylaşmasını zorunlu tutmadan, bir karakterin yaşam tercihlerini iki felsefi yaklaşımla değerlendiren gerekçeli karşılaştırma çizelgesi hazırlatır.",
     assessment: "Öğrencinin bir yaklaşımı kavramsal doğruluk, gerekçe, karşı görüş ve yaşam durumuna uygulanabilirlik ölçütleriyle değerlendirmesini ister.",
     evidence: "Kurgusal yaşam durumu üzerinden anlam yaklaşımları karşılaştırması",
-  })
+  }),
   "FEL.11.5.2": makeThoughtPhases({
     opening: "İnsan kendi hayatına nasıl anlam verebilir",
     concepts: "anlam, mutluluk, varoluş, özgürlük, sorumluluk, kendi olma ve yabancılaşma",
@@ -733,7 +733,7 @@ const catalog2026Source: Record<string, PhaseDefinition[]> = {
     application: "Bir okul, kamusal alan veya dijital ortam kuralına ilişkin kurgusal vakayı hak, özgürlük, eşitlik ve hakkaniyet ölçütleriyle değerlendiren karar matrisi hazırlatır.",
     assessment: "Öğrencinin vakaya ilişkin kararını ilgili hukuk yaklaşımı, hak ilkesi, gerekçe ve olası itirazla temellendirmesini ister.",
     evidence: "Gündelik hak ve adalet vakası için doğal-pozitif hukuk karşılaştırma matrisi",
-  })
+  }),
   "FEL.11.6.2": makeThoughtPhases({
     opening: "Hak ve özgürlüklerin hukuksal temeli ne olmalıdır",
     concepts: "hak, özgürlük, hukuk, adalet, hakkaniyet, sorumluluk ve meşruiyet",
