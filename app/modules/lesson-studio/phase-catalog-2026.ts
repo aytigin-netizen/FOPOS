@@ -93,6 +93,50 @@ function makeDomainPhases(flow: DomainFlow): PhaseDefinition[] {
 }
 
 
+type DomainFlowDesign = Readonly<{
+  inquiry: string;
+  reasoning: string;
+  application: string;
+  assessment: string;
+  evidence: string;
+}>;
+
+function makeDomainSpecificPhases(
+  flow: DomainFlow,
+  design: DomainFlowDesign,
+): PhaseDefinition[] {
+  const phases = makeDomainPhases(flow);
+  phases[2] = {
+    label: "Alan Problemine Yönelik Sorgulama",
+    duration: 12,
+    facilitator: design.inquiry,
+    learner: "Problemin varsayımlarını, farklı yanıtlarını ve bu yanıtların sonuçlarını karşılaştırır.",
+    evidence: "Alan problemine yönelik sorgulama notu",
+  };
+  phases[4] = {
+    label: "Alan-Özgü Felsefi Muhakeme",
+    duration: 17,
+    facilitator: design.reasoning,
+    learner: "En az iki felsefi yaklaşımı ölçüt, gerekçe ve karşı örnek kullanarak değerlendirir.",
+    evidence: design.evidence,
+  };
+  phases[5] = {
+    label: "Metin İncelemesi ve Alan Uygulaması",
+    duration: 10,
+    facilitator: design.application,
+    learner: "Alanla ilgili kısa felsefi metinde kavram, problem ve argümanları belirler; bunları yeni bir duruma aktarır.",
+    evidence: "Alan-özgü metin inceleme ve uygulama ürünü",
+  };
+  phases[6] = {
+    label: "Biçimlendirici Değerlendirme",
+    duration: 8,
+    facilitator: design.assessment,
+    learner: "Alan-özgü ürününü kavramsal doğruluk, gerekçelendirme ve argüman değerlendirme ölçütleriyle gözden geçirir.",
+    evidence: design.evidence,
+  };
+  return phases;
+}
+
 function makeThoughtPhases(flow: DomainFlow): PhaseDefinition[] {
   const phases = makeDomainPhases(flow);
   // 80 dakikalık akışta yazma çıktısı taslakta bırakılmaz:
@@ -479,7 +523,7 @@ const catalog2026Source: Record<string, PhaseDefinition[]> = {
       evidence: "Epistemolojik sonuç ve çıkış sorusu",
     },
   ],
-  "FEL.10.5.1": makeDomainPhases({
+  "FEL.10.5.1": makeDomainSpecificPhases({
     opening: "Bir eylemi ahlaken doğru yapan nedir",
     concepts: "ahlak, etik, iyi, kötü, erdem, özgürlük, sorumluluk ve vicdan",
     problems: "evrensel ahlak yasasının imkânı ve insanın özgürlüğü",
@@ -487,8 +531,14 @@ const catalog2026Source: Record<string, PhaseDefinition[]> = {
     application: "bir ahlaki ikilemi özgürlük ve sorumluluk açısından çözümle",
     textFocus: "ahlaki ölçütler ve özgürlük argümanları",
     evidence: "Ahlaki ikilem muhakeme kartı",
+  }, {
+    inquiry: "Farklı kültürlerde ahlaken kabul edilen davranış örneklerini karşılaştırır; evrensel ahlak yasasının imkânını Sokratik sorularla tartıştırır.",
+    reasoning: "Evrensel ahlak yasasını kabul eden ve etmeyen yaklaşımları (Sokrates, Farabi, Kant, Mill; Epiküros, Hobbes, Stirner, Bentham) karşılaştırmalı bilgi kartlarıyla inceletir; özgürlük ve sorumluluk argümanlarını tutarlılık bakımından sorgulatır.",
+    application: "Öğrencilerin Gyges'in Yüzüğü veya dijital ortamda sorumluluk örneği üzerinden ahlaki ikilemi çözümlemesini; eylem, niyet, özgürlük ve sorumluluk bağını gerekçelendirmesini sağlar.",
+    assessment: "Bir ahlaki ikilem için karar, evrenselleştirilebilir ilke, özgürlük-sorumluluk gerekçesi ve olası itiraz içeren kısa muhakeme görevi uygular.",
+    evidence: "Ahlaki ikilem çözümlemesi: karar, ilke, gerekçe ve itiraz",
   }),
-  "FEL.10.6.1": makeDomainPhases({
+  "FEL.10.6.1": makeDomainSpecificPhases({
     opening: "Bir şeyi sanat eseri yapan nedir",
     concepts: "estetik, güzellik, sanat, sanat eseri, sanatçı ve estetik yargı",
     problems: "sanatın ne olduğu, güzellik ve ortak estetik yargıların imkânı",
@@ -496,8 +546,14 @@ const catalog2026Source: Record<string, PhaseDefinition[]> = {
     application: "seçilen bir eseri iki estetik yaklaşım açısından yorumla",
     textFocus: "sanat tanımları ve estetik yargı argümanları",
     evidence: "Görsel eser felsefi inceleme formu",
+  }, {
+    inquiry: "Bir sanat eserinin ne olduğu probleminde taklit, yaratım ve oyun kuramlarını karşılaştırır; aynı nesnenin kopyası ve yaratıcı yorumu arasındaki farkı sorgulatır.",
+    reasoning: "Taklit, yaratım ve oyun olarak sanat yaklaşımlarının iddia ve gerekçelerini; güzelliğin öznel-nesnel niteliğini ve ortak estetik yargıların imkânını karşı örneklerle tartıştırır.",
+    application: "Bir resim, heykel, şiir, ebru veya müzik eserini seçtirir; öğrencinin eseri sanat kuramlarından en az ikisiyle yorumlayıp estetik yargısının dayanaklarını metin ve görsel kanıtla göstermesini sağlar.",
+    assessment: "Öğrencinin esere ilişkin estetik yargısını, kullandığı ölçütleri ve karşı yaklaşımın itirazını içeren kısa eser inceleme formunu değerlendirir.",
+    evidence: "Eser incelemesi: sanat kuramı, estetik ölçüt ve gerekçeli yargı",
   }),
-  "FEL.10.7.1": makeDomainPhases({
+  "FEL.10.7.1": makeDomainSpecificPhases({
     opening: "Siyasal iktidarı meşru yapan nedir",
     concepts: "adalet, birey, devlet, eşitlik, iktidar, özgürlük, toplum ve ütopya",
     problems: "devletin kökeni, iktidarın kaynağı ve meşruiyeti, ideal düzen ve ütopyalar",
@@ -505,8 +561,14 @@ const catalog2026Source: Record<string, PhaseDefinition[]> = {
     application: "adil bir toplumsal düzen için gerekçeli ilke önerileri oluştur",
     textFocus: "devlet, meşruiyet ve ideal düzen görüşleri",
     evidence: "Adil düzen ilkeleri ve gerekçe tablosu",
+  }, {
+    inquiry: "Düzen ihtiyacı, güvenlik ve birlikte yaşama zorunluluğunu içeren durum kartlarıyla devletin ortaya çıkışını ve iktidarın hangi temele dayandığını sorgulatır.",
+    reasoning: "Devletin kökeni, iktidarın kaynağı ve meşruiyet yaklaşımlarını karşılaştırır; günlük toplumsal sorunlar üzerinden adalet, eşitlik, özgürlük ve güvenlik ilkelerinin çatışan gerekçelerini tartıştırır.",
+    application: "Bir toplumsal sorun için adil düzen ilkeleri geliştirtir; ütopya kavramını ve türlerini kullanarak bu ilkeleri kısa bir ideal toplum tasarımına dönüştürür.",
+    assessment: "Öğrencinin düzen tasarımında devletin meşruiyet dayanağını, hak ve özgürlük güvencelerini, adalet ilkesini ve olası itirazı açıklamasını ister.",
+    evidence: "Meşruiyet gerekçesi ve adil toplum ilkeleri tablosu",
   }),
-  "FEL.10.8.1": makeDomainPhases({
+  "FEL.10.8.1": makeDomainSpecificPhases({
     opening: "İnanç ile akıl arasında nasıl bir ilişki vardır",
     concepts: "din, iman, inanç, kutsal, Tanrı, vahiy, mucize ve ibadet",
     problems: "Tanrı'nın varlığı, evrenin sonluluğu ve ruhun ölümsüzlüğü",
@@ -514,8 +576,14 @@ const catalog2026Source: Record<string, PhaseDefinition[]> = {
     application: "bir din felsefesi argümanını öncül, sonuç ve itirazlarıyla değerlendir",
     textFocus: "Tanrı'nın varlığına ilişkin görüş ve argümanlar",
     evidence: "Din felsefesi argüman çözümleme formu",
+  }, {
+    inquiry: "Din felsefesi ile teolojinin benzerlik ve farklılıklarını Venn diyagramıyla ayırt ettirir; Tanrı'nın varlığına ilişkin görüşleri ve temel problemleri kavramsal olarak sınırlandırır.",
+    reasoning: "Teizm, deizm, panteizm ve ateizmi; teleolojik, kozmolojik, ontolojik ve kötülük argümanlarını iddia, öncül, sonuç ve itiraz bakımından çözümler; evrenin sonluluğu-sonsuzluğu ve ruhun ölümsüzlüğü problemlerini ayrıca tartıştırır.",
+    application: "Bir argüman bilgi görseli veya kısa felsefi metin üzerinden öğrencinin öncül-sonuç şeması çıkarmasını ve argümanın güçlü-zayıf yanlarını gerekçeli değerlendirmesini sağlar.",
+    assessment: "Bir Tanrı argümanı ile evrenin sonluluğu veya ruhun ölümsüzlüğü probleminden birini seçtirir; kavram, argüman ve itiraz bağlantısını ölçer.",
+    evidence: "Din felsefesi argüman haritası: görüş, öncül, sonuç ve eleştiri",
   }),
-  "FEL.10.9.1": makeDomainPhases({
+  "FEL.10.9.1": makeDomainSpecificPhases({
     opening: "Bilimsel bilgiyi diğer bilgi türlerinden ayıran nedir",
     concepts: "bilim, bilimsel yöntem, gözlem, hipotez, kuram, yasa ve paradigma",
     problems: "bilimin ne olduğu ve bilimi oluşturan temel unsurlar",
@@ -523,6 +591,12 @@ const catalog2026Source: Record<string, PhaseDefinition[]> = {
     application: "bir bilimsel iddiayı gözlem, hipotez, kuram ve kanıt ilişkisiyle çözümle",
     textFocus: "bilimin yapısı, yöntemi ve değişimi",
     evidence: "Bilimsel iddia ve yöntem çözümleme şeması",
+  }, {
+    inquiry: "Bilim olan ve olmayan bilgi alanlarını sınıflandırma ölçütleriyle karşılaştırır; bilimin ne olduğu ve bilimsel bilginin sınırları üzerine tartışma yürütür.",
+    reasoning: "Klasik ve çağdaş bilim anlayışlarını karşılaştırır; Carnap, Popper ve Kuhn'un bilim anlayışlarını bilim-olmayan ayrımı, yanlışlanabilirlik, yöntem ve paradigma değişimi bakımından değerlendirir.",
+    application: "Bir bilimsel iddia için gözlem, hipotez, kuram ve kanıt ilişkisini gösteren yöntem akış diyagramı hazırlatır; farklı bilim anlayışlarının bu iddiayı nasıl değerlendireceğini karşılaştırır.",
+    assessment: "Bilimsel yöntem akışını ve seçilen bir bilim anlayışının iddiayı değerlendirme biçimini gerekçeli olarak açıklatan kısa görev uygular.",
+    evidence: "Bilim-olmayan ayrımı, yöntem akış diyagramı ve paradigma karşılaştırması",
   }),
 
   "FEL.11.1.1": makeDomainPhases({
