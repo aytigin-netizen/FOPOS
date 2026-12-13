@@ -100,7 +100,7 @@ async function createDailyPlan(subjectCode, subjectName, outputDirectory) {
   const info = run("pdfinfo", [pdfPath]);
   const pageCount = Number(info.match(/^Pages:\s+(\d+)/mu)?.[1]);
   assert.ok(Number.isInteger(pageCount) && pageCount > 0, `${subjectCode}: PDF sayfa sayısı belirlenmeli`);
-  assert.ok(pageCount <= 15, `${subjectCode}: günlük plan beklenmedik biçimde ${pageCount} sayfaya yayıldı`);
+  assert.ok(pageCount <= 4, `${subjectCode}: yatay günlük plan en fazla 4 sayfa olmalı; ölçülen: ${pageCount}`);
 
   const extractedText = run("pdftotext", ["-enc", "UTF-8", pdfPath, "-"]);
   for (const heading of [

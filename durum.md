@@ -1,3 +1,25 @@
+## 13 Aralık 2026 — PR #344 ilk CI hatası düzeltildi (gönderen: ChatGPT)
+
+CI #920 (run 49098349334) kırmızı: 1105 testten 1104 geçti, yalnızca günlük plan DOCX
+sayfa geometrisi sözleşmesi eski 900 twip kenar boşluğunu beklediği için başarısız oldu.
+Üretim kodu 720 twip'e alınmıştı; test beklentisi güncellenmemişti. Sözleşme 720 twip'e
+uyarlandı (commit `a22df9d`). CI #921 yeniden başladı; sonucu bekleniyor. İlk hata DOCX render
+adımına ulaşmadığından bu koşuda önizleme artefaktı oluşmadı.
+
+## 13 Aralık 2026 — Günlük plan DOCX sayfa yerleşimi düzeltmesi (gönderen: ChatGPT)
+
+#343 önizlemelerinin manuel incelemesinde Felsefe ve Mantık çıktılarında son sayfaya tek/az sayıda
+satır kaldığı, kullanılabilir sayfanın büyük bölümünün boş olduğu görüldü. Psikoloji ve Sosyoloji
+de benzer geniş beş sütunlu tablo sıkışması vardı. Kök neden: beş sütunlu biçimlendirici
+değerlendirme ve ders akışının A4 dikey sayfaya yerleştirilmesi.
+
+Düzeltme dalı: `fix/daily-plan-docx-pagination-2026`. Günlük plan DOCX sayfası A4 yatay, kenar boşlukları 720 twip
+olarak düzenlendi. Yapısal sözleşme yatay yönü doğrular; render regresyonu dört programın
+çıktısını en fazla 3 sayfayla sınırlar. Üretim kodu yalnız günlük plan DOCX dışa aktarımını etkiler.
+
+**Doğrulama durumu:** PR ve CI henüz açılmadı; LibreOffice render sonucuna göre sınır ve görünüm
+yeniden incelenecek. Bu değişiklik tamamlandı olarak işaretlenmemelidir.
+
 # FOPOS — Güncel düzeltme durumu
 
 ## 12 Aralık 2026 — FEL.10.3.1 havuzunun benzer tırnak deseni düzeltildi, K5 sözleşmesi eklendi (gönderen: Vibe Code)

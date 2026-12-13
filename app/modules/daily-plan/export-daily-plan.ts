@@ -25,6 +25,7 @@ export async function buildDailyPlanArtifact(
     Document,
     HeadingLevel,
     Packer,
+    PageOrientation,
     Paragraph,
     ShadingType,
     Table,
@@ -132,7 +133,10 @@ export async function buildDailyPlanArtifact(
     sections: [
       {
         properties: {
-          page: { margin: { top: 900, right: 900, bottom: 900, left: 900 } },
+          page: {
+            size: { orientation: PageOrientation.LANDSCAPE },
+            margin: { top: 720, right: 720, bottom: 720, left: 720 },
+          },
         },
         children: [
           new Paragraph({
