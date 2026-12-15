@@ -15,7 +15,7 @@ const integratedWorkflowSource = await readFile(
   new URL("./integrated-document-workflow-2026.test.mjs", import.meta.url),
   "utf8",
 );
-const curriculum = getCurriculumContext("philosophy");
+const curriculum = getCurriculumContext("philosophy", undefined, "2026.1");
 
 test("2026.2 sürüm temeli kabul kimliklerini sabit tutar", () => {
   assert.equal(baseline.schemaVersion, "1.0.0");
