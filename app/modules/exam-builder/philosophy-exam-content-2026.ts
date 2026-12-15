@@ -203,7 +203,7 @@ function generateContent(input: Input, registry: Record<string, Focus[]>, poolAp
   };
 }
 
-export function validPhilosophyExamTrace(unitCode: string, outcomeCode: string, step?: string, description?: string, datasetVersion = '2026.2') {
+export function validPhilosophyExamTrace(unitCode: string, outcomeCode: string, step?: string, description?: string, datasetVersion = '2026.1') {
   return findOutcome(unitCode, outcomeCode, datasetVersion)?.process_components?.some((comp) => comp.step === step && comp.description === description) ?? false;
 }
 
