@@ -3,8 +3,7 @@
 FOPOS, OPUS pedagojik işletim sistemi çekirdeğinin felsefe öğretimine yönelik
 ilk alan uygulamasıdır. Bu depo çalışan prototipi, sunucu veri katmanını,
 güvenlik sınırlarını ve etkin MEB 2026 Felsefe Dersi Öğretim Programı bağını birlikte taşır.
-`2026.1` tek resmî müfredat sürümüdür. Müfredat seçimi, doğrulama ve yeni
-belge üretimi yalnız bu sürüm üzerinden yürütülür.
+Felsefe için etkin varsayılan müfredat sürümü `2026.2`'dir; `2026.1` tarihsel/uyumluluk sürümü olarak korunur. Sosyoloji, Psikoloji ve Mantık `2026.1` paketlerini kullanır. Müfredat seçimi, doğrulama ve belge üretimi branşın etkin paket sürümüne bağlıdır.
 
 Dört dersin kullanıcı tarafından sağlanan 2026 PDF kaynakları ve SHA-256
 özetleri `sources/curriculum-2026/manifest.json` içinde kayıtlıdır. Felsefe ve
