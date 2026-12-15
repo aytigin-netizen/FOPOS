@@ -13,7 +13,7 @@ const outcomeCodes = philosophy2026_2Package.units.flatMap((unit) =>
   unit.outcomes.map((outcome) => outcome.code),
 );
 
-test("2026.2 aday paketi canonical paket sözleşmesini karşılar", () => {
+test("2026.2 etkin paketi canonical paket sözleşmesini karşılar", () => {
   const validated = validateCurriculumPackage(structuredClone(philosophy2026_2Package));
   assert.equal(validated.manifest.datasetVersion, "2026.2");
   assert.equal(validated.manifest.lifecycle, "ACTIVE");
