@@ -83,8 +83,7 @@ function packageUnitsToRuntime(curriculumPackage: CurriculumPackage): Unit[] {
       contentFramework: [...(unit.contentFramework ?? [unit.name])],
       canonicalLearningEvidence: unit.canonicalLearningEvidence ?? null,
       pedagogicalEvidence:
-        unit.canonicalLearningEvidence
-        ?? "Öğrenme kanıtı türü, resmî program ve öğretmen kararı birlikte gözetilerek belirlenir.",
+        "FOPOS pedagojik önerileri, seçilen haftanın 80 dakikalık aşama akışındaki kanıt, araç ve geri bildirim adımlarıyla somutlaştırılır.",
       learningTeachingExperiences: unit.learningTeachingExperiences ?? {
         basicAssumptions:
           "Öğrencilerin hazırbulunuşluğu ders öncesinde öğretmen tarafından belirlenir.",
