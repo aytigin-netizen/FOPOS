@@ -97,9 +97,9 @@ test("günlük plan tabloları genişlik, hücre ve satır bölünmesi sözleşm
     const { documentXml, result } = await generateDailyPlan(subjectCode, subjectName);
     const tables = tableXmlBlocks(documentXml);
 
-    assert.ok(tables.length >= 5, `${subjectCode}: plan, biçimlendirici değerlendirme, ders akışı, farklılaştırma ve imza tabloları bulunmalı`);
+    assert.ok(tables.length >= 4, `${subjectCode}: plan, biçimlendirici değerlendirme, ders akışı ve imza tabloları bulunmalı`);
     for (const label of ["Ders içi uyarlama", "Zenginleştirme", "Destekleme", "Günlük hayatla bağlantı"]) {
-      assert.ok(documentXml.includes(label), `${subjectCode}: farklılaştırma tablosunda "${label}" alanı bulunmalı`);
+      assert.ok(documentXml.includes(label), `${subjectCode}: farklılaştırma bölümünde "${label}" alanı bulunmalı`);
     }
 
     for (const [tableIndex, table] of tables.entries()) {
