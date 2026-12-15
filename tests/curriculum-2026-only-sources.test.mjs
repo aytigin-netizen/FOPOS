@@ -122,11 +122,16 @@ test("Felsefe 2026.2 paketi resmî MEB metni ve süreç bileşenleriyle eşleşi
 test("2026.2 geçiş kaydı varsayılan sürüm ve tarihsel uyumluluk sınırını sabitler", async () => {
   const transition = JSON.parse(await readFile(new URL("app/data/felsefe_curriculum_2026_2_transition.json", root), "utf8"));
   assert.equal(transition.toDatasetVersion, "2026.2");
-  assert.equal(transition.status, "runtime-enabled-deployment-pending");
+  assert.equal(transition.status, "active-live");
   assert.equal(transition.runtimeEnabled, true);
   assert.equal(transition.compatibilityPolicy.defaultDatasetVersion, "2026.2");
   assert.equal(transition.compatibilityPolicy.preserveDataset, "2026.1");
   assert.deepEqual(transition.compatibilityPolicy.runtimeActivationRequires, []);
   assert.equal(transition.invariants.unitCount, 15);
   assert.equal(transition.invariants.learningOutcomeCount, 22);
+  assert.deepEqual(transition.pendingDeploymentGates, []);
+  assert.equal(transition.deployment.mainCiRun.status, "success");
+  assert.equal(transition.deployment.cloudflareDeployRun.status, "success");
+  assert.equal(transition.deployment.workerVersionLiveConfirmed, true);
+  assert.equal(transition.deployment.liveMarkerVerification, "success");
 });

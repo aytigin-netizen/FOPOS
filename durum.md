@@ -8,7 +8,7 @@
 - 15 ünite, 22 çıktı, sınıf başına 68 öğretim + 4 okul temelli planlama saati korunuyor.
 - 2026.2 geçiş kaydı: app/data/felsefe_curriculum_2026_2_transition.json.
 - Aktivasyon kanıtı: docs/quality/fopos-2026-2-activation-20261215.md.
-- Kod değişiklikleri PR üzerinden CI ve dağıtıma gönderilecek; canlıya geçiş ancak dağıtım ve canlı işaret doğrulamasından sonra tamamlanmış sayılacak.
+- PR #353 birleştirildi (merge commit `35f4dc6dd9e85ae64acbbf9af094b066ad6eabda`). PR CI #987 ve main CI #988 başarılı; Cloudflare Workers Deploy #99 başarılı. Canlı Worker sürümü `cff58f77-7ebd-4a39-b73d-9689e7970fb9`; `philosophy@2026.2=enabled` işareti canlı varlıkta bulundu ve canlı doğrulama geçti. Felsefe 2026.2 geçişi tamamlandı.
 
 ---
 
