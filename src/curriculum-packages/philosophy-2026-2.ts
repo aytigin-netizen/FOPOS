@@ -23,7 +23,7 @@ const applicationsByOutcome = new Map(
 );
 
 const sourceVerificationNote =
-  `Özgün MEB PDF için önceki denetim raporunda SHA-256 ${candidateCatalog.source.sha256} olarak kaydedilmiştir. Bu oturumda sağlanan 76 sayfalık PDFium kopyasının hesaplanan SHA-256 değeri ${candidateCatalog.independent_audit.source_file_sha256} olup özgün kaynak özetiyle farklıdır. Yerel kopya hash'i bağımsız denetim dosya hash'iyle eşleşir; özgün MEB PDF ile bayt özdeşliği doğrudan doğrulanmamıştır. Bu nedenle paket UNVERIFIED ve aktivasyon dışı kalır.`;
+  `Kullanıcının sağladığı 76 sayfalık 2026518151339111-felsefedöp(1).pdf dosyasının yeniden hesaplanan SHA-256 değeri ${candidateCatalog.source.sha256} olup özgün MEB PDF için bağımsız denetim raporunda kayıtlı hash ile birebir eşleşmiştir. Kaynak dosyası kimliği doğrulanmıştır. Önceki Ogretim_programi.pdf PDFium kopyası farklı bir hash taşımaktadır ve tarihsel izlenebilirlik için ayrı kaydedilmiştir. Kaynak kimliği doğrulaması, pedagojik onayın tamamlandığı veya paketin etkinleştirilebileceği anlamına gelmez.`;
 
 export const philosophy2026_2Package: CurriculumPackage = {
   manifest: {
