@@ -3,7 +3,7 @@
 **Durum:** Öğretmen onayı alındı; ilk pilot kapsamı kesinleşti  
 **Hedef dal:** `integration/thought-experiments-lab`  
 **Kaynak katalog:** `aytigin-netizen/fopos-db` — `src/data/thoughtExperiments.ts`  
-**FOPOS müfredat kaynağı:** `app/data/felsefe_curriculum_2026.json`, `dataset_version: 2026.1`  
+**FOPOS müfredat kaynağı:** `app/data/felsefe_curriculum_2026.json`, `dataset_version: 2026.2`  
 **Katalog sürümü:** `pilot-1.0.0`  
 **Önerilen kapsam:** 8 deney/alegori — 4 adet 10. sınıf, 4 adet 11. sınıf
 
@@ -11,7 +11,7 @@
 
 Bu katalogda iki ayrı doğrulama düzeyi kullanılmıştır:
 
-1. **Müfredat verisi doğrulaması:** Öğrenme çıktısı kodu, açıklaması ve süreç bileşenleri FOPOS'un kanonik `2026.1` Felsefe veri setinde bulunuyor mu? Sekiz kaydın tamamında evet.
+1. **Müfredat verisi doğrulaması:** Öğrenme çıktısı kodu, açıklaması ve süreç bileşenleri FOPOS'un kanonik `2026.2` Felsefe veri setinde bulunuyor mu? Sekiz kaydın tamamında evet.
 2. **Pedagojik eşleştirme:** Düşünce deneyi, ilgili öğrenme çıktısının kavram/problem/muhakeme/metin inceleme beklentisine uygun mu? Bu, öğretmen/alan uzmanı tarafından verilmesi gereken editoryal karardır; MEB'in söz konusu düşünce deneyini resmen önerdiği anlamına gelmez.
 
 FOPOS'un kanonik verisi 10. sınıfta 9 ünite/10 çıktı, 11. sınıfta 6 ünite/12 çıktı içerir. Bu pilot, bütün üniteleri kapsama iddiası taşımaz; ilk sürümde farklı felsefi alanları temsil eden sınırlı bir örneklem sunar.
@@ -122,7 +122,7 @@ FOPOS'un kanonik verisi 10. sınıfta 9 ünite/10 çıktı, 11. sınıfta 6 üni
 - **Birincil kaynak:** Sophokles, *Antigone*, 450–460. [Harvard Center for Hellenic Studies — birincil metin](https://chs.harvard.edu/primary-source/sophocles-antigone/)
 - **Kaynak değerlendirmesi:** Antigone'nin yasa buyruğunu sorguladığı bölüm birincil metin ve dize numaralarıyla doğrulanmıştır.
 
-## Öğretmen son onayı ve uygulama kararı\n\nSekiz kayıt, içerik doğruluğu ve sınıf düzeyine uygunluk bakımından öğretmen tarafından onaylanmıştır. İlk pilot kapsamı 4 adet 10. sınıf ve 4 adet 11. sınıf kaydı olarak kesinleştirilmiştir. Antigone etkinliğine FEL.11.6.2 sürecini görünür kılmak için hak ve özgürlüklerin hukuksal temellerini çözümleme ve gerekçeli kısa görüş metni yazma adımları eklenmiştir.\n\nİçerik türleri uygulamada ayrı tutulacaktır: `thought_experiment` (5 kayıt), `allegory` (1 kayıt) ve `dilemma` (2 kayıt). Bu ayrım, Mağara Alegorisi'nin dar anlamda düşünce deneyi gibi sınıflandırılmasını önler.\n\n## 3. FOPOS 2026.1 öğrenme çıktısı eşleştirme matrisi
+## Öğretmen son onayı ve uygulama kararı\n\nSekiz kayıt, içerik doğruluğu ve sınıf düzeyine uygunluk bakımından öğretmen tarafından onaylanmıştır. İlk pilot kapsamı 4 adet 10. sınıf ve 4 adet 11. sınıf kaydı olarak kesinleştirilmiştir. Antigone etkinliğine FEL.11.6.2 sürecini görünür kılmak için hak ve özgürlüklerin hukuksal temellerini çözümleme ve gerekçeli kısa görüş metni yazma adımları eklenmiştir.\n\nİçerik türleri uygulamada ayrı tutulacaktır: `thought_experiment` (5 kayıt), `allegory` (1 kayıt) ve `dilemma` (2 kayıt). Bu ayrım, Mağara Alegorisi'nin dar anlamda düşünce deneyi gibi sınıflandırılmasını önler.\n\n## 3. FOPOS 2026.2 öğrenme çıktısı eşleştirme matrisi
 
 | Pilot | Sınıf / ünite | Doğrulanmış FOPOS çıktısı | Eşleştirme |
 |---|---|---|---|
@@ -161,7 +161,7 @@ Her deney uygulama kataloğuna alınmadan önce:
 - [ ] Kaynak depodaki iddialar birincil metinle karşılaştırılmış.
 - [ ] Felsefi görüşler arasında sahte eşdeğerlik kurulmamış.
 - [ ] Öğrenci düzeyine uyarlanmış senaryo, özgün metinden ayrılmış biçimde etiketlenmiş.
-- [ ] FOPOS `2026.1` öğrenme çıktısı kodu ve açıklaması kanonik veriden alınmış.
+- [ ] FOPOS `2026.2` öğrenme çıktısı kodu ve açıklaması kanonik veriden alınmış.
 - [ ] Eşleştirmenin editoryal/pedagojik karar olduğu, resmî MEB içerik listesi olmadığı belirtilmiş.
 - [ ] Tartışma soruları birden fazla makul gerekçeyi mümkün kılıyor.
 - [ ] Görsel kullanılıyorsa lisans ve kaynak bilgisi kayıtlı.
