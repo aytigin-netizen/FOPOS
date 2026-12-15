@@ -42,7 +42,7 @@ export type ExamContentOutput = {
 export type ExamTraceInput = {
   unitCode: string;
   outcomeCode: string;
-  datasetVersion: string;
+  datasetVersion?: string;
   componentStep?: string;
   componentDescription?: string;
 };
