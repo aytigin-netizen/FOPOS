@@ -14,14 +14,14 @@
 // NOT: Bu tablo bir aktivasyon KAPISIDIR. Kayıt satırı eklemek paketi üretime açmaz;
 // ürün yüzeyini açmak için adım 3 (üretim içerik adaptörü) ve adım 4 (bayrak açma) gerekir.
 //
-// 12 Aralık 2026 — adım 4: Psikoloji ve Mantık bayrakları AÇILDI. Adım 3'te yazılan
+// 15 Aralık 2026 — Felsefe 2026.2 paketi kaynak ve pedagojik sözleşme kanıtlarıyla etkinleştirildi. 2026.1 tarihsel uyumluluk için açık tutulur.\n// 12 Aralık 2026 — adım 4: Psikoloji ve Mantık bayrakları AÇILDI. Adım 3'te yazılan
 // üretim içeriği öğretmen tarafından onaylandı (production-content-approval.ts, 30 çıktı),
 // bu yüzden içerik kapısı da açıktır. Kapanan sözleşmeler: 13 kilitli test (liste karar
 // belgesi §10'da) ve canlı işaret defterindeki #325 satırları.
 
 export const RUNTIME_PACKAGE_ACTIVATION_SUMMARY: readonly string[] = Object.freeze([
   "philosophy@2026.1=enabled",
-  "philosophy@2026.2=disabled",
+  "philosophy@2026.2=enabled",
   "sociology@2026.1=enabled",
   "psychology@2026.1=enabled",
   "logic@2026.1=enabled",
