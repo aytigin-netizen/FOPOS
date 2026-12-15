@@ -11522,47 +11522,62 @@
     }
   ],
   "independent_audit": {
-    "review_date": "2026-12-15",
-    "review_scope": "15 ünitenin içerik çerçevesi ve anahtar kavramları; kritik ünite bileşenlerinin görsel kontrolü; Excel-JSON sayım ve bağlantı kontrolleri; separation of original MEB PDF hash from uploaded PDFium-copy hash; cross-layer verification of five high-severity component findings; X14, X15, X16, X18 and X19 candidate-catalog reconciliation; X18 source punctuation correction; official MEB TTKB PDF text cross-check on printed pages 13, 38, 54 and 70",
+    "review_date": "2026-12-13",
+    "review_scope": "15 ünitenin içerik çerçevesi ve anahtar kavramları; kritik ünite bileşenlerinin görsel kontrolü; Excel-JSON sayım ve bağlantı kontrolleri",
     "source_file": "Ogretim_programi.pdf",
-    "source_file_sha256": "26ada7a42aea65c5e2b1155a0b49c4fbf9d2fa30a59df46bfeeeaaf4cbb8b55f",
+    "source_file_sha256": "fb2e941aba266f5b6ae6f479e1ad5d299cc6108ddf0ee78b39d055275eba2199",
     "minimax_report_source_sha256": "26ada7a42aea65c5e2b1155a0b49c4fbf9d2fa30a59df46bfeeeaaf4cbb8b55f",
-    "source_hash_note": "2026-12-15 kaynak kimliği doğrulaması: Kullanıcı tarafından yüklenen 2026518151339111-felsefedöp(1).pdf dosyasının SHA-256 değeri fb2... değil, 26ada7a42aea65c5e2b1155a0b49c4fbf9d2fa30a59df46bfeeeaaf4cbb8b55f olarak yeniden hesaplandı. Bu değer özgün MEB PDF için önceki bağımsız denetim raporunda kayıtlı özetle birebir eşleşir. Önceki Ogretim_programi.pdf dosyası PDFium ile yeniden oluşturulmuş başka bir kopyadır; SHA-256 değeri fb2e941aba266f5b6ae6f479e1ad5d299cc6108ddf0ee78b39d055275eba2199 olarak tarihsel izlenebilirlik için ayrı alanda saklanmıştır. Yeni yüklenen kaynak 76 sayfa ve resmî MEB PDF'nin kaynak kimliği hash düzeyinde doğrulanmıştır.",
+    "source_hash_note": "Yerel olarak sağlanan PDF SHA-256 değeri Minimax raporundaki SHA-256 ile eşleşmiyor. Görsel sayfa kontrolleri sağlanan PDF üzerinden yapıldı; rapordaki checksum bağımsız olarak teyit edilemedi.",
     "content_framework_keywords": "15 ünitenin tamamında PDF sayfa görsellerinden yeniden aktarıldı; bozuk parçalı OCR dizileri düzeltildi.",
     "visually_checked_printed_pages": [
       13,
       54
     ],
-    "integration_note": "2026-12-15 repo incelemesi: 2026.2 aday paketi src/curriculum-packages/philosophy-2026-2.ts içinde kayıtlıdır; app/data/curriculum-runtime.ts aday adaptörünü sağlar. Aday veri, paket ve runtime adaptörü tests/philosophy-curriculum-2026-2-candidate.test.mjs ile doğrulanır. Aktivasyon kapısı bilinçli olarak kapalıdır.",
+    "integration_note": "FOPOS deposundaki app/data/felsefe_curriculum_2026.json ve app/core/curriculum-catalog.ts bu inceleme oturumunda mevcut olmadığı için uygulama şeması uyumluluğu doğrulanmadı.",
     "schema_observation": "Bu aday JSON, mevcut app/data/felsefe_curriculum_2026.json yapısına uyarlandı: grades.<grade>.units[] içinde unit_number, unit_code ve learning_outcomes[].outcome_code / description / process_components alanları bulunur. Ünite kodları mevcut FOPOS biçimine (F10_U1 … F11_U6) dönüştürüldü.",
-    "runtime_compatibility": "2026.2 adayı package-loader kayıt defterinde philosophy@2026.2 olarak bulunur ve ayrı runtime adaptörü vardır. Buna rağmen runtimePackageActivated('philosophy','2026.2') false kalır; loadPackage, phaseCatalogForDataset ve getCurriculumContext açıkça 2026.2 seçildiğinde reddeder. Varsayılan felsefe çalışma zamanı 2026.1'dir. Aday paket testleri bu izolasyonu korur.",
-    "source_hash_reconciliation": {
-      "checked_at": "2026-12-15",
-      "official_source_url": "https://tymm.meb.gov.tr/assets/pdf/felsefe-dersi_20260819_142831_736.pdf",
-      "official_source_sha256_from_prior_audit_report": "26ada7a42aea65c5e2b1155a0b49c4fbf9d2fa30a59df46bfeeeaaf4cbb8b55f",
-      "official_source_sha256_directly_recomputed": true,
-      "uploaded_file": "2026518151339111-felsefedöp(1).pdf",
-      "uploaded_file_creator": "PDFium",
-      "uploaded_file_page_count": 76,
-      "uploaded_copy_computed_sha256": "26ada7a42aea65c5e2b1155a0b49c4fbf9d2fa30a59df46bfeeeaaf4cbb8b55f",
-      "uploaded_copy_matches_independent_audit_source_file_sha256": true,
-      "uploaded_copy_matches_official_source_sha256": true,
-      "byte_identity_verified": true,
-      "previous_pdfium_copy_file": "Ogretim_programi.pdf",
-      "previous_pdfium_copy_sha256": "fb2e941aba266f5b6ae6f479e1ad5d299cc6108ddf0ee78b39d055275eba2199",
-      "previous_pdfium_copy_matches_official_source_sha256": false,
-      "official_source_text_url": "https://mufredat.meb.gov.tr/Dosyalar/2026518151339111-felsefed%C3%B6p.pdf",
-      "official_source_text_verified": true,
-      "official_source_text_checked_printed_pages": [
-        13,
-        38,
-        54,
-        70
-      ],
-      "official_source_binary_uploaded_by_user": true,
-      "note": "Yeni yüklenen 76 sayfalık PDF'nin SHA-256 özeti, özgün MEB PDF için önceki bağımsız denetim raporunda kayıtlı SHA-256 ile birebir eşleşti. Önceki Ogretim_programi.pdf dosyası farklı bir PDFium kopyasıydı; bu fark artık kaynak kimliği için engel değildir."
-    },
-    "open_findings_note": "Kaynak çalışma kitabında raporlanan sapmaların katalogdaki karşılıkları resmî PDF esas alınarak uzlaştırılmıştır. Çalışma kitabının kendisi bu PR kapsamında değiştirilmemiştir."
+    "runtime_compatibility": "Yapısal veri sözleşmesi eşleşse de mevcut FOPOS runtime yalnız 2026.1 sürümünü çağırıyor; curriculum-runtime.ts felsefe için 2026.1 dışındaki sürümleri reddediyor ve package-loader kayıt defteri 2026.1 anahtarıyla tanımlı. Bu nedenle 2026.2 adayı kod/aktivasyon/test güncellemesi olmadan canlıya alınamaz."
   },
-  "runtime_enabled": false
+  "runtime_enabled": false,
+  "reconciliation_history": [
+    {
+      "recorded_at": "2026-12-15",
+      "record_type": "source-and-catalog-reconciliation",
+      "scope": "Özgün MEB PDF kaynak kimliği; 15 ünitenin içerik çerçevesi ve anahtar kavramları; kritik ünite bileşenleri; Excel-JSON sayım ve bağlantı kontrolleri; X14, X15, X16, X18 ve X19 katalog uzlaştırmaları; X18 noktalama düzeltmesi; resmî MEB TTKB PDF metin çapraz kontrolü.",
+      "source_hash_reconciliation": {
+        "checked_at": "2026-12-15",
+        "official_source_url": "https://tymm.meb.gov.tr/assets/pdf/felsefe-dersi_20260819_142831_736.pdf",
+        "official_source_sha256_from_prior_audit_report": "26ada7a42aea65c5e2b1155a0b49c4fbf9d2fa30a59df46bfeeeaaf4cbb8b55f",
+        "official_source_sha256_directly_recomputed": true,
+        "uploaded_file": "2026518151339111-felsefedöp(1).pdf",
+        "uploaded_file_creator": "PDFium",
+        "uploaded_file_page_count": 76,
+        "uploaded_copy_computed_sha256": "26ada7a42aea65c5e2b1155a0b49c4fbf9d2fa30a59df46bfeeeaaf4cbb8b55f",
+        "uploaded_copy_matches_independent_audit_source_file_sha256": true,
+        "uploaded_copy_matches_official_source_sha256": true,
+        "byte_identity_verified": true,
+        "previous_pdfium_copy_file": "Ogretim_programi.pdf",
+        "previous_pdfium_copy_sha256": "fb2e941aba266f5b6ae6f479e1ad5d299cc6108ddf0ee78b39d055275eba2199",
+        "previous_pdfium_copy_matches_official_source_sha256": false,
+        "official_source_text_url": "https://mufredat.meb.gov.tr/Dosyalar/2026518151339111-felsefed%C3%B6p.pdf",
+        "official_source_text_verified": true,
+        "official_source_text_checked_printed_pages": [
+          13,
+          38,
+          54,
+          70
+        ],
+        "official_source_binary_uploaded_by_user": true,
+        "note": "Yeni yüklenen 76 sayfalık PDF'nin SHA-256 özeti, özgün MEB PDF için önceki bağımsız denetim raporunda kayıtlı SHA-256 ile birebir eşleşti. Önceki Ogretim_programi.pdf dosyası farklı bir PDFium kopyasıydı; bu fark artık kaynak kimliği için engel değildir."
+      },
+      "source_file": "Ogretim_programi.pdf",
+      "source_file_sha256_for_reconciled_upload": "26ada7a42aea65c5e2b1155a0b49c4fbf9d2fa30a59df46bfeeeaaf4cbb8b55f",
+      "prior_pdfium_copy": {
+        "file": "Ogretim_programi.pdf",
+        "sha256": "fb2e941aba266f5b6ae6f479e1ad5d299cc6108ddf0ee78b39d055275eba2199"
+      },
+      "updated_integration_note": "2026-12-15 repo incelemesi: 2026.2 aday paketi src/curriculum-packages/philosophy-2026-2.ts içinde kayıtlıdır; app/data/curriculum-runtime.ts aday adaptörünü sağlar. Aday veri, paket ve runtime adaptörü tests/philosophy-curriculum-2026-2-candidate.test.mjs ile doğrulanır. Aktivasyon kapısı bilinçli olarak kapalıdır.",
+      "updated_runtime_compatibility": "2026.2 adayı package-loader kayıt defterinde philosophy@2026.2 olarak bulunur ve ayrı runtime adaptörü vardır. Buna rağmen runtimePackageActivated('philosophy','2026.2') false kalır; loadPackage, phaseCatalogForDataset ve getCurriculumContext açıkça 2026.2 seçildiğinde reddeder. Varsayılan felsefe çalışma zamanı 2026.1'dir. Aday paket testleri bu izolasyonu korur.",
+      "catalog_findings_note": "Kaynak çalışma kitabında raporlanan sapmaların katalogdaki karşılıkları resmî PDF esas alınarak uzlaştırılmıştır. Çalışma kitabının kendisi bu PR kapsamında değiştirilmemiştir."
+    }
+  ]
 }
