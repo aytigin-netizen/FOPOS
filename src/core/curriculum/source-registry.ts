@@ -47,6 +47,18 @@ export function validateSourceContentDigest(
 
 const registry = new Map<string, OfficialSourceIdentity>([
   [
+    "meb:philosophy:2026-2",
+    Object.freeze({
+      sourceId: "meb:philosophy:2026-2",
+      disciplineCode: "philosophy",
+      datasetVersion: "2026.2",
+      packageKey: "philosophy@2026.2",
+      publisher: "T.C. Millî Eğitim Bakanlığı",
+      canonicalUrl: "https://tymm.meb.gov.tr/assets/pdf/felsefe-dersi_20260819_142831_736.pdf",
+      monitoringMode: "MANUAL_REVIEW",
+    }),
+  ],
+  [
     "meb:philosophy:2026",
     Object.freeze({
       sourceId: "meb:philosophy:2026",
