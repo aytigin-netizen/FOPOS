@@ -11523,7 +11523,7 @@
   ],
   "independent_audit": {
     "review_date": "2026-12-15",
-    "review_scope": "15 ünitenin içerik çerçevesi ve anahtar kavramları; kritik ünite bileşenlerinin görsel kontrolü; Excel-JSON sayım ve bağlantı kontrolleri; uploaded source PDF SHA-256 reconciliation; cross-layer verification of five high-severity component findings; X14, X15, X16, X18 and X19 candidate-catalog reconciliation; X18 source punctuation correction",
+    "review_scope": "15 ünitenin içerik çerçevesi ve anahtar kavramları; kritik ünite bileşenlerinin görsel kontrolü; Excel-JSON sayım ve bağlantı kontrolleri; separation of original MEB PDF hash from uploaded PDFium-copy hash; cross-layer verification of five high-severity component findings; X14, X15, X16, X18 and X19 candidate-catalog reconciliation; X18 source punctuation correction",
     "source_file": "Ogretim_programi.pdf",
     "source_file_sha256": "fb2e941aba266f5b6ae6f479e1ad5d299cc6108ddf0ee78b39d055275eba2199",
     "minimax_report_source_sha256": "26ada7a42aea65c5e2b1155a0b49c4fbf9d2fa30a59df46bfeeeaaf4cbb8b55f",
