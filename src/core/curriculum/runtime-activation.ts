@@ -49,10 +49,10 @@ function normalize(code: string): string {
 // Bu branşın çalışma zamanı paketi yüklenebilir mi? Kapı kapalıysa false.
 export function runtimePackageActivated(
   disciplineCode: string,
-  datasetVersion = "2026.1",
+  datasetVersion?: string,
 ): boolean {
   const normalized = normalize(disciplineCode);
-  const version = datasetVersion.trim();
+  const version = (datasetVersion ?? (normalized === "philosophy" ? "2026.2" : "2026.1")).trim();
   return (
     activationEntries.find(
       (entry) => entry.disciplineCode === normalized && entry.datasetVersion === version,
