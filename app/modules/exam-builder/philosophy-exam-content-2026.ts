@@ -156,7 +156,7 @@ export function generatePhilosophyExamReviewContent(input: Input) {
 }
 
 function generateContent(input: Input, registry: Record<string, Focus[]>, poolApproved: boolean) {
-  if (!SUPPORTED_DATASET_VERSIONS.has(input.datasetVersion)) throw new Error('Felsefe sınavı için desteklenmeyen müfredat sürümü.');
+  if (!SUPPORTED_DATASET_VERSIONS.has(input.datasetVersion)) throw new Error('Felsefe sınavı için doğrulanmış 2026.1 veya 2026.2 gerekir.');
   if (!['text', 'short', 'open', 'scenario'].includes(input.kind) || !['standard', 'bep'].includes(input.mode)) throw new Error('Geçersiz soru türü veya sınav modu.');
   const outcome = findOutcome(input.unitCode, input.outcomeCode, input.datasetVersion);
   const components = outcome?.process_components;
