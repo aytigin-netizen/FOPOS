@@ -2,7 +2,7 @@
 
 Tarih: 2026-12-15  
 Dal: `fix/2026-2-source-audit-reconciliation`  
-Durum: Kaynak checksum uzlaştırıldı; 45 katalog bulgusu aday veri katmanlarında PDF esas alınarak uzlaştırıldı, 16 kontrol doğrulanmış durumda. 2026.2 pedagojik doğrulaması tamamlanmış veya etkinleştirmeye hazır değildir.
+Durum: Özgün MEB PDF hash'i ile yüklenen PDFium kopyasının hash'i ayrıştırıldı; bayt özdeşliği henüz doğrulanmadı. 45 katalog bulgusu aday veri katmanlarında PDF esas alınarak uzlaştırıldı, 16 kontrol doğrulanmış durumda. 2026.2 pedagojik doğrulaması tamamlanmış veya etkinleştirmeye hazır değildir.
 
 ## 1. Kaynak dosyası kimlik kontrolü
 
