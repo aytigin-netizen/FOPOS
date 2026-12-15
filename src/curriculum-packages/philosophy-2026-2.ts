@@ -23,7 +23,7 @@ const applicationsByOutcome = new Map(
 );
 
 const sourceVerificationNote =
-  `Yüklenen Ogretim_programi.pdf dosyasının SHA-256 özeti ${candidateCatalog.source.sha256} olarak yeniden hesaplanmış ve bağımsız denetim source_file_sha256 değeriyle eşleşmiştir. Minimax raporundaki önceki ${candidateCatalog.independent_audit.minimax_report_source_sha256} özeti kaynak dosya özetiyle eşleşmediği için yalnızca rapor izlenebilirliği amacıyla saklanır. Bu kaynak hash uzlaştırması, pedagojik doğrulamanın tamamlandığı veya paketin etkinleştirilebileceği anlamına gelmez.`;
+  `Özgün MEB PDF için önceki denetim raporunda SHA-256 ${candidateCatalog.source.sha256} olarak kaydedilmiştir. Bu oturumda sağlanan 76 sayfalık PDFium kopyasının hesaplanan SHA-256 değeri ${candidateCatalog.independent_audit.source_file_sha256} olup özgün kaynak özetiyle farklıdır. Yerel kopya hash'i bağımsız denetim dosya hash'iyle eşleşir; özgün MEB PDF ile bayt özdeşliği doğrudan doğrulanmamıştır. Bu nedenle paket UNVERIFIED ve aktivasyon dışı kalır.`;
 
 export const philosophy2026_2Package: CurriculumPackage = {
   manifest: {
