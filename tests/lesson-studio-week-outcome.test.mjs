@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 import { getCurriculumContext } from "../app/data/curriculum-runtime.ts";
-import { philosophyPhaseCatalog2026 } from "../app/modules/lesson-studio/phase-catalog-2026.ts";
+import { philosophyPhaseCatalog2026_2 } from "../app/modules/lesson-studio/phase-catalog-2026-2.ts";
 import { getOutcomeForWeek } from "../app/modules/lesson-studio/week-outcome.ts";
 import { getUnitWeekFocus, specializePhasesForWeek } from "../app/modules/lesson-studio/weekly-content-2026.ts";
 import { getLessonStudioWeekCountByProgramRule } from "../app/modules/lesson-studio/lesson-studio-week-count.ts";
@@ -58,7 +58,7 @@ test("Bilgi Felsefesi sekiz ders saatini dört özgün ve müfredat sıralı haf
 });
 
 test("Bilgi Felsefesi bütün haftalarda ayrı, kaynak güvenli ve 80 dakikalık içerik üretir", () => {
-  const basePhases = philosophyPhaseCatalog2026["FEL.10.4.1"];
+  const basePhases = philosophyPhaseCatalog2026_2["FEL.10.4.1"];
   const weeks = Array.from({ length: 4 }, (_, index) => specializePhasesForWeek("FEL.10.4.1", index + 1, basePhases));
   assert.equal(new Set(weeks.map((phases) => JSON.stringify(phases))).size, 4);
   assert.match(JSON.stringify(weeks[0]), /Platon'un mağara benzetmesi/u);
