@@ -43,7 +43,7 @@ export async function buildDailyPlanArtifact(
       borders: { top: border, bottom: border, left: border, right: border },
       children: [
         new Paragraph({
-          children: [new TextRun({ text, bold: true, color: "0B2545" })],
+          children: [new TextRun({ text, bold: true, color: "0B2545", size: 18 })],
         }),
       ],
     });
@@ -52,7 +52,7 @@ export async function buildDailyPlanArtifact(
       width: { size: width, type: WidthType.PERCENTAGE },
       borders: { top: border, bottom: border, left: border, right: border },
       children: [
-        new Paragraph({ children: [new TextRun({ text, size: 19 })] }),
+        new Paragraph({ children: [new TextRun({ text, size: 17 })] }),
       ],
     });
 
@@ -95,7 +95,7 @@ export async function buildDailyPlanArtifact(
     ],
     [
       "Süreç Bileşenleri",
-      result.outcome.processComponents.map(component => `${component.step}) ${component.description}`).join(" "),
+      result.outcome.processComponents.map(component => component.step).join(", "),
     ],
     [
       "Öğrenme Çıktısı Açıklaması",
@@ -135,7 +135,7 @@ export async function buildDailyPlanArtifact(
         properties: {
           page: {
             size: { orientation: PageOrientation.LANDSCAPE },
-            margin: { top: 720, right: 720, bottom: 720, left: 720 },
+            margin: { top: 540, right: 540, bottom: 540, left: 540 },
           },
         },
         children: [
@@ -158,7 +158,7 @@ export async function buildDailyPlanArtifact(
                 text: `${result.unit.grade}. SINIF ${subjectName.toLocaleUpperCase("tr-TR")} DERSİ GÜNLÜK PLANI`,
                 bold: true,
                 color: "0B2545",
-                size: 30,
+                size: 26,
               }),
             ],
             spacing: { after: 80 },
@@ -169,7 +169,7 @@ export async function buildDailyPlanArtifact(
               new TextRun({
                 text: `${result.unit.grade}. Sınıf • 80 Dakika`,
                 color: "64748B",
-                size: 22,
+                size: 18,
               }),
             ],
             spacing: { after: 300 },
