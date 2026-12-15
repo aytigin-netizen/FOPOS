@@ -113,7 +113,7 @@ test("Felsefe 2026.2 paketi resmî MEB metni ve süreç bileşenleriyle eşleşi
       assert.ok(text.includes(normalize(outcome.code)), outcome.code);
       assert.ok(text.includes(normalize(outcome.description)), outcome.code);
       for (const component of outcome.processComponents ?? []) {
-        assert.ok(text.includes(normalize(component.description), `${outcome.code}/${component.step}`));
+        assert.ok(text.includes(normalize(component.description)), `${outcome.code}/${component.step}`);
       }
     }
   }
