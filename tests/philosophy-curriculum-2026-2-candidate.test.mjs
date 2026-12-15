@@ -46,6 +46,9 @@ test("2026.2 özgün MEB PDF özeti ile yüklenen PDFium kopyasının özeti ayr
     candidateCatalog.independent_audit.minimax_report_source_sha256,
   );
   assert.equal(reconciliation.official_source_sha256_directly_recomputed, false);
+  assert.equal(reconciliation.official_source_text_verified, true);
+  assert.deepEqual(reconciliation.official_source_text_checked_printed_pages, [13, 38, 54, 70]);
+  assert.equal(reconciliation.official_source_binary_downloaded, false);
   assert.match(reconciliation.uploaded_copy_computed_sha256, /^[a-f0-9]{64}$/u);
   assert.equal(
     reconciliation.uploaded_copy_computed_sha256,
