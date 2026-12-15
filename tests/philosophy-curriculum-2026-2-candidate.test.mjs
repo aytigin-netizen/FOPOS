@@ -34,7 +34,7 @@ test("2026.2 aday paketi canonical paket sözleşmesini karşılar", () => {
   );
 });
 
-test("2026.2 özgün MEB PDF özeti ile yüklenen PDFium kopyasının özeti ayrı tutulur", () => {
+test("2026.2 yüklenen özgün MEB PDF dosyasının SHA-256 özeti doğrulanmıştır", () => {
   const reconciliation = candidateCatalog.independent_audit.source_hash_reconciliation;
   assert.match(candidateCatalog.source.sha256, /^[a-f0-9]{64}$/u);
   assert.equal(
@@ -45,20 +45,22 @@ test("2026.2 özgün MEB PDF özeti ile yüklenen PDFium kopyasının özeti ayr
     candidateCatalog.source.sha256,
     candidateCatalog.independent_audit.minimax_report_source_sha256,
   );
-  assert.equal(reconciliation.official_source_sha256_directly_recomputed, false);
+  assert.equal(reconciliation.official_source_sha256_directly_recomputed, true);
   assert.equal(reconciliation.official_source_text_verified, true);
   assert.deepEqual(reconciliation.official_source_text_checked_printed_pages, [13, 38, 54, 70]);
-  assert.equal(reconciliation.official_source_binary_downloaded, false);
-  assert.match(reconciliation.uploaded_copy_computed_sha256, /^[a-f0-9]{64}$/u);
+  assert.equal(reconciliation.official_source_binary_uploaded_by_user, true);
+  assert.equal(reconciliation.uploaded_copy_computed_sha256, candidateCatalog.source.sha256);
   assert.equal(
     reconciliation.uploaded_copy_computed_sha256,
     candidateCatalog.independent_audit.source_file_sha256,
   );
   assert.equal(reconciliation.uploaded_copy_matches_independent_audit_source_file_sha256, true);
-  assert.equal(reconciliation.uploaded_copy_matches_official_source_sha256, false);
-  assert.equal(reconciliation.byte_identity_verified, false);
-  assert.match(philosophy2026_2Package.manifest.source.verificationNote, /bayt özdeşliği doğrudan doğrulanmamıştır/u);
-  assert.match(philosophy2026_2Package.manifest.source.verificationNote, /UNVERIFIED/u);
+  assert.equal(reconciliation.uploaded_copy_matches_official_source_sha256, true);
+  assert.equal(reconciliation.byte_identity_verified, true);
+  assert.match(reconciliation.previous_pdfium_copy_sha256, /^[a-f0-9]{64}$/u);
+  assert.notEqual(reconciliation.previous_pdfium_copy_sha256, candidateCatalog.source.sha256);
+  assert.match(philosophy2026_2Package.manifest.source.verificationNote, /kaynak dosyası kimliği doğrulanmıştır/u);
+  assert.doesNotMatch(philosophy2026_2Package.manifest.source.verificationNote, /UNVERIFIED/u);
 });
 
 test("yüksek öncelikli ünite bileşenleri PDF, bileşen envanteri ve bağlantı kataloğunda uzlaştırılmıştır", () => {
