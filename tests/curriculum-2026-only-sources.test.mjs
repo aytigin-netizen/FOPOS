@@ -118,3 +118,15 @@ test("Felsefe 2026.2 paketi resmî MEB metni ve süreç bileşenleriyle eşleşi
     }
   }
 });
+
+test("2026.2 geçiş kaydı varsayılan sürüm ve tarihsel uyumluluk sınırını sabitler", async () => {
+  const transition = JSON.parse(await readFile(new URL("app/data/felsefe_curriculum_2026_2_transition.json", root), "utf8"));
+  assert.equal(transition.toDatasetVersion, "2026.2");
+  assert.equal(transition.status, "runtime-enabled-deployment-pending");
+  assert.equal(transition.runtimeEnabled, true);
+  assert.equal(transition.compatibilityPolicy.defaultDatasetVersion, "2026.2");
+  assert.equal(transition.compatibilityPolicy.preserveDataset, "2026.1");
+  assert.deepEqual(transition.compatibilityPolicy.runtimeActivationRequires, []);
+  assert.equal(transition.invariants.unitCount, 15);
+  assert.equal(transition.invariants.learningOutcomeCount, 22);
+});
