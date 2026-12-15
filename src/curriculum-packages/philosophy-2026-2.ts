@@ -22,8 +22,8 @@ const applicationsByOutcome = new Map(
   candidateCatalog.application_blocks.map((item) => [item.outcome_code, item]),
 );
 
-const sourceHashMismatchNote =
-  `Aday katalog doğrulamasında kaynak PDF özeti uyuşmazlığı vardır. Katalogda ${candidateCatalog.source.sha256}, bağımsız denetimde yüklenen PDF için ${candidateCatalog.independent_audit.source_file_sha256} kaydedilmiştir. Resmî doğrulama tamamlanana kadar paket etkinleştirilemez.`;
+const sourceVerificationNote =
+  `Yüklenen Ogretim_programi.pdf dosyasının SHA-256 özeti ${candidateCatalog.source.sha256} olarak yeniden hesaplanmış ve bağımsız denetim source_file_sha256 değeriyle eşleşmiştir. Minimax raporundaki önceki ${candidateCatalog.independent_audit.minimax_report_source_sha256} özeti kaynak dosya özetiyle eşleşmediği için yalnızca rapor izlenebilirliği amacıyla saklanır. Bu kaynak hash uzlaştırması, pedagojik doğrulamanın tamamlandığı veya paketin etkinleştirilebileceği anlamına gelmez.`;
 
 export const philosophy2026_2Package: CurriculumPackage = {
   manifest: {
@@ -40,7 +40,7 @@ export const philosophy2026_2Package: CurriculumPackage = {
       publisher: candidateCatalog.source.publisher,
       scope: "10 ve 11. sınıflar",
       pageCount: candidateCatalog.source.page_count,
-      verificationNote: sourceHashMismatchNote,
+      verificationNote: sourceVerificationNote,
     },
     verification: {
       status: "UNVERIFIED",
