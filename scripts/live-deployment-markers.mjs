@@ -59,7 +59,8 @@ export const MARKERS = [
   { pr: "#331", text: "psychology@2026.1=enabled", target: "js" },
   { pr: "#331", text: "logic@2026.1=enabled", target: "js" },
 
-  // 15 Aralık: Felsefe 2026.2 varsayılan çalışma zamanı aktivasyonu.\n  { pr: "2026.2 activation", text: "philosophy@2026.2=enabled", target: "js" },
+  // 15 Aralık: Felsefe 2026.2 varsayılan çalışma zamanı aktivasyonu.
+  { pr: "#353", text: "philosophy@2026.2=enabled", target: "js" },
 
   // --- 13 Aralık: Psikoloji/Mantık aktivasyonunun 3. adımı (üretim içeriği adaptörü) ---
   // Bu işaretler yeni metnin canlı pakette bulunduğunu gösterir. Ürün yüzeyinin açık
