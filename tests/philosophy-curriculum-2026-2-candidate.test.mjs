@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import candidateCatalog from "../app/data/felsefe_curriculum_2026_2.json" with { type: "json" };
+import historicalCatalog from "../app/data/felsefe_curriculum_2026.json" with { type: "json" };
+import { validPhilosophyExamTrace } from "../app/modules/exam-builder/philosophy-exam-content-2026.ts";
 import { philosophy2026_2Package } from "../src/curriculum-packages/philosophy-2026-2.ts";
 import { validateCurriculumPackage } from "../src/core/curriculum/validation.ts";
 import { loadPackage, registeredRuntimePackageKeys } from "../src/core/curriculum/package-loader.ts";
@@ -322,4 +324,18 @@ test("13 Aralık bağımsız denetim kaydı değiştirilmeksizin korunur; 15 Ara
   assert.equal(history[0].source_hash_reconciliation.uploaded_copy_matches_official_source_sha256, true);
   assert.equal(history[0].source_hash_reconciliation.byte_identity_verified, true);
   assert.equal(history[0].source_file_sha256_for_reconciled_upload, candidateCatalog.source.sha256);
+});
+
+test("sınav süreç izi seçilen Felsefe sürümünün özgün bileşen açıklamasını doğrular", () => {
+  const select = (catalog) => catalog.grades["11"].units
+    .find((unit) => unit.unit_code === "F11_U1")
+    .learning_outcomes.find((outcome) => outcome.outcome_code === "FEL.11.1.2")
+    .process_components.find((component) => component.step === "a");
+  const historical = select(historicalCatalog);
+  const active = select(candidateCatalog);
+  assert.notEqual(historical.description, active.description);
+  assert.equal(validPhilosophyExamTrace("F11_U1", "FEL.11.1.2", "a", historical.description, "2026.1"), true);
+  assert.equal(validPhilosophyExamTrace("F11_U1", "FEL.11.1.2", "a", active.description, "2026.2"), true);
+  assert.equal(validPhilosophyExamTrace("F11_U1", "FEL.11.1.2", "a", historical.description, "2026.2"), false);
+  assert.equal(validPhilosophyExamTrace("F11_U1", "FEL.11.1.2", "a", active.description, "2026.1"), false);
 });
