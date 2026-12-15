@@ -14,7 +14,25 @@
       "pageCount": 76,
       "origin": "user-provided-official-program",
       "runtimePackageAvailable": true,
-      "textSha256": "9fbafa0600c114dda8d4c04cc678a8e8224bdaf952471d1661d8d391500859d5"
+      "textSha256": "9fbafa0600c114dda8d4c04cc678a8e8224bdaf952471d1661d8d391500859d5",
+      "sourceRole": "historical-compatibility"
+    },
+    {
+      "disciplineCode": "philosophy",
+      "disciplineName": "Felsefe",
+      "sourceYear": 2026,
+      "datasetVersion": "2026.2",
+      "sourceId": "meb:philosophy:2026-2",
+      "originalFilename": "2026518151339111-felsefedöp(1).pdf",
+      "pdfPath": null,
+      "officialPdfUrl": "https://mufredat.meb.gov.tr/Dosyalar/2026518151339111-felsefed%C3%B6p.pdf",
+      "textPath": "sources/curriculum-2026/philosophy-2026.txt",
+      "sha256": "26ada7a42aea65c5e2b1155a0b49c4fbf9d2fa30a59df46bfeeeaaf4cbb8b55f",
+      "pageCount": 76,
+      "origin": "user-provided-official-program; official-source-byte-identity-verified",
+      "runtimePackageAvailable": true,
+      "textSha256": "9fbafa0600c114dda8d4c04cc678a8e8224bdaf952471d1661d8d391500859d5",
+      "sourceRole": "active"
     },
     {
       "disciplineCode": "sociology",
