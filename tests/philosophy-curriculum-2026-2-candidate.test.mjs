@@ -34,6 +34,145 @@ test("2026.2 aday paketi canonical paket sözleşmesini karşılar", () => {
   );
 });
 
+test("2026.2 yüklenen özgün MEB PDF dosyasının SHA-256 özeti doğrulanmıştır", () => {
+  const reconciliation = candidateCatalog.independent_audit.source_hash_reconciliation;
+  assert.match(candidateCatalog.source.sha256, /^[a-f0-9]{64}$/u);
+  assert.equal(
+    candidateCatalog.source.sha256,
+    reconciliation.official_source_sha256_from_prior_audit_report,
+  );
+  assert.equal(
+    candidateCatalog.source.sha256,
+    candidateCatalog.independent_audit.minimax_report_source_sha256,
+  );
+  assert.equal(reconciliation.official_source_sha256_directly_recomputed, true);
+  assert.equal(reconciliation.official_source_text_verified, true);
+  assert.deepEqual(reconciliation.official_source_text_checked_printed_pages, [13, 38, 54, 70]);
+  assert.equal(reconciliation.official_source_binary_uploaded_by_user, true);
+  assert.equal(reconciliation.uploaded_copy_computed_sha256, candidateCatalog.source.sha256);
+  assert.equal(
+    reconciliation.uploaded_copy_computed_sha256,
+    candidateCatalog.independent_audit.source_file_sha256,
+  );
+  assert.equal(reconciliation.uploaded_copy_matches_independent_audit_source_file_sha256, true);
+  assert.equal(reconciliation.uploaded_copy_matches_official_source_sha256, true);
+  assert.equal(reconciliation.byte_identity_verified, true);
+  assert.match(reconciliation.previous_pdfium_copy_sha256, /^[a-f0-9]{64}$/u);
+  assert.notEqual(reconciliation.previous_pdfium_copy_sha256, candidateCatalog.source.sha256);
+  assert.match(philosophy2026_2Package.manifest.source.verificationNote, /kaynak dosyası kimliği doğrulanmıştır/iu);
+  assert.doesNotMatch(philosophy2026_2Package.manifest.source.verificationNote, /UNVERIFIED/u);
+});
+
+test("yüksek öncelikli ünite bileşenleri PDF, bileşen envanteri ve bağlantı kataloğunda uzlaştırılmıştır", () => {
+  const cases = [
+    { grade: 10, unitNo: 1, componentType: "Değer", category: "values", expected: ["D3", "D4", "D6", "D14", "D16"] },
+    { grade: 10, unitNo: 7, componentType: "Sosyal-duygusal öğrenme becerisi", category: "social_emotional_learning", expected: ["SDB2.2"] },
+    { grade: 11, unitNo: 2, componentType: "Sosyal-duygusal öğrenme becerisi", category: "social_emotional_learning", expected: ["SDB1.1", "SDB1.2", "SDB2.2"] },
+  ];
+  for (const item of cases) {
+    const inventoryCodes = candidateCatalog.unit_components
+      .filter((row) => row.grade === item.grade && row.unit_no === item.unitNo &&
+        row.category === item.componentType)
+      .map((row) => row.code)
+      .sort();
+    const link = candidateCatalog.unit_component_links.find((row) =>
+      row.grade === item.grade && row.unit_no === item.unitNo &&
+      row.component_type === item.componentType
+    );
+    const gradeUnit = candidateCatalog.grades[String(item.grade)].units.find((unit) =>
+      unit.unit_number === item.unitNo
+    );
+    const gradeCodes = gradeUnit.competency_framework.cross_program_components[item.category]
+      .map((value) => value.match(/^(SDB\d+\.\d+|D\d+)/u)?.[1])
+      .filter(Boolean)
+      .sort();
+    assert.deepEqual(inventoryCodes, [...item.expected].sort(), `inventory ${item.grade}/${item.unitNo}`);
+    assert.deepEqual([...(link?.codes ?? [])].sort(), [...item.expected].sort(), `links ${item.grade}/${item.unitNo}`);
+    assert.deepEqual(gradeCodes, [...item.expected].sort(), `grade data ${item.grade}/${item.unitNo}`);
+  }
+  const reconciled = candidateCatalog.findings.filter((finding) =>
+    finding.severity === "yüksek" && ["X08", "X20"].includes(finding.id)
+  );
+  assert.equal(reconciled.length, 5);
+  assert.ok(reconciled.every((finding) => finding.status === "Katalogda uzlaştırıldı"));
+  assert.ok(reconciled.every((finding) => finding.resolution?.includes("çalışma kitabının kendisi")));
+});
+
+test("2026.2 öğrenme yaşantıları, farklılaştırma ve sayfa aralıkları PDF sınırlarına göre uzlaştırılmıştır", () => {
+  const experience = (grade, unitNo) => candidateCatalog.learning_experiences.find((item) =>
+    item.grade === grade && item.unit_no === unitNo
+  );
+  assert.equal(
+    experience(10, 5).on_degerlendirme,
+    "Çeşitli örnek durumlar verilerek öğrencilere toplumsal yaşamda ahlakın yeri ve önemi hakkında kısa sorular sorulabilir.",
+  );
+  assert.equal(
+    experience(11, 1).on_degerlendirme,
+    "Öğrencilerin çevre sorunlarının insan hayatına etkisine ilişkin bilgilerini değerlendirmek amacıyla açık uçlu sorular sorulabilir.",
+  );
+
+  const expectedGrade11Pages = ["50-53", "54-57", "58-60", "61-64", "65-68", "69-72"];
+  assert.deepEqual(
+    candidateCatalog.grades["11"].units.map((unit) => unit.pdf_pages),
+    expectedGrade11Pages,
+  );
+
+  assert.equal(candidateCatalog.differentiation.length, 15);
+  for (const item of candidateCatalog.differentiation) {
+    const unit = candidateCatalog.grades[String(item.grade)].units.find((candidate) =>
+      candidate.unit_number === item.unit_no
+    );
+    assert.ok(item.destekleme.trim().length > 0, `support ${item.grade}/${item.unit_no}`);
+    assert.ok(item.zenginlestirme.trim().length > 0, `enrichment ${item.grade}/${item.unit_no}`);
+    assert.equal(item.pdf_pages, unit.pdf_pages, `source pages ${item.grade}/${item.unit_no}`);
+  }
+
+  const legalUnit = candidateCatalog.grades["11"].units.find((unit) => unit.unit_number === 6);
+  assert.equal(
+    legalUnit.content_framework[1],
+    "Hukukun Doğasına Yönelik Felsefi Problemler [Hukukun Gereği ve Önemi, Hukukun Kaynağı (Doğal Hukuk, Pozitif Hukuk), Ahlak-Hukuk İlişkisi]",
+  );
+  const resolved = candidateCatalog.findings.filter((finding) =>
+    ["X14", "X15", "X16", "X18", "X19"].includes(finding.id)
+  );
+  assert.equal(resolved.length, 40);
+  assert.ok(resolved.every((finding) => finding.status === "Katalogda uzlaştırıldı"));
+});
+
+test("2026.2 anahtar kavramlar 15 ünitenin her birinde ayrı ve tam kataloglanmıştır", () => {
+  const expected = [
+    ["bilgelik", "felsefe", "filozof", "refleksiyon", "sorgulama"],
+    ["akıl yürütme", "argüman", "dil", "düşünme", "mantık", "safsata", "tutarlılık"],
+    ["fenomen", "idea", "madde", "oluş", "öz", "töz", "varlık", "varoluş"],
+    ["bilgi", "doğruluk", "gerçeklik"],
+    ["ahlak", "erdem", "etik", "iyi", "kötü", "özgürlük", "sorumluluk", "vicdan"],
+    ["estetik", "hoş", "güzellik", "sanat", "sanat eseri"],
+    ["adalet", "birey", "devlet", "eşitlik", "iktidar", "özgürlük", "toplum", "ütopya"],
+    ["din", "ibadet", "iman", "inanç", "kutsal", "mucize", "Tanrı", "vahiy"],
+    ["bilim", "bilimsel yöntem", "gözlem", "hipotez", "kuram", "paradigma", "yasa"],
+    ["çevre", "çevre etiği", "değer", "doğa"],
+    ["ontolojik anlam", "tekhne", "teknoloji karşıtlığı", "teknoloji taraftarlığı", "zaman ve mekân"],
+    ["akıl", "gönül", "inanç"],
+    ["edebiyat", "felsefi roman", "felsefi şiir"],
+    ["kaygı", "kendi olma", "mutluluk", "ölüm", "saçma", "umutsuzluk", "varoluş", "yabancılaşma"],
+    ["ceza", "hakkaniyet", "hukuk", "suç", "yasa"],
+  ];
+  const units = [
+    ...candidateCatalog.grades["10"].units,
+    ...candidateCatalog.grades["11"].units,
+  ];
+  assert.equal(units.length, 15);
+  units.forEach((unit, index) => {
+    assert.deepEqual(unit.keywords, expected[index], unit.unit_code);
+  });
+  assert.equal(
+    candidateCatalog.findings.filter((finding) =>
+      finding.id === "X19" && finding.status === "Katalogda uzlaştırıldı"
+    ).length,
+    15,
+  );
+});
+
 test("2026.2 kaynak içeriği ünite düzeyindeki yaşantı, farklılaştırma ve çıktı uygulamalarını korur", () => {
   assert.equal(candidateCatalog.learning_experiences.length, 15);
   assert.equal(candidateCatalog.differentiation.length, 15);
