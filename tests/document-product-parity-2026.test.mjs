@@ -25,7 +25,7 @@ async function docxXmlFor(unitCode, week, discipline = "philosophy") {
   const unit = getCurriculumContext(discipline).units.find((item) => item.code === unitCode);
   assert.ok(unit, unitCode);
   const outcome = getOutcomeForWeek(unit, week);
-  const result = makeResult(unit, outcome.code, "balanced", week, "2026.1");
+  const result = makeResult(unit, outcome.code, "balanced", week, "2026.2");
   const approved = approveRecord(submitForReview(result.pedagogicalRecord), "Belge paritesi için öğretmen incelemesi tamamlandı.");
   const artifact = await buildDailyPlanArtifact(result, meta, discipline === "sociology" ? "Sosyoloji" : "Felsefe", toApprovedGenerationDecision(approved, "daily-plan"));
   const directory = mkdtempSync(join(tmpdir(), "fopos-parity-"));
