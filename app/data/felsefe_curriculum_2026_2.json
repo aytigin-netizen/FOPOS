@@ -11533,9 +11533,9 @@
       13,
       54
     ],
-    "integration_note": "FOPOS deposundaki app/data/felsefe_curriculum_2026.json ve app/core/curriculum-catalog.ts bu inceleme oturumunda mevcut olmadığı için uygulama şeması uyumluluğu doğrulanmadı.",
+    "integration_note": "2026-12-15 repo incelemesi: 2026.2 aday paketi src/curriculum-packages/philosophy-2026-2.ts içinde kayıtlıdır; app/data/curriculum-runtime.ts aday adaptörünü sağlar. Aday veri, paket ve runtime adaptörü tests/philosophy-curriculum-2026-2-candidate.test.mjs ile doğrulanır. Aktivasyon kapısı bilinçli olarak kapalıdır.",
     "schema_observation": "Bu aday JSON, mevcut app/data/felsefe_curriculum_2026.json yapısına uyarlandı: grades.<grade>.units[] içinde unit_number, unit_code ve learning_outcomes[].outcome_code / description / process_components alanları bulunur. Ünite kodları mevcut FOPOS biçimine (F10_U1 … F11_U6) dönüştürüldü.",
-    "runtime_compatibility": "Yapısal veri sözleşmesi eşleşse de mevcut FOPOS runtime yalnız 2026.1 sürümünü çağırıyor; curriculum-runtime.ts felsefe için 2026.1 dışındaki sürümleri reddediyor ve package-loader kayıt defteri 2026.1 anahtarıyla tanımlı. Bu nedenle 2026.2 adayı kod/aktivasyon/test güncellemesi olmadan canlıya alınamaz.",
+    "runtime_compatibility": "2026.2 adayı package-loader kayıt defterinde philosophy@2026.2 olarak bulunur ve ayrı runtime adaptörü vardır. Buna rağmen runtimePackageActivated('philosophy','2026.2') false kalır; loadPackage, phaseCatalogForDataset ve getCurriculumContext açıkça 2026.2 seçildiğinde reddeder. Varsayılan felsefe çalışma zamanı 2026.1'dir. Aday paket testleri bu izolasyonu korur.",
     "source_hash_reconciliation": {
       "checked_at": "2026-12-15",
       "official_source_url": "https://tymm.meb.gov.tr/assets/pdf/felsefe-dersi_20260819_142831_736.pdf",
