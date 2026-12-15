@@ -2,24 +2,23 @@
 
 Tarih: 2026-12-15  
 Dal: `fix/2026-2-source-audit-reconciliation`  
-Durum: Özgün MEB PDF hash'i ile yüklenen PDFium kopyasının hash'i ayrıştırıldı; bayt özdeşliği henüz doğrulanmadı. 45 katalog bulgusu aday veri katmanlarında PDF esas alınarak uzlaştırıldı, 16 kontrol doğrulanmış durumda. 2026.2 pedagojik doğrulaması tamamlanmış veya etkinleştirmeye hazır değildir.
+Durum: Özgün MEB PDF kaynak kimliği hash düzeyinde doğrulandı. 45 katalog bulgusu aday veri katmanlarında PDF esas alınarak uzlaştırıldı, 16 kontrol doğrulanmış durumda. 2026.2'nin genel pedagojik doğrulaması tamamlanmış veya etkinleştirmeye hazır değildir.
 
 ## 1. Kaynak dosyası kimlik kontrolü
 
-Özgün MEB kaynak adresi: `https://tymm.meb.gov.tr/assets/pdf/felsefe-dersi_20260819_142831_736.pdf`  
-Özgün MEB PDF için önceki bağımsız denetim raporunda kaydedilen SHA-256:
+Kullanıcının yüklediği özgün kaynak dosyası: `2026518151339111-felsefedöp(1).pdf`  
+Sayfa sayısı: 76  
+Hesaplanan SHA-256:
 
 ```text
 26ada7a42aea65c5e2b1155a0b49c4fbf9d2fa30a59df46bfeeeaaf4cbb8b55f
 ```
 
-Bu oturumda sağlanan `Ogretim_programi.pdf` dosyası 76 sayfadır; PDF metadata alanında Creator `PDFium` görünür. Dosyanın yeniden hesaplanan yerel SHA-256 değeri:
+Bu değer, özgün MEB PDF için önceki bağımsız denetim raporunda kayıtlı SHA-256 ile birebir eşleşti. Böylece kaynak dosyasının kimliği hash düzeyinde doğrulandı. MEB TTKB'nin resmî PDF metin görüntüleyicisinde basılı 13, 38, 54 ve 70. sayfalar da içerik düzeyinde kontrol edilmişti.
 
-```text
-fb2e941aba266f5b6ae6f479e1ad5d299cc6108ddf0ee78b39d055275eba2199
-```
+Önceki `Ogretim_programi.pdf` dosyası PDFium ile yeniden oluşturulmuş farklı bir kopyadır; SHA-256 değeri `fb2e941aba266f5b6ae6f479e1ad5d299cc6108ddf0ee78b39d055275eba2199` olarak ayrı tarihsel kayıt altında tutulur. Bu eski kopyanın farklı hash taşıması, yeni yüklenen özgün kaynak dosyasının doğrulanmasını etkilemez.
 
-Yerel dosya özeti, bağımsız denetimdeki `source_file_sha256` ile eşleşir; ancak özgün MEB PDF için raporlanan 26ada... özetiyle eşleşmez. Bu fark rapor hash'inin yanlış olduğunu kanıtlamaz: sağlanan PDFium dosyası özgün belgenin yeniden kaydedilmiş bir kopyası olabilir. Özgün MEB dosyası bu oturumda doğrudan indirilemediği için bayt düzeyinde özdeşlik doğrulanmamıştır. Bu nedenle katalogdaki `source.sha256` özgün MEB dosyası için önceki raporda kayıtlı 26ada... değerini korur; yerel kopya hash'i ayrı denetim alanında tutulur. MEB TTKB'nin [resmî PDF metin görüntüleyicisi](https://mufredat.meb.gov.tr/Dosyalar/2026518151339111-felsefed%C3%B6p.pdf) bu oturumda açıldı; basılı 13, 38, 54 ve 70. sayfalar doğrudan içerik düzeyinde karşılaştırıldı. Özgün PDF baytları indirilemediğinden özgün SHA-256 yeniden hesaplanmadı. Kaynak bayt özdeşliği doğrulanana kadar 2026.2 `UNVERIFIED` ve aktivasyon dışı kalır.
+**Sonuç:** Kaynak dosyası kimliği doğrulandı. Ancak bu, 2026.2'nin pedagojik doğrulamasının tamamlandığı anlamına gelmez. Paket genel doğrulama durumu `UNVERIFIED`, yaşam döngüsü `CANDIDATE` ve aktivasyon dışı kalır.
 ## 2. Yüksek öncelikli bileşen bulguları
 
 Resmî PDF'nin ünite açılış tabloları ve aday katalogdaki üç veri katmanı karşılaştırıldı:
