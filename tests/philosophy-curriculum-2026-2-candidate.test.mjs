@@ -87,6 +87,81 @@ test("yüksek öncelikli ünite bileşenleri PDF, bileşen envanteri ve bağlant
   assert.ok(reconciled.every((finding) => finding.resolution?.includes("çalışma kitabının kendisi")));
 });
 
+test("2026.2 öğrenme yaşantıları, farklılaştırma ve sayfa aralıkları PDF sınırlarına göre uzlaştırılmıştır", () => {
+  const experience = (grade, unitNo) => candidateCatalog.learning_experiences.find((item) =>
+    item.grade === grade && item.unit_no === unitNo
+  );
+  assert.equal(
+    experience(10, 5).on_degerlendirme,
+    "Çeşitli örnek durumlar verilerek öğrencilere toplumsal yaşamda ahlakın yeri ve önemi hakkında kısa sorular sorulabilir.",
+  );
+  assert.equal(
+    experience(11, 1).on_degerlendirme,
+    "Öğrencilerin çevre sorunlarının insan hayatına etkisine ilişkin bilgilerini değerlendirmek amacıyla açık uçlu sorular sorulabilir.",
+  );
+
+  const expectedGrade11Pages = ["50-53", "54-57", "58-60", "61-64", "65-68", "69-72"];
+  assert.deepEqual(
+    candidateCatalog.grades["11"].units.map((unit) => unit.pdf_pages),
+    expectedGrade11Pages,
+  );
+
+  assert.equal(candidateCatalog.differentiation.length, 15);
+  for (const item of candidateCatalog.differentiation) {
+    const unit = candidateCatalog.grades[String(item.grade)].units.find((candidate) =>
+      candidate.unit_number === item.unit_no
+    );
+    assert.ok(item.destekleme.trim().length > 0, `support ${item.grade}/${item.unit_no}`);
+    assert.ok(item.zenginlestirme.trim().length > 0, `enrichment ${item.grade}/${item.unit_no}`);
+    assert.equal(item.pdf_pages, unit.pdf_pages, `source pages ${item.grade}/${item.unit_no}`);
+  }
+
+  const legalUnit = candidateCatalog.grades["11"].units.find((unit) => unit.unit_number === 6);
+  assert.equal(
+    legalUnit.content_framework[1],
+    "Hukukun Doğasına Yönelik Felsefi Problemler [Hukukun Gereği ve Önemi, Hukukun Kaynağı (Doğal Hukuk, Pozitif Hukuk), Ahlak-Hukuk İlişkisi]",
+  );
+  const resolved = candidateCatalog.findings.filter((finding) =>
+    ["X14", "X15", "X16", "X18", "X19"].includes(finding.id)
+  );
+  assert.equal(resolved.length, 40);
+  assert.ok(resolved.every((finding) => finding.status === "Katalogda uzlaştırıldı"));
+});
+
+test("2026.2 anahtar kavramlar 15 ünitenin her birinde ayrı ve tam kataloglanmıştır", () => {
+  const expected = [
+    ["bilgelik", "felsefe", "filozof", "refleksiyon", "sorgulama"],
+    ["akıl yürütme", "argüman", "dil", "düşünme", "mantık", "safsata", "tutarlılık"],
+    ["fenomen", "idea", "madde", "oluş", "öz", "töz", "varlık", "varoluş"],
+    ["bilgi", "doğruluk", "gerçeklik"],
+    ["ahlak", "erdem", "etik", "iyi", "kötü", "özgürlük", "sorumluluk", "vicdan"],
+    ["estetik", "hoş", "güzellik", "sanat", "sanat eseri"],
+    ["adalet", "birey", "devlet", "eşitlik", "iktidar", "özgürlük", "toplum", "ütopya"],
+    ["din", "ibadet", "iman", "inanç", "kutsal", "mucize", "Tanrı", "vahiy"],
+    ["bilim", "bilimsel yöntem", "gözlem", "hipotez", "kuram", "paradigma", "yasa"],
+    ["çevre", "çevre etiği", "değer", "doğa"],
+    ["ontolojik anlam", "tekhne", "teknoloji karşıtlığı", "teknoloji taraftarlığı", "zaman ve mekân"],
+    ["akıl", "gönül", "inanç"],
+    ["edebiyat", "felsefi roman", "felsefi şiir"],
+    ["kaygı", "kendi olma", "mutluluk", "ölüm", "saçma", "umutsuzluk", "varoluş", "yabancılaşma"],
+    ["ceza", "hakkaniyet", "hukuk", "suç", "yasa"],
+  ];
+  const units = [
+    ...candidateCatalog.grades["10"].units,
+    ...candidateCatalog.grades["11"].units,
+  ];
+  assert.equal(units.length, 15);
+  units.forEach((unit, index) => {
+    assert.deepEqual(unit.keywords, expected[index], unit.unit_code);
+  });
+  assert.equal(
+    candidateCatalog.findings.filter((finding) =>
+      finding.id === "X19" && finding.status === "Katalogda uzlaştırıldı"
+    ).length,
+    15,
+  );
+});
+
 test("2026.2 kaynak içeriği ünite düzeyindeki yaşantı, farklılaştırma ve çıktı uygulamalarını korur", () => {
   assert.equal(candidateCatalog.learning_experiences.length, 15);
   assert.equal(candidateCatalog.differentiation.length, 15);
