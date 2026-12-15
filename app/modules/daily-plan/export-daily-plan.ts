@@ -114,16 +114,23 @@ export async function buildDailyPlanArtifact(
         .join(", ")}`,
     ],
     ["Belirli Gün ve Haftalar", meta.specialDays || "—"],
-    ["Alan Becerileri", formatCurriculumList(result.unit.competencyFramework.fieldSkills)],
-    ["Kavramsal Beceriler", formatCurriculumList(result.unit.competencyFramework.conceptualSkills)],
-    ["Eğilimler", formatCurriculumList(result.unit.competencyFramework.tendencies)],
-    ["Sosyal-Duygusal Öğrenme Becerileri", formatCurriculumList(result.unit.competencyFramework.socialEmotionalLearning)],
-    ["Değerler", formatCurriculumList(result.unit.competencyFramework.values)],
-    ["Okuryazarlık Becerileri", formatCurriculumList(result.unit.competencyFramework.literacy)],
-    ["Disiplinler Arası İlişkiler", formatCurriculumList(result.unit.competencyFramework.interdisciplinaryRelations)],
-    ["Beceriler Arası İlişkiler", formatCurriculumList(result.unit.competencyFramework.interSkillRelations)],
-    ["İçerik Çerçevesi", formatCurriculumList(result.unit.contentFramework)],
-    ["Anahtar Kavramlar", formatCurriculumList(result.unit.keywords)],
+    [
+      "TYMM Becerileri ve Değerler",
+      [
+        `Alan Becerileri: ${formatCurriculumList(result.unit.competencyFramework.fieldSkills)}`,
+        `Kavramsal Beceriler: ${formatCurriculumList(result.unit.competencyFramework.conceptualSkills)}`,
+        `Eğilimler: ${formatCurriculumList(result.unit.competencyFramework.tendencies)}`,
+        `Sosyal-Duygusal Öğrenme: ${formatCurriculumList(result.unit.competencyFramework.socialEmotionalLearning)}`,
+        `Değerler: ${formatCurriculumList(result.unit.competencyFramework.values)}`,
+        `Okuryazarlık: ${formatCurriculumList(result.unit.competencyFramework.literacy)}`,
+        `Disiplinler Arası İlişkiler: ${formatCurriculumList(result.unit.competencyFramework.interdisciplinaryRelations)}`,
+        `Beceriler Arası İlişkiler: ${formatCurriculumList(result.unit.competencyFramework.interSkillRelations)}`,
+      ].join(" • "),
+    ],
+    [
+      "İçerik Çerçevesi ve Anahtar Kavramlar",
+      `İçerik: ${formatCurriculumList(result.unit.contentFramework)} • Anahtar Kavramlar: ${formatCurriculumList(result.unit.keywords)}`,
+    ],
   ];
 
   const doc = new Document({
@@ -223,21 +230,13 @@ export async function buildDailyPlanArtifact(
             heading: HeadingLevel.HEADING_1,
           }),
           new Paragraph({
+            spacing: { after: 120 },
             children: [
               new TextRun({ text: "Temel kabuller: ", bold: true }),
               new TextRun(cleanCurriculumText(result.unit.learningTeachingExperiences.basicAssumptions)),
-            ],
-          }),
-          new Paragraph({
-            children: [
-              new TextRun({ text: "Ön değerlendirme süreci: ", bold: true }),
+              new TextRun({ text: " • Ön değerlendirme: ", bold: true }),
               new TextRun(cleanCurriculumText(result.unit.learningTeachingExperiences.preAssessment)),
-            ],
-          }),
-          new Paragraph({
-            spacing: { after: 180 },
-            children: [
-              new TextRun({ text: "Köprü kurma: ", bold: true }),
+              new TextRun({ text: " • Köprü kurma: ", bold: true }),
               new TextRun(cleanCurriculumText(result.unit.learningTeachingExperiences.bridging)),
             ],
           }),
@@ -339,17 +338,9 @@ export async function buildDailyPlanArtifact(
             children: [
               new TextRun({ text: "Zenginleştirme: ", bold: true }),
               new TextRun(cleanCurriculumText(result.unit.differentiation.enrichment)),
-            ],
-          }),
-          new Paragraph({
-            children: [
-              new TextRun({ text: "Destekleme: ", bold: true }),
+              new TextRun({ text: " • Destekleme: ", bold: true }),
               new TextRun(cleanCurriculumText(result.unit.differentiation.support)),
-            ],
-          }),
-          new Paragraph({
-            children: [
-              new TextRun({ text: "Günlük hayatla bağlantı: ", bold: true }),
+              new TextRun({ text: " • Günlük hayatla bağlantı: ", bold: true }),
               new TextRun(result.unit.application),
             ],
           }),
