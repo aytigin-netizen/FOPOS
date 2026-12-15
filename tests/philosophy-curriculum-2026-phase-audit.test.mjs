@@ -92,6 +92,30 @@ test("soru ve problem odaklı çıktılar muhakeme, metin ve hayatla ilişkilend
   }
 });
 
+test("10. sınıf alan-özgü akışlar öğretmen yönergesinde kanonik metin odağını korur", () => {
+  const expectedTextFocus = {
+    "FEL.10.5.1": "ahlaki ölçütler ve özgürlük argümanları",
+    "FEL.10.6.1": "sanat tanımları ve estetik yargı argümanları",
+    "FEL.10.7.1": "devlet, meşruiyet ve ideal düzen görüşleri",
+    "FEL.10.9.1": "bilimin yapısı, yöntemi ve değişimi",
+  };
+
+  for (const [code, textFocus] of Object.entries(expectedTextFocus)) {
+    const textPhase = philosophyPhaseCatalog2026[code].find(
+      (phase) => phase.label === "Metin İncelemesi ve Alan Uygulaması",
+    );
+    assert.ok(textPhase, `${code} metin inceleme aşaması taşımalıdır.`);
+    assert.ok(
+      textPhase.facilitator.includes(textFocus),
+      `${code} öğretmen yönergesi kanonik metin odağını açıkça belirtmelidir.`,
+    );
+    assert.ok(
+      textPhase.facilitator.includes("kısa felsefi metni"),
+      `${code} öğretmen yönergesi incelenecek materyalin niteliğini belirtmelidir.`,
+    );
+  }
+});
+
 test("hiçbir iki öğrenme çıktısı aynı tam pedagojik akışı paylaşmaz", () => {
   const signatures = Object.entries(philosophyPhaseCatalog2026).map(([code, phases]) => ({
     code,

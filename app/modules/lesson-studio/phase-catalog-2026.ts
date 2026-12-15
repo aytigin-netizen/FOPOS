@@ -123,7 +123,7 @@ function makeDomainSpecificPhases(
   phases[5] = {
     label: "Metin İncelemesi ve Alan Uygulaması",
     duration: 10,
-    facilitator: design.application,
+    facilitator: `${flow.textFocus} odağındaki kısa felsefi metni ve “${design.application}” görevini sunar.`,
     learner: "Alanla ilgili kısa felsefi metinde kavram, problem ve argümanları belirler; bunları yeni bir duruma aktarır.",
     evidence: "Alan-özgü metin inceleme ve uygulama ürünü",
   };
