@@ -52,7 +52,7 @@ test("2026.2 yüklenen özgün MEB PDF dosyasının SHA-256 özeti doğrulanmı�
   assert.equal(reconciliation.uploaded_copy_computed_sha256, candidateCatalog.source.sha256);
   assert.equal(
     reconciliation.uploaded_copy_computed_sha256,
-    candidateCatalog.independent_audit.source_file_sha256,
+    candidateCatalog.reconciliation_history[0].source_file_sha256_for_reconciled_upload,
   );
   assert.equal(reconciliation.uploaded_copy_matches_independent_audit_source_file_sha256, true);
   assert.equal(reconciliation.uploaded_copy_matches_official_source_sha256, true);
