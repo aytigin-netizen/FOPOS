@@ -34,6 +34,59 @@ test("2026.2 aday paketi canonical paket sözleşmesini karşılar", () => {
   );
 });
 
+test("2026.2 kaynak PDF SHA-256 özeti bağımsız dosya denetimiyle eşleşir", () => {
+  assert.match(candidateCatalog.source.sha256, /^[a-f0-9]{64}$/u);
+  assert.equal(
+    candidateCatalog.source.sha256,
+    candidateCatalog.independent_audit.source_file_sha256,
+  );
+  assert.equal(
+    candidateCatalog.independent_audit.source_hash_reconciliation.matches_independent_audit_source_file_sha256,
+    true,
+  );
+  assert.notEqual(
+    candidateCatalog.independent_audit.minimax_report_source_sha256,
+    candidateCatalog.source.sha256,
+  );
+  assert.match(philosophy2026_2Package.manifest.source.verificationNote, /eşleşmiştir/u);
+  assert.doesNotMatch(philosophy2026_2Package.manifest.source.verificationNote, /özeti uyuşmazlığı vardır/u);
+});
+
+test("yüksek öncelikli ünite bileşenleri PDF, bileşen envanteri ve bağlantı kataloğunda uzlaştırılmıştır", () => {
+  const cases = [
+    { grade: 10, unitNo: 1, componentType: "Değer", category: "values", expected: ["D3", "D4", "D6", "D14", "D16"] },
+    { grade: 10, unitNo: 7, componentType: "Sosyal-duygusal öğrenme becerisi", category: "social_emotional_learning", expected: ["SDB2.2"] },
+    { grade: 11, unitNo: 2, componentType: "Sosyal-duygusal öğrenme becerisi", category: "social_emotional_learning", expected: ["SDB1.1", "SDB1.2", "SDB2.2"] },
+  ];
+  for (const item of cases) {
+    const inventoryCodes = candidateCatalog.unit_components
+      .filter((row) => row.grade === item.grade && row.unit_no === item.unitNo &&
+        row.category === item.componentType)
+      .map((row) => row.code)
+      .sort();
+    const link = candidateCatalog.unit_component_links.find((row) =>
+      row.grade === item.grade && row.unit_no === item.unitNo &&
+      row.component_type === item.componentType
+    );
+    const gradeUnit = candidateCatalog.grades[String(item.grade)].units.find((unit) =>
+      unit.unit_number === item.unitNo
+    );
+    const gradeCodes = gradeUnit.competency_framework.cross_program_components[item.category]
+      .map((value) => value.match(/^(SDB\\d+\\.\\d+|D\\d+)/u)?.[1])
+      .filter(Boolean)
+      .sort();
+    assert.deepEqual(inventoryCodes, [...item.expected].sort(), `inventory ${item.grade}/${item.unitNo}`);
+    assert.deepEqual([...(link?.codes ?? [])].sort(), [...item.expected].sort(), `links ${item.grade}/${item.unitNo}`);
+    assert.deepEqual(gradeCodes, [...item.expected].sort(), `grade data ${item.grade}/${item.unitNo}`);
+  }
+  const reconciled = candidateCatalog.findings.filter((finding) =>
+    finding.severity === "yüksek" && ["X08", "X20"].includes(finding.id)
+  );
+  assert.equal(reconciled.length, 5);
+  assert.ok(reconciled.every((finding) => finding.status === "Katalogda uzlaştırıldı"));
+  assert.ok(reconciled.every((finding) => finding.resolution?.includes("çalışma kitabının kendisi")));
+});
+
 test("2026.2 kaynak içeriği ünite düzeyindeki yaşantı, farklılaştırma ve çıktı uygulamalarını korur", () => {
   assert.equal(candidateCatalog.learning_experiences.length, 15);
   assert.equal(candidateCatalog.differentiation.length, 15);
