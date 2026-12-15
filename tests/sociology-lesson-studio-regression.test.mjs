@@ -54,7 +54,7 @@ test("sosyoloji alan adaptörü ürün çalışma zamanını açar ve tanımsız
 test("aşama kataloğu subjectCode ve datasetVersion ikilisine bağlı davranır", () => {
   assert.equal(
     phaseCatalogForDataset("philosophy", "2026.1"),
-    philosophyPhaseCatalog2026,
+    philosophyPhaseCatalog2026_2,
   );
   assert.throws(() => phaseCatalogForDataset("philosophy", "0000.1"), CurriculumFeatureUnavailableError);
   assert.equal(
