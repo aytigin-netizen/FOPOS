@@ -56,6 +56,24 @@ export async function buildDailyPlanArtifact(
       ],
     });
 
+  const differentiationCell = (label: string, text: string) =>
+    new TableCell({
+      width: { size: 50, type: WidthType.PERCENTAGE },
+      margins: { top: 120, bottom: 120, left: 140, right: 140 },
+      shading: { type: ShadingType.CLEAR, fill: "F8FAFC" },
+      borders: { top: border, bottom: border, left: border, right: border },
+      children: [
+        new Paragraph({
+          spacing: { after: 70 },
+          children: [new TextRun({ text: label, bold: true, color: "0B2545", size: 19 })],
+        }),
+        new Paragraph({
+          spacing: { line: 240 },
+          children: [new TextRun({ text: cleanCurriculumText(text), size: 19 })],
+        }),
+      ],
+    });
+
   const timelineRows = [
     new TableRow({
       tableHeader: true,
@@ -322,27 +340,30 @@ export async function buildDailyPlanArtifact(
             text: "Farklılaştırma ve Günlük Hayatla Bağlantı",
             heading: HeadingLevel.HEADING_1,
           }),
-          new Paragraph({
-            children: [
-              new TextRun({ text: "Ders içi uyarlama: ", bold: true }),
-              new TextRun(
-                result.profile === QUIET_PROFILE
-                  ? "Düşün-eşleş-paylaş, yazılı katılım ve sıra ile söz alma kullanılır."
-                  : result.profile === SUPPORT_PROFILE
-                    ? "Kavram kartları, görsel şemalar, somut örnekler ve cümle başlatıcıları kullanılır."
-                    : "Görsel, işitsel ve uygulamalı görevler dengeli biçimde kullanılır.",
-              ),
-            ],
-          }),
-          new Paragraph({
-            spacing: { line: 220, after: 60 },
-            children: [
-              new TextRun({ text: "Zenginleştirme: ", bold: true, size: 17 }),
-              new TextRun({ text: cleanCurriculumText(result.unit.differentiation.enrichment), size: 17 }),
-              new TextRun({ text: " • Destekleme: ", bold: true, size: 17 }),
-              new TextRun({ text: cleanCurriculumText(result.unit.differentiation.support), size: 17 }),
-              new TextRun({ text: " • Günlük hayatla bağlantı: ", bold: true, size: 17 }),
-              new TextRun({ text: result.unit.application, size: 17 }),
+          new Table({
+            width: { size: 100, type: WidthType.PERCENTAGE },
+            rows: [
+              new TableRow({
+                cantSplit: true,
+                children: [
+                  differentiationCell(
+                    "Ders içi uyarlama",
+                    result.profile === QUIET_PROFILE
+                      ? "Düşün-eşleş-paylaş, yazılı katılım ve sıra ile söz alma kullanılır."
+                      : result.profile === SUPPORT_PROFILE
+                        ? "Kavram kartları, görsel şemalar, somut örnekler ve cümle başlatıcıları kullanılır."
+                        : "Görsel, işitsel ve uygulamalı görevler dengeli biçimde kullanılır.",
+                  ),
+                  differentiationCell("Zenginleştirme", result.unit.differentiation.enrichment),
+                ],
+              }),
+              new TableRow({
+                cantSplit: true,
+                children: [
+                  differentiationCell("Destekleme", result.unit.differentiation.support),
+                  differentiationCell("Günlük hayatla bağlantı", result.unit.application),
+                ],
+              }),
             ],
           }),
           new Paragraph({
