@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "dataset_version": "2026.2",
   "catalog_version": "1.0.1",
-  "status": "runtime-enabled-deployment-pending",
+  "status": "active-live",
   "generated_at": "2026-12-15",
   "title": "Türkiye Yüzyılı Maarif Modeli Ortaöğretim Felsefe Dersi Öğretim Programı 2026 — Tek Kaynak Kataloğu",
   "subject": {
@@ -11585,6 +11585,10 @@
     "approved_by": "teacher-request",
     "runtime_package": "philosophy@2026.2",
     "previous_default": "2026.1",
-    "previous_version_preserved": true
+    "previous_version_preserved": true,
+    "deployed_at": "2026-12-15T11:53:09+03:00",
+    "main_commit": "35f4dc6dd9e85ae64acbbf9af094b066ad6eabda",
+    "worker_version": "cff58f77-7ebd-4a39-b73d-9689e7970fb9",
+    "live_marker_verified": true
   }
 }
