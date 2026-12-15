@@ -18,9 +18,9 @@
     "document": "Felsefe Dersi Öğretim Programı (10 ve 11. sınıflar)",
     "publisher": "T.C. Millî Eğitim Bakanlığı",
     "url": "https://tymm.meb.gov.tr/assets/pdf/felsefe-dersi_20260819_142831_736.pdf",
-    "sha256": "fb2e941aba266f5b6ae6f479e1ad5d299cc6108ddf0ee78b39d055275eba2199",
+    "sha256": "26ada7a42aea65c5e2b1155a0b49c4fbf9d2fa30a59df46bfeeeaaf4cbb8b55f",
     "page_count": 76,
-    "verification": "Katalogdaki 15 ünite, 22 öğrenme çıktısı, 120 ünite-bileşen yuvası (333 bileşen girdisi) ve 294 çıktı-bileşen bağlantısı resmî PDF metin katmanı ile üçlü çapraz kontrolden geçirildi; 19 bağımsız kontrolün tamamı geçti."
+    "verification": "Özgün MEB PDF için SHA-256, önceki bağımsız denetim raporunda 26ada7a42aea65c5e2b1155a0b49c4fbf9d2fa30a59df46bfeeeaaf4cbb8b55f olarak kaydedilmiştir. Bu oturumda sağlanan 76 sayfalık PDFium dosya kopyasının özeti fb2e941aba266f5b6ae6f479e1ad5d299cc6108ddf0ee78b39d055275eba2199 olarak yeniden hesaplanmıştır. İki dosyanın bayt düzeyinde özdeşliği doğrulanmamıştır; özgün MEB dosyasıyla doğrudan checksum karşılaştırması tamamlanana kadar paket UNVERIFIED kalır."
   },
   "program_rules": {
     "weekly_hours": 2,
@@ -11527,7 +11527,7 @@
     "source_file": "Ogretim_programi.pdf",
     "source_file_sha256": "fb2e941aba266f5b6ae6f479e1ad5d299cc6108ddf0ee78b39d055275eba2199",
     "minimax_report_source_sha256": "26ada7a42aea65c5e2b1155a0b49c4fbf9d2fa30a59df46bfeeeaaf4cbb8b55f",
-    "source_hash_note": "2026-12-15 uzlaştırması: Depoya kaynak olarak sağlanan Ogretim_programi.pdf dosyasının SHA-256 değeri yeniden hesaplandı ve fb2e941aba266f5b6ae6f479e1ad5d299cc6108ddf0ee78b39d055275eba2199 bulundu. Bu değer independent_audit.source_file_sha256 ile birebir eşleşmektedir. Önceki 26ada7a42aea65c5e2b1155a0b49c4fbf9d2fa30a59df46bfeeeaaf4cbb8b55f değeri Minimax raporunda source checksum olarak yazılmıştır; yüklenen PDF'nin özeti değildir ve izlenebilirlik için minimax_report_source_sha256 alanında korunmuştur. Üst düzey source.sha256 artık doğrulanmış kaynak PDF özetiyle hizalanmıştır.",
+    "source_hash_note": "2026-12-15 kaynak ayrımı: Önceki denetim raporu ve MEB kaynak adresi için kayıtlı özgün MEB PDF SHA-256 değeri 26ada7a42aea65c5e2b1155a0b49c4fbf9d2fa30a59df46bfeeeaaf4cbb8b55f olarak korunmuştur. Bu oturumda sağlanan Ogretim_programi.pdf dosyası 76 sayfalıdır; PDF metadata Creator=PDFium ve hesaplanan yerel kopya SHA-256 değeri fb2e941aba266f5b6ae6f479e1ad5d299cc6108ddf0ee78b39d055275eba2199'dur. Yerel kopya özeti independent_audit.source_file_sha256 ile eşleşir; özgün MEB PDF özetiyle eşleşmez. Bu fark rapor checksum'unun yanlış olduğunu kanıtlamaz; yerel dosyanın yeniden kaydedilmiş/yeniden oluşturulmuş bir kopya olabileceğini gösterir. Özgün MEB dosyası bu oturumda doğrudan indirilemediği için bayt özdeşliği doğrulanmamıştır. Kaynak doğrulama kapısı bu nedenle UNVERIFIED kalır.",
     "content_framework_keywords": "15 ünitenin tamamında PDF sayfa görsellerinden yeniden aktarıldı; bozuk parçalı OCR dizileri düzeltildi.",
     "visually_checked_printed_pages": [
       13,
@@ -11538,13 +11538,17 @@
     "runtime_compatibility": "Yapısal veri sözleşmesi eşleşse de mevcut FOPOS runtime yalnız 2026.1 sürümünü çağırıyor; curriculum-runtime.ts felsefe için 2026.1 dışındaki sürümleri reddediyor ve package-loader kayıt defteri 2026.1 anahtarıyla tanımlı. Bu nedenle 2026.2 adayı kod/aktivasyon/test güncellemesi olmadan canlıya alınamaz.",
     "source_hash_reconciliation": {
       "checked_at": "2026-12-15",
-      "file": "Ogretim_programi.pdf",
-      "computed_sha256": "fb2e941aba266f5b6ae6f479e1ad5d299cc6108ddf0ee78b39d055275eba2199",
-      "matches_independent_audit_source_file_sha256": true,
-      "previous_report_sha256": "26ada7a42aea65c5e2b1155a0b49c4fbf9d2fa30a59df46bfeeeaaf4cbb8b55f",
-      "previous_report_sha256_matches_source_file": false,
-      "canonical_source_sha256": "fb2e941aba266f5b6ae6f479e1ad5d299cc6108ddf0ee78b39d055275eba2199",
-      "method": "SHA-256 yeniden hesaplandı; yüklenen PDF'nin bağımsız denetim source_file_sha256 değeriyle tam eşleşme kontrolü yapıldı."
+      "official_source_url": "https://tymm.meb.gov.tr/assets/pdf/felsefe-dersi_20260819_142831_736.pdf",
+      "official_source_sha256_from_prior_audit_report": "26ada7a42aea65c5e2b1155a0b49c4fbf9d2fa30a59df46bfeeeaaf4cbb8b55f",
+      "official_source_sha256_directly_recomputed": false,
+      "uploaded_file": "Ogretim_programi.pdf",
+      "uploaded_file_creator": "PDFium",
+      "uploaded_file_page_count": 76,
+      "uploaded_copy_computed_sha256": "fb2e941aba266f5b6ae6f479e1ad5d299cc6108ddf0ee78b39d055275eba2199",
+      "uploaded_copy_matches_independent_audit_source_file_sha256": true,
+      "uploaded_copy_matches_official_source_sha256": false,
+      "byte_identity_verified": false,
+      "note": "İki digest farklı dosya baytlarını gösterir. İçerik sadakati için sayfa metinleri ayrıca karşılaştırılmalıdır; özgün MEB PDF'sinin bayt düzeyinde eşleşmesi iddia edilmez."
     },
     "open_findings_note": "Kaynak çalışma kitabında raporlanan sapmaların katalogdaki karşılıkları resmî PDF esas alınarak uzlaştırılmıştır. Çalışma kitabının kendisi bu PR kapsamında değiştirilmemiştir."
   },
