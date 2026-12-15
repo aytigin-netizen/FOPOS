@@ -34,22 +34,28 @@ test("2026.2 aday paketi canonical paket sözleşmesini karşılar", () => {
   );
 });
 
-test("2026.2 kaynak PDF SHA-256 özeti bağımsız dosya denetimiyle eşleşir", () => {
+test("2026.2 özgün MEB PDF özeti ile yüklenen PDFium kopyasının özeti ayrı tutulur", () => {
+  const reconciliation = candidateCatalog.independent_audit.source_hash_reconciliation;
   assert.match(candidateCatalog.source.sha256, /^[a-f0-9]{64}$/u);
   assert.equal(
     candidateCatalog.source.sha256,
-    candidateCatalog.independent_audit.source_file_sha256,
+    reconciliation.official_source_sha256_from_prior_audit_report,
   );
   assert.equal(
-    candidateCatalog.independent_audit.source_hash_reconciliation.matches_independent_audit_source_file_sha256,
-    true,
-  );
-  assert.notEqual(
-    candidateCatalog.independent_audit.minimax_report_source_sha256,
     candidateCatalog.source.sha256,
+    candidateCatalog.independent_audit.minimax_report_source_sha256,
   );
-  assert.match(philosophy2026_2Package.manifest.source.verificationNote, /eşleşmiştir/u);
-  assert.doesNotMatch(philosophy2026_2Package.manifest.source.verificationNote, /özeti uyuşmazlığı vardır/u);
+  assert.equal(reconciliation.official_source_sha256_directly_recomputed, false);
+  assert.match(reconciliation.uploaded_copy_computed_sha256, /^[a-f0-9]{64}$/u);
+  assert.equal(
+    reconciliation.uploaded_copy_computed_sha256,
+    candidateCatalog.independent_audit.source_file_sha256,
+  );
+  assert.equal(reconciliation.uploaded_copy_matches_independent_audit_source_file_sha256, true);
+  assert.equal(reconciliation.uploaded_copy_matches_official_source_sha256, false);
+  assert.equal(reconciliation.byte_identity_verified, false);
+  assert.match(philosophy2026_2Package.manifest.source.verificationNote, /bayt özdeşliği doğrudan doğrulanmamıştır/u);
+  assert.match(philosophy2026_2Package.manifest.source.verificationNote, /UNVERIFIED/u);
 });
 
 test("yüksek öncelikli ünite bileşenleri PDF, bileşen envanteri ve bağlantı kataloğunda uzlaştırılmıştır", () => {
