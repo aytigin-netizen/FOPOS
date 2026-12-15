@@ -419,7 +419,7 @@ function resolveRuntimeUnits(curriculumPackage: CurriculumPackage): Unit[] {
 export function getCurriculumContext(
   subjectCode: string,
   schoolType?: SchoolType,
-  datasetVersion = "2026.1",
+  datasetVersion = subjectCode.trim().toLocaleLowerCase("en-US") === "philosophy" ? "2026.2" : "2026.1",
 ): CurriculumContext {
   const { curriculumPackage } = resolveCurriculumPackage({
     disciplineCode: subjectCode,
