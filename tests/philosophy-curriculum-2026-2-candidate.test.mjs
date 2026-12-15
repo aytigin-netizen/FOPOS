@@ -226,7 +226,7 @@ test("altı felsefi yazma çıktısı tamamlanmış metin ve revizyon kanıtı �
     "FEL.11.6.2",
   ];
   for (const code of writingOutcomeCodes) {
-    const phases = philosophyPhaseCatalog2026[code];
+    const phases = philosophyPhaseCatalog2026_2[code];
     assert.equal(phases.reduce((total, phase) => total + phase.duration, 0), 80, code);
     const writing = phases.find((phase) => phase.label === "Felsefi Metin Yazma");
     const revision = phases.find((phase) => phase.label === "Akran Dönütü ve Yansıtma");
@@ -250,7 +250,7 @@ test("10. sınıf alan-özgü beş çıktı kendi program problem ve kanıtları
     "FEL.10.9.1": ["bilim olan ve olmayan", "Carnap, Popper ve Kuhn", "yöntem akış diyagramı"],
   };
   for (const [code, phrases] of Object.entries(expectations)) {
-    const phases = philosophyPhaseCatalog2026[code];
+    const phases = philosophyPhaseCatalog2026_2[code];
     assert.equal(phases.reduce((total, phase) => total + phase.duration, 0), 80, code);
     const joined = phases.map((phase) => [phase.facilitator, phase.learner, phase.evidence].join(" ")).join(" ").toLocaleLowerCase("tr-TR");
     for (const phrase of phrases) {
@@ -260,7 +260,7 @@ test("10. sınıf alan-özgü beş çıktı kendi program problem ve kanıtları
     assert.ok(phases.some((phase) => phase.label === "Metin İncelemesi ve Alan Uygulaması"), code);
   }
   const evidence = Object.keys(expectations).map((code) =>
-    philosophyPhaseCatalog2026[code].map((phase) => phase.evidence).join(" "),
+    philosophyPhaseCatalog2026_2[code].map((phase) => phase.evidence).join(" "),
   );
   assert.equal(new Set(evidence).size, 5, "Beş alanın öğrenme kanıtları birbirinden ayrışmalıdır.");
 });
@@ -275,14 +275,14 @@ test("11. sınıf ilk altı çıktı yaşam durumlarını alana özgü kanıta d
     "FEL.11.6.1": ["gündelik", "doğal hukuk", "adalet"],
   };
   for (const [code, phrases] of Object.entries(expectations)) {
-    const phases = philosophyPhaseCatalog2026[code];
+    const phases = philosophyPhaseCatalog2026_2[code];
     assert.equal(phases.reduce((total, phase) => total + phase.duration, 0), 80, code);
     assert.ok(phases.some((phase) => phase.label === "Alan-Özgü Felsefi Muhakeme"), code);
     assert.ok(phases.some((phase) => phase.label === "Metin İncelemesi ve Alan Uygulaması"), code);
     const joined = phases.map((phase) => [phase.facilitator, phase.learner, phase.evidence].join(" ")).join(" ").toLocaleLowerCase("tr-TR");
     for (const phrase of phrases) assert.ok(joined.includes(phrase.toLocaleLowerCase("tr-TR")), code + ": " + phrase);
   }
-  const evidence = Object.keys(expectations).map((code) => philosophyPhaseCatalog2026[code].map((phase) => phase.evidence).join(" "));
+  const evidence = Object.keys(expectations).map((code) => philosophyPhaseCatalog2026_2[code].map((phase) => phase.evidence).join(" "));
   assert.equal(new Set(evidence).size, 6, "Altı ünitenin öğrenme kanıtları birbirinden ayrışmalıdır.");
 });
 
