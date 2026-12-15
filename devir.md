@@ -13,10 +13,11 @@
 - Sosyoloji, Psikoloji ve Mantık 2026.1'de kalır.
 - 2026.1 Felsefe paketi açık sürüm seçimiyle erişilebilir.
 - MEB'in FOPOS pedagojik akışlarına resmî onayı olduğu iddia edilmez; doğrulama, resmî kaynak paritesi ve FOPOS içi akış/test sözleşmeleridir.
-- Canlı dağıtım ve philosophy@2026.2=enabled canlı işareti doğrulanmadan canlı geçiş tamamlandı denmez.
-
-## Sonraki zorunlu işlem
-PR CI → ana dala birleştirme → Cloudflare dağıtımı → canlı sürüm/işaret kontrolü. 2026.2'nin varsayılanı ancak bu zincir başarıyla tamamlandığında canlıda etkin kabul edilir.
+- PR #353 birleştirildi; merge commit `35f4dc6dd9e85ae64acbbf9af094b066ad6eabda`.
+- PR CI #987 ve main CI #988 başarılı; typecheck, lint, build, tam test paketi ve DOCX görsel regresyonu yeşil.
+- Cloudflare Workers Deploy #99 başarılı; canlı Worker sürümü `cff58f77-7ebd-4a39-b73d-9689e7970fb9`.
+- `https://foposophos.com` canlı denetimi başarılı; `philosophy@2026.2=enabled` işareti derlenmiş JS varlığında bulundu.
+- 2026.2 canlı varsayılanı etkin; 2026.1 açık sürüm uyumluluğu korunuyor.
 
 ---
 
