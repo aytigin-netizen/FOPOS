@@ -2,7 +2,7 @@
 
 **Sürüm:** 1.0  
 **Kapsam:** 10 ve 11. sınıf Felsefe  
-**Kanonik veri:** `app/data/felsefe_curriculum_2026.json` — dataset `2026.1`  
+**Kanonik veri:** `app/data/felsefe_curriculum_2026.json` — dataset `2026.2`  
 **Birincil kaynak:** T.C. Millî Eğitim Bakanlığı, *Ortaöğretim Felsefe Dersi Öğretim Programı (10 ve 11. Sınıflar), Türkiye Yüzyılı Maarif Modeli 2026*, özellikle ünite sayfaları ve 1.3 süre tabloları.  
 **Durum:** 15 ünite / 22 öğrenme çıktısı için tasarım matrisi tamamlandı. Pedagojik eşleştirmeler FOPOS tasarım önerisidir; resmî program metni değildir.
 
@@ -417,7 +417,7 @@ type OutcomePlan = {
     evidenceStandard: string;
   };
   sourceTrace: {
-    curriculumDataset: "2026.1";
+    curriculumDataset: "2026.2";
     sourceDocument: "Ogretim_programi.pdf";
     officialOrPedagogical: "official" | "fopos-pedagogical-mapping";
   };
