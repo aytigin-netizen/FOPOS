@@ -35,7 +35,7 @@ test("2026.2 aday paketi canonical paket sözleşmesini karşılar", () => {
 });
 
 test("2026.2 yüklenen özgün MEB PDF dosyasının SHA-256 özeti doğrulanmıştır", () => {
-  const reconciliation = candidateCatalog.independent_audit.source_hash_reconciliation;
+  const reconciliation = candidateCatalog.reconciliation_history[0].source_hash_reconciliation;
   assert.match(candidateCatalog.source.sha256, /^[a-f0-9]{64}$/u);
   assert.equal(
     candidateCatalog.source.sha256,
@@ -306,4 +306,21 @@ test("varsayılan Felsefe çalışma zamanı 2026.1 olarak kalır", () => {
   assert.equal(context.units.length, 15);
   assert.equal(context.units.flatMap((unit) => unit.outcomes).length, 22);
   assert.equal(runtimePackageActivated("philosophy", "2026.1"), true);
+});
+
+test("13 Aralık bağımsız denetim kaydı değiştirilmeksizin korunur; 15 Aralık uzlaştırması ayrı geçmişte tutulur", () => {
+  const audit = candidateCatalog.independent_audit;
+  assert.equal(audit.review_date, "2026-12-13");
+  assert.equal(audit.review_scope, "15 ünitenin içerik çerçevesi ve anahtar kavramları; kritik ünite bileşenlerinin görsel kontrolü; Excel-JSON sayım ve bağlantı kontrolleri");
+  assert.equal(audit.source_file_sha256, "fb2e941aba266f5b6ae6f479e1ad5d299cc6108ddf0ee78b39d055275eba2199");
+  assert.match(audit.source_hash_note, /eşleşmiyor/u);
+  assert.equal(Object.hasOwn(audit, "source_hash_reconciliation"), false);
+
+  const history = candidateCatalog.reconciliation_history;
+  assert.equal(history.length, 1);
+  assert.equal(history[0].recorded_at, "2026-12-15");
+  assert.equal(history[0].record_type, "source-and-catalog-reconciliation");
+  assert.equal(history[0].source_hash_reconciliation.uploaded_copy_matches_official_source_sha256, true);
+  assert.equal(history[0].source_hash_reconciliation.byte_identity_verified, true);
+  assert.equal(history[0].source_file_sha256_for_reconciled_upload, candidateCatalog.source.sha256);
 });
