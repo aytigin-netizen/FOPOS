@@ -59,7 +59,7 @@ test("2026.2 yüklenen özgün MEB PDF dosyasının SHA-256 özeti doğrulanmı�
   assert.equal(reconciliation.byte_identity_verified, true);
   assert.match(reconciliation.previous_pdfium_copy_sha256, /^[a-f0-9]{64}$/u);
   assert.notEqual(reconciliation.previous_pdfium_copy_sha256, candidateCatalog.source.sha256);
-  assert.match(philosophy2026_2Package.manifest.source.verificationNote, /kaynak dosyası kimliği doğrulanmıştır/u);
+  assert.match(philosophy2026_2Package.manifest.source.verificationNote, /kaynak dosyası kimliği doğrulanmıştır/iu);
   assert.doesNotMatch(philosophy2026_2Package.manifest.source.verificationNote, /UNVERIFIED/u);
 });
 
