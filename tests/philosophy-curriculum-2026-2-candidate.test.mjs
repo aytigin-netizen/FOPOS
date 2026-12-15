@@ -7,7 +7,7 @@ import { loadPackage, registeredRuntimePackageKeys } from "../src/core/curriculu
 import { runtimePackageActivated } from "../src/core/curriculum/runtime-activation.ts";
 import { adaptPhilosophy2026_2PackageToRuntimeUnits, getCurriculumContext } from "../app/data/curriculum-runtime.ts";
 import { phaseCatalogForDataset } from "../app/modules/lesson-studio/phase-catalog-runtime.ts";
-import { philosophyPhaseCatalog2026 } from "../app/modules/lesson-studio/phase-catalog-2026.ts";
+import { philosophyPhaseCatalog2026_2 } from "../app/modules/lesson-studio/phase-catalog-2026-2.ts";
 
 const outcomeCodes = philosophy2026_2Package.units.flatMap((unit) =>
   unit.outcomes.map((outcome) => outcome.code),
@@ -16,9 +16,9 @@ const outcomeCodes = philosophy2026_2Package.units.flatMap((unit) =>
 test("2026.2 aday paketi canonical paket sözleşmesini karşılar", () => {
   const validated = validateCurriculumPackage(structuredClone(philosophy2026_2Package));
   assert.equal(validated.manifest.datasetVersion, "2026.2");
-  assert.equal(validated.manifest.lifecycle, "CANDIDATE");
-  assert.equal(validated.manifest.verification.status, "UNVERIFIED");
-  assert.equal(validated.manifest.verification.verifiedAt, null);
+  assert.equal(validated.manifest.lifecycle, "ACTIVE");
+  assert.equal(validated.manifest.verification.status, "VERIFIED");
+  assert.ok(validated.manifest.verification.verifiedAt);
   assert.equal(validated.units.length, 15);
   assert.equal(outcomeCodes.length, 22);
   assert.equal(new Set(outcomeCodes).size, 22);
@@ -209,7 +209,7 @@ test("2026.2 runtime adaptörü kaynak verisini 15 çalışma ünitesine dönü�
 
 test("2026.2 için 22 çıktı mevcut felsefe aşama kataloğunda eşleşir ve 80 dakikayı tamamlar", () => {
   for (const code of outcomeCodes) {
-    const phases = philosophyPhaseCatalog2026[code];
+    const phases = philosophyPhaseCatalog2026_2[code];
     assert.ok(phases?.length, code);
     assert.equal(phases.reduce((total, phase) => total + phase.duration, 0), 80, code);
   }
@@ -286,22 +286,21 @@ test("11. sınıf ilk altı çıktı yaşam durumlarını alana özgü kanıta d
   assert.equal(new Set(evidence).size, 6, "Altı ünitenin öğrenme kanıtları birbirinden ayrışmalıdır.");
 });
 
-test("2026.2 paketi kayıtlıdır ancak doğrulama ve aktivasyon kapısı kapalıdır", () => {
+test("2026.2 paketi doğrulanmış, etkin ve varsayılan Felsefe çalışma zamanıdır", () => {
   assert.ok(registeredRuntimePackageKeys().includes("philosophy@2026.2"));
-  assert.equal(runtimePackageActivated("philosophy", "2026.2"), false);
-  assert.throws(
-    () => loadPackage({ disciplineCode: "philosophy", datasetVersion: "2026.2" }),
-    /aktivasyon kapısı kapalı/u,
-  );
-  assert.throws(() => phaseCatalogForDataset("philosophy", "2026.2"));
-  assert.throws(
-    () => getCurriculumContext("philosophy", undefined, "2026.2"),
-    /aktivasyon kapısı kapalı/u,
-  );
+  assert.equal(runtimePackageActivated("philosophy", "2026.2"), true);
+  const active = loadPackage({ disciplineCode: "philosophy", datasetVersion: "2026.2" });
+  assert.equal(active.manifest.lifecycle, "ACTIVE");
+  assert.equal(active.manifest.verification.status, "VERIFIED");
+  assert.equal(phaseCatalogForDataset("philosophy", "2026.2"), philosophyPhaseCatalog2026_2);
+  const context = getCurriculumContext("philosophy");
+  assert.equal(context.datasetVersion, "2026.2");
+  assert.equal(context.units.length, 15);
+  assert.equal(context.units.flatMap((unit) => unit.outcomes).length, 22);
 });
 
-test("varsayılan Felsefe çalışma zamanı 2026.1 olarak kalır", () => {
-  const context = getCurriculumContext("philosophy");
+test("2026.1 açıkça seçildiğinde tarihsel uyumluluk paketi korunur", () => {
+  const context = getCurriculumContext("philosophy", undefined, "2026.1");
   assert.equal(context.datasetVersion, "2026.1");
   assert.equal(context.units.length, 15);
   assert.equal(context.units.flatMap((unit) => unit.outcomes).length, 22);
