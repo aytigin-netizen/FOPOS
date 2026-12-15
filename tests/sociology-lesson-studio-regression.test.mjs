@@ -17,7 +17,7 @@ import {
   getSociologyWeeklyContent,
 } from "../app/modules/lesson-studio/sociology-weekly-content-2026.ts";
 import { sociologyPhaseCatalog2026 } from "../app/modules/lesson-studio/phase-catalog-sociology-2026.ts";
-import { philosophyPhaseCatalog2026_2_2 } from "../app/modules/lesson-studio/phase-catalog-2026-2.ts";
+import { philosophyPhaseCatalog2026_2 } from "../app/modules/lesson-studio/phase-catalog-2026-2.ts";
 import { resolveDomainCapability } from "../src/core/domain-adapter/registry.ts";
 import { sociology2026Package } from "../src/curriculum-packages/sociology-2026.ts";
 
