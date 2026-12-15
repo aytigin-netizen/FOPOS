@@ -72,7 +72,7 @@ test("yüksek öncelikli ünite bileşenleri PDF, bileşen envanteri ve bağlant
       unit.unit_number === item.unitNo
     );
     const gradeCodes = gradeUnit.competency_framework.cross_program_components[item.category]
-      .map((value) => value.match(/^(SDB\\d+\\.\\d+|D\\d+)/u)?.[1])
+      .map((value) => value.match(/^(SDB\d+\.\d+|D\d+)/u)?.[1])
       .filter(Boolean)
       .sort();
     assert.deepEqual(inventoryCodes, [...item.expected].sort(), `inventory ${item.grade}/${item.unitNo}`);
