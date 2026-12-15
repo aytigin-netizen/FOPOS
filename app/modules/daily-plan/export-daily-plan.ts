@@ -135,7 +135,7 @@ export async function buildDailyPlanArtifact(
         properties: {
           page: {
             size: { orientation: PageOrientation.LANDSCAPE },
-            margin: { top: 540, right: 540, bottom: 540, left: 540 },
+            margin: { top: 720, right: 720, bottom: 720, left: 720 },
           },
         },
         children: [
