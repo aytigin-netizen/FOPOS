@@ -6,16 +6,20 @@ Durum: Kaynak checksum uzlaştırıldı; 45 katalog bulgusu aday veri katmanlar�
 
 ## 1. Kaynak dosyası kimlik kontrolü
 
-İncelenen dosya: `Ogretim_programi.pdf`  
-Sayfa sayısı: 76  
-Yeniden hesaplanan SHA-256:
+Özgün MEB kaynak adresi: `https://tymm.meb.gov.tr/assets/pdf/felsefe-dersi_20260819_142831_736.pdf`  
+Özgün MEB PDF için önceki bağımsız denetim raporunda kaydedilen SHA-256:
+
+```text
+26ada7a42aea65c5e2b1155a0b49c4fbf9d2fa30a59df46bfeeeaaf4cbb8b55f
+```
+
+Bu oturumda sağlanan `Ogretim_programi.pdf` dosyası 76 sayfadır; PDF metadata alanında Creator `PDFium` görünür. Dosyanın yeniden hesaplanan yerel SHA-256 değeri:
 
 ```text
 fb2e941aba266f5b6ae6f479e1ad5d299cc6108ddf0ee78b39d055275eba2199
 ```
 
-Bu değer `independent_audit.source_file_sha256` ile birebir eşleşmektedir. Aday katalogdaki önceki `source.sha256` değeri `26ada7a42aea65c5e2b1155a0b49c4fbf9d2fa30a59df46bfeeeaaf4cbb8b55f` idi ve Minimax raporunda yer alan değerle aynıydı; yüklenen kaynak PDF'nin hesaplanan özeti değildi. Eski rapor özeti izlenebilirlik için `minimax_report_source_sha256` alanında korunmuş, kanonik `source.sha256` doğrulanmış dosya özetiyle hizalanmıştır.
-
+Yerel dosya özeti, bağımsız denetimdeki `source_file_sha256` ile eşleşir; ancak özgün MEB PDF için raporlanan 26ada... özetiyle eşleşmez. Bu fark rapor hash'inin yanlış olduğunu kanıtlamaz: sağlanan PDFium dosyası özgün belgenin yeniden kaydedilmiş bir kopyası olabilir. Özgün MEB dosyası bu oturumda doğrudan indirilemediği için bayt düzeyinde özdeşlik doğrulanmamıştır. Bu nedenle katalogdaki `source.sha256` özgün MEB dosyası için önceki raporda kayıtlı 26ada... değerini korur; yerel kopya hash'i ayrı denetim alanında tutulur. Kaynak bayt özdeşliği doğrulanana kadar 2026.2 `UNVERIFIED` ve aktivasyon dışı kalır.
 ## 2. Yüksek öncelikli bileşen bulguları
 
 Resmî PDF'nin ünite açılış tabloları ve aday katalogdaki üç veri katmanı karşılaştırıldı:
@@ -55,8 +59,8 @@ Aday katalog bulgularının son durumu: 16 `Doğrulandı`, 45 `Katalogda uzlaşt
 ## 5. Test beklentileri
 
 Bu aşama için sözleşme testleri:
-1. Kaynak PDF SHA-256 değeri ile bağımsız denetim dosya hash'inin eşitliği.
-2. Rapor hash'inin kaynak PDF hash'inden ayrı tutulması.
+1. Özgün MEB PDF için önceki raporda kayıtlı hash ile yüklenen PDFium kopyasının yeniden hesaplanan hash'inin ayrı tutulması.
+2. Yüklenen kopya hash'inin bağımsız denetimdeki yerel dosya hash'iyle eşitliği ve bayt özdeşliğinin doğrulanmadığının korunması.
 3. Üç yüksek öncelikli ünite bileşen grubunda üç veri katmanının eşitliği.
 4. X14, X15, X16, X18 ve X19 kayıtlarının PDF sayfaları, ünite aralıkları ve ayrıştırılmış katalog alanlarıyla uyumu.
 5. 61 bulgunun 16 doğrulanmış, 45 katalogda uzlaştırılmış ve 0 açık olarak sayılması.
