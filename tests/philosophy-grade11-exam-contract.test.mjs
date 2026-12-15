@@ -21,7 +21,7 @@ const DATASET = '2026.1';
 const productionEngine = resolveExamContentEngine('philosophy');
 const engine = { ...productionEngine, generate: (input) => productionEngine.awaitsContentApproval(input.outcomeCode, input.datasetVersion) ? generatePhilosophyExamReviewContent(input) : productionEngine.generate(input) };
 // Taslak bankalar içerik sözleşmesini inceleme üreticisinde sağlar; nihai üretim kapısı ayrıca sınanır.
-const context = getCurriculumContext('philosophy');
+const context = getCurriculumContext('philosophy', undefined, '2026.1');
 const grade11 = context.units.filter((u) => u.grade === 11);
 const outcomes = grade11.flatMap((u) => u.outcomes.map((o) => ({ unit: u, outcome: o, code: o.code, components: o.processComponents })));
 const capacityOf = (o) => o.components.length * (engine.variantPool / 2);
