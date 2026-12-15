@@ -144,7 +144,7 @@ test("sosyoloji canlı motoru 9 aşamalı 80 dakikalık ürün üretir", () => {
   assert.equal(result.phases.length, 9);
   assert.equal(result.phases.reduce((sum, phase) => sum + phase.duration, 0), 80);
   assert.equal(result.productVisibility.rubric.totalPoints, 100);
-  assert.equal(result.pedagogicalRecord.curriculum.datasetVersion, "2026.2");
+  assert.equal(result.pedagogicalRecord.curriculum.datasetVersion, "2026.1");
   assert.ok(result.outcome.processComponents.length >= 2);
   assert.ok(getSociologyWeeklyContent(outcome.code, 1));
   assert.equal(getSociologyWeeklyContent("SOS.99.9.9", 1), null);
@@ -170,7 +170,7 @@ test("felsefe 2026 pozitif yolu canlı üretim zincirini bütünlükle korur", (
   assert.equal(result.phases.length, 9);
   assert.equal(result.phases.reduce((sum, phase) => sum + phase.duration, 0), 80);
   assert.equal(result.productVisibility.rubric.totalPoints, 100);
-  assert.equal(result.pedagogicalRecord.curriculum.datasetVersion, "2026.1");
+  assert.equal(result.pedagogicalRecord.curriculum.datasetVersion, "2026.2");
 });
 
 test("kanonik pakette 21 çıktının tamamı resmî süreç bileşenlerini taşır", () => {
