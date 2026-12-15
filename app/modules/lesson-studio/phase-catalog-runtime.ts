@@ -17,13 +17,6 @@ export function phaseCatalogForDataset(
   if (subjectCode === "philosophy" && datasetVersion === "2026.2" && runtimePackageActivated("philosophy", "2026.2")) {
     return philosophyPhaseCatalog2026_2;
   }
-  if (
-    subjectCode === "philosophy" &&
-    datasetVersion === "2026.2" &&
-    runtimePackageActivated("philosophy", "2026.2")
-  ) {
-    return philosophyPhaseCatalog2026;
-  }
   if (subjectCode === "sociology" && datasetVersion === "2026.1") {
     return sociologyPhaseCatalog2026;
   }
