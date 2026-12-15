@@ -1,5 +1,6 @@
 import { earlyUnits, reviewUnits, pendingPhilosophyOutcomes, earlyUnitTasks, earlyUnitCriterion, grade10PoolContentApproval, type Focus } from './philosophy-early-units-2026.ts';
-import canonicalCurriculum2026_1 from '../../data/felsefe_curriculum_2026.json' with { type: 'json' };\nimport canonicalCurriculum2026_2 from '../../data/felsefe_curriculum_2026_2.json' with { type: 'json' };
+import canonicalCurriculum2026_1 from '../../data/felsefe_curriculum_2026.json' with { type: 'json' };
+import canonicalCurriculum2026_2 from '../../data/felsefe_curriculum_2026_2.json' with { type: 'json' };
 import { applyExamBepPresentation } from './exam-bep-presentation.ts';
 import { nextParallelOrdinal } from './exam-variant-math.ts';
 import { case1031 } from './philosophy-cases-10-3.ts';
@@ -131,7 +132,10 @@ export function philosophyCaseCapacity(outcomeCode: string): number | null {
 
 type Input = { unitCode: string; outcomeCode: string; ordinal: number; kind: string; level: string; points: number; datasetVersion: string; mode: string; profile: string };
 
-function findOutcome(unitCode: string, outcomeCode: string) {
+function findOutcome(unitCode: string, outcomeCode: string, datasetVersion = '2026.2') {
+  const canonicalCurriculum = datasetVersion === '2026.1'
+    ? canonicalCurriculum2026_1
+    : canonicalCurriculum2026_2;
   const units = [...canonicalCurriculum.grades['10'].units, ...canonicalCurriculum.grades['11'].units];
   return units.find((u) => u.unit_code === unitCode)?.learning_outcomes.find((o) => o.outcome_code === outcomeCode);
 }
@@ -199,8 +203,8 @@ function generateContent(input: Input, registry: Record<string, Focus[]>, poolAp
   };
 }
 
-export function validPhilosophyExamTrace(unitCode: string, outcomeCode: string, step?: string, description?: string) {
-  return findOutcome(unitCode, outcomeCode)?.process_components?.some((comp) => comp.step === step && comp.description === description) ?? false;
+export function validPhilosophyExamTrace(unitCode: string, outcomeCode: string, step?: string, description?: string, datasetVersion = '2026.2') {
+  return findOutcome(unitCode, outcomeCode, datasetVersion)?.process_components?.some((comp) => comp.step === step && comp.description === description) ?? false;
 }
 
 // B kitapçığı için A sorusunun karşılığı: aynı çıktı ve süreç bileşeni, A'da ve B'de daha önce kullanılmamış sonraki varyant.
