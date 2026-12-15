@@ -2,7 +2,7 @@
 
 Tarih: 2026-12-15  
 Dal: `fix/2026-2-source-audit-reconciliation`  
-Durum: Kaynak checksum uzlaştırıldı; yüksek öncelikli bileşen bulguları aday katalog katmanlarında uzlaştırıldı. 2026.2 doğrulaması tamamlanmış veya etkinleştirmeye hazır değildir.
+Durum: Kaynak checksum uzlaştırıldı; 45 katalog bulgusu aday veri katmanlarında PDF esas alınarak uzlaştırıldı, 16 kontrol doğrulanmış durumda. 2026.2 pedagojik doğrulaması tamamlanmış veya etkinleştirmeye hazır değildir.
 
 ## 1. Kaynak dosyası kimlik kontrolü
 
@@ -29,20 +29,20 @@ Resmî PDF'nin ünite açılış tabloları ve aday katalogdaki üç veri katman
 | 10 / 7 | Sosyal-duygusal öğrenme | 38 | SDB2.2 |
 | 11 / 2 | Sosyal-duygusal öğrenme | 54 | SDB1.1, SDB1.2, SDB2.2 |
 
-Her üç katmanda da kodlar birbiriyle ve sağlanan PDF ile uyumludur. Böylece X08 kapsamındaki iki ve X20 kapsamındaki üç yüksek öncelikli bulgu aday katalog bakımından `Katalogda uzlaştırıldı` olarak işaretlenmiştir.
+Her üç katmanda da kodlar birbiriyle ve sağlanan PDF ile uyumludur. X08 kapsamındaki iki ve X20 kapsamındaki üç yüksek öncelikli bulgu aday katalog bakımından `Katalogda uzlaştırıldı` olarak işaretlenmiştir.
 
 Önemli sınır: Denetim raporunda karşılaştırılan çalışma kitabının kendisi bu değişiklik kapsamında düzenlenmemiştir. Katalogdaki kanonik veri PDF esas alınarak doğrulanmıştır; çalışma kitabındaki tarihsel tablo tutarsızlıkları kaynak raporunda izlenebilir durumda tutulmuştur.
 
-## 3. Açık kalan doğrulama bulguları
+## 3. Katalogda uzlaştırılan diğer bulgular
 
-Aday katalogda yüksek öncelikli beş bulgu katalog katmanlarında uzlaştırıldı. Diğer 40 bulgu açık kalmaktadır:
-- X14: 2 öğrenme-öğretme yaşantısı metni karşılaştırması.
-- X15: 16 farklılaştırma metni karşılaştırması.
-- X16: 6 adet 11. sınıf ünite sayfa aralığı karşılaştırması.
-- X18: 1 adet 11. sınıf 6. ünite içerik çerçevesi karşılaştırması.
-- X19: 15 üniteye ait anahtar kavram karşılaştırması.
+X14, X15, X16, X18 ve X19 kapsamındaki 40 bulgunun katalog karşılıkları da PDF esas alınarak uzlaştırıldı:
+- X14: 2 ön değerlendirme metni; PDF satır yerleşiminden doğan "Süreci" ara yerleşimi temizlendi.
+- X15: 15 ünitenin destekleme ve zenginleştirme metinleri ayrı alanlarda tutuldu; 16 bulgu kapatıldı.
+- X16: 11. sınıfın altı ünite sayfa aralığı PDF'deki sınırlarla eşitlendi.
+- X18: 11. sınıf 6. ünite içerik çerçevesindeki dış parantez, PDF sayfa 70'teki köşeli parantezle düzeltildi.
+- X19: 15 ünitenin anahtar kavramları, öğrenme kanıtları ve ünite gövdesi metinlerinden ayrıştırıldı.
 
-Bu bulguların tamamı kaynak PDF'nin ilgili sayfa ve metinleriyle ayrı ayrı denetlenmeden kapatılmamalıdır.
+Aday katalog bulgularının son durumu: 16 `Doğrulandı`, 45 `Katalogda uzlaştırıldı`, 0 `Açık`. Bu durum katalogdaki kayıtların uzlaştırıldığını gösterir; çalışma kitabının kendisi bu PR kapsamında değiştirilmemiştir.
 
 ## 4. Aktivasyon güvenlik koşulları
 
@@ -58,6 +58,7 @@ Bu aşama için sözleşme testleri:
 1. Kaynak PDF SHA-256 değeri ile bağımsız denetim dosya hash'inin eşitliği.
 2. Rapor hash'inin kaynak PDF hash'inden ayrı tutulması.
 3. Üç yüksek öncelikli ünite bileşen grubunda üç veri katmanının eşitliği.
-4. Beş yüksek öncelikli bulgunun yalnızca katalog uzlaştırması olarak işaretlenmesi.
-5. 2026.2'nin etkin olmaması ve 2026.1 varsayılanının korunması.
+4. X14, X15, X16, X18 ve X19 kayıtlarının PDF sayfaları, ünite aralıkları ve ayrıştırılmış katalog alanlarıyla uyumu.
+5. 61 bulgunun 16 doğrulanmış, 45 katalogda uzlaştırılmış ve 0 açık olarak sayılması.
+6. 2026.2'nin etkin olmaması ve 2026.1 varsayılanının korunması.
 
