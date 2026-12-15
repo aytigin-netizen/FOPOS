@@ -98,6 +98,9 @@ test("günlük plan tabloları genişlik, hücre ve satır bölünmesi sözleşm
     const tables = tableXmlBlocks(documentXml);
 
     assert.ok(tables.length >= 4, `${subjectCode}: plan, biçimlendirici değerlendirme, ders akışı ve imza tabloları bulunmalı`);
+    for (const label of ["Ders içi uyarlama", "Zenginleştirme", "Destekleme", "Günlük hayatla bağlantı"]) {
+      assert.ok(documentXml.includes(label), `${subjectCode}: farklılaştırma bölümünde "${label}" alanı bulunmalı`);
+    }
 
     for (const [tableIndex, table] of tables.entries()) {
       assert.match(table, /<w:tblW\b/u, `${subjectCode}: tablo ${tableIndex + 1} genişliği tanımlı olmalı`);
@@ -168,4 +171,18 @@ test("başlık hiyerarşisi ve gerçek ders akışı tüm programlarda korunur",
     assert.match(documentXml, /80 Dakikalık Ders Akışı/u);
     assert.match(documentXml, /Süreç Bileşenlerine Dayalı Biçimlendirici Değerlendirme/u);
   }
+});
+
+test("FEL.11.3.1 günlük planı tamamlanmış biçimlendirici değerlendirme yönergesi üretir", async () => {
+  const context = getCurriculumContext("philosophy");
+  const unit = context.units.find((candidate) => candidate.code === "F11_U3");
+  assert.ok(unit, "F11_U3 ünitesi bulunmalı");
+  const outcome = getOutcomeForWeek(unit, 1);
+  const result = makeResult(unit, outcome.code, "balanced", 1, context.datasetVersion);
+  const feedbackPhase = result.phases.find((phase) => phase.label === "Biçimlendirici Değerlendirme");
+  assert.ok(feedbackPhase);
+  assert.match(feedbackPhase.facilitator, /Güçlü kanıt olarak hangi gerekçeyi gösteriyorsun\?/u);
+  assert.match(feedbackPhase.facilitator, /Hangi değerlendirme ölçütünü geliştirmen gerekiyor\?/u);
+  assert.match(feedbackPhase.facilitator, /Revize yanıtında neyi değiştirdin ve neden\?/u);
+  assert.doesNotMatch(feedbackPhase.facilitator, /…|\.\.\./u);
 });

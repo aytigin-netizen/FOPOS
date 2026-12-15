@@ -323,26 +323,38 @@ export async function buildDailyPlanArtifact(
             heading: HeadingLevel.HEADING_1,
           }),
           new Paragraph({
+            spacing: { after: 90 },
             children: [
-              new TextRun({ text: "Ders içi uyarlama: ", bold: true }),
-              new TextRun(
-                result.profile === QUIET_PROFILE
+              new TextRun({ text: "Ders içi uyarlama: ", bold: true, color: "0B2545", size: 17 }),
+              new TextRun({
+                text: result.profile === QUIET_PROFILE
                   ? "Düşün-eşleş-paylaş, yazılı katılım ve sıra ile söz alma kullanılır."
                   : result.profile === SUPPORT_PROFILE
                     ? "Kavram kartları, görsel şemalar, somut örnekler ve cümle başlatıcıları kullanılır."
                     : "Görsel, işitsel ve uygulamalı görevler dengeli biçimde kullanılır.",
-              ),
+                size: 17,
+              }),
             ],
           }),
           new Paragraph({
-            spacing: { line: 220, after: 60 },
+            spacing: { after: 90 },
             children: [
-              new TextRun({ text: "Zenginleştirme: ", bold: true, size: 17 }),
+              new TextRun({ text: "Zenginleştirme: ", bold: true, color: "0B2545", size: 17 }),
               new TextRun({ text: cleanCurriculumText(result.unit.differentiation.enrichment), size: 17 }),
-              new TextRun({ text: " • Destekleme: ", bold: true, size: 17 }),
+            ],
+          }),
+          new Paragraph({
+            spacing: { after: 90 },
+            children: [
+              new TextRun({ text: "Destekleme: ", bold: true, color: "0B2545", size: 17 }),
               new TextRun({ text: cleanCurriculumText(result.unit.differentiation.support), size: 17 }),
-              new TextRun({ text: " • Günlük hayatla bağlantı: ", bold: true, size: 17 }),
-              new TextRun({ text: result.unit.application, size: 17 }),
+            ],
+          }),
+          new Paragraph({
+            spacing: { after: 120 },
+            children: [
+              new TextRun({ text: "Günlük hayatla bağlantı: ", bold: true, color: "0B2545", size: 17 }),
+              new TextRun({ text: cleanCurriculumText(result.unit.application), size: 17 }),
             ],
           }),
           new Paragraph({

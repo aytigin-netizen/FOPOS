@@ -44,7 +44,8 @@ test("her pilot çıktı sekiz alanlı kalite sözleşmesini taşır", () => {
     assert.ok(contract.conceptSafety.length >= 3);
     assert.ok(contract.taskStandard.length > 50);
     assert.equal(contract.assessmentCriteria.length, 4);
-    assert.ok(contract.feedbackPattern.includes("revizyonda"));
+    assert.ok(contract.feedbackPattern.includes("Revize yanıtında"));
+    assert.doesNotMatch(contract.feedbackPattern, /…|\.\.\./u);
     assert.ok(contract.revisionExpectation.length > 50);
     assert.ok(contract.differentiation.support.length > 50);
     assert.ok(contract.differentiation.enrichment.length > 50);
@@ -162,4 +163,12 @@ test("onay kapsamı dışındaki çıktı yeni sözleşmeden etkilenmez", () => 
   assert.equal(getWeeklyOutcomeRole("FEL.10.1.1", 1), null);
   const phases = specializePhasesForWeek("FEL.10.1.1", 1, philosophyPhaseCatalog2026["FEL.10.1.1"]);
   assert.doesNotMatch(JSON.stringify(phases), /Birincil çıktı rolü|Kavram güvenliği|Değişmeyen standart:/u);
+});
+
+test("FEL.11.3.1 biçimlendirici değerlendirme yönergesi tamamlanmış ve uygulanabilirdir", () => {
+  const feedback = getPilotQualityContract("FEL.11.3.1").feedbackPattern;
+  assert.equal(
+    feedback,
+    "Güçlü kanıt olarak hangi gerekçeyi gösteriyorsun? Hangi değerlendirme ölçütünü geliştirmen gerekiyor? Revize yanıtında neyi değiştirdin ve neden?",
+  );
 });

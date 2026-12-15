@@ -69,13 +69,13 @@ function roles(
 const shared = {
   version: "2026.3-1A",
   sourceType: "pedagogical-enrichment",
-  feedbackPattern: "Güçlü kanıtın …; geliştireceğin ölçüt …; revizyonda görünür kılacağın değişiklik …",
+  feedbackPattern: "Güçlü kanıt olarak hangi gerekçeyi gösteriyorsun? Hangi değerlendirme ölçütünü geliştirmen gerekiyor? Revize yanıtında neyi değiştirdin ve neden?",
 } as const;
 
 const shared1B = {
   version: "2026.3-1B",
   sourceType: "pedagogical-enrichment",
-  feedbackPattern: "M1–M4 ölçütlerinden güçlü kanıtın …; geliştireceğin ölçüt …; revizyonda görünür kılacağın değişiklik …",
+  feedbackPattern: "M1–M4 ölçütlerinden hangisinde güçlü kanıt sundun? Hangi ölçütü geliştirmen gerekiyor? Revize yanıtında neyi değiştirdin ve neden?",
 } as const;
 
 const contracts: Record<PilotQualityOutcomeCode, PilotQualityContract> = {
