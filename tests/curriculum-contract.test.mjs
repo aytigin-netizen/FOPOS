@@ -38,7 +38,7 @@ test("çalışma zamanı müfredatı 2026.1 paketinden gelir, 0000.1 kopyasını
   assert.doesNotMatch(source,/felsefe_curriculum_unsupported\.json/);
   assert.doesNotMatch(source,/const enrichments/);
   assert.doesNotMatch(source,/curriculumMetadata/);
-  // Çalışma zamanı yalnızca 2026.1 kabul eder.
+  // 2026.1 kanonik veri arşivlenir; etkin varsayılan Felsefe paketi 2026.2 ayrı kayıttır.
   assert.match(runtimeSource,/philosophy2026RuntimeUnits/);
   assert.match(runtimeSource,/datasetVersion !== "2026\.1"/);
   assert.equal(activeDataset.dataset_version,"2026.1");
