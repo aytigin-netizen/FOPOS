@@ -69,7 +69,7 @@ function roles(
 const shared = {
   version: "2026.3-1A",
   sourceType: "pedagogical-enrichment",
-  feedbackPattern: "Güçlü kanıtın …; geliştireceğin ölçüt …; revizyonda görünür kılacağın değişiklik …",
+  feedbackPattern: "Güçlü kanıt olarak hangi gerekçeyi gösteriyorsun? Hangi değerlendirme ölçütünü geliştirmen gerekiyor? Revize yanıtında neyi değiştirdin ve neden?",
 } as const;
 
 const shared1B = {
