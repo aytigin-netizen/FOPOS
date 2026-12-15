@@ -4,7 +4,7 @@
   "preparedAt": "2026-12-15",
   "fromDatasetVersion": "2026.1",
   "toDatasetVersion": "2026.2",
-  "status": "runtime-enabled-deployment-pending",
+  "status": "active-live",
   "runtimeEnabled": true,
   "source": {
     "sourceId": "meb:philosophy:2026-2",
@@ -55,11 +55,31 @@
     "document and assessment regression fixtures support 2026.2",
     "historical 2026.1 dataset preserved",
     "explicit teacher request to activate 2026.2",
-    "2026.2 runtime activation gate enabled"
+    "2026.2 runtime activation gate enabled",
+    "main-branch CI #988 successful",
+    "Cloudflare Workers deployment #99 successful",
+    "deployed Worker version confirmed live",
+    "live asset and philosophy@2026.2=enabled marker verification successful"
   ],
-  "pendingDeploymentGates": [
-    "main-branch CI",
-    "Cloudflare deployment",
-    "live marker verification for philosophy@2026.2=enabled"
-  ]
+  "pendingDeploymentGates": [],
+  "activatedAt": "2026-12-15T11:53:09+03:00",
+  "deployment": {
+    "target": "https://foposophos.com",
+    "workerName": "fopos-ders-studyosu",
+    "workerVersion": "cff58f77-7ebd-4a39-b73d-9689e7970fb9",
+    "mainCommit": "35f4dc6dd9e85ae64acbbf9af094b066ad6eabda",
+    "mainCiRun": {
+      "number": 988,
+      "id": "49501703863",
+      "status": "success"
+    },
+    "cloudflareDeployRun": {
+      "number": 99,
+      "id": "49501703776",
+      "status": "success"
+    },
+    "workerVersionLiveConfirmed": true,
+    "liveMarker": "philosophy@2026.2=enabled",
+    "liveMarkerVerification": "success"
+  }
 }
