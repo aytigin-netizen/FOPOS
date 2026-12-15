@@ -335,18 +335,19 @@ export async function buildDailyPlanArtifact(
             ],
           }),
           new Paragraph({
+            spacing: { line: 220, after: 60 },
             children: [
-              new TextRun({ text: "Zenginleştirme: ", bold: true }),
-              new TextRun(cleanCurriculumText(result.unit.differentiation.enrichment)),
-              new TextRun({ text: " • Destekleme: ", bold: true }),
-              new TextRun(cleanCurriculumText(result.unit.differentiation.support)),
-              new TextRun({ text: " • Günlük hayatla bağlantı: ", bold: true }),
-              new TextRun(result.unit.application),
+              new TextRun({ text: "Zenginleştirme: ", bold: true, size: 17 }),
+              new TextRun({ text: cleanCurriculumText(result.unit.differentiation.enrichment), size: 17 }),
+              new TextRun({ text: " • Destekleme: ", bold: true, size: 17 }),
+              new TextRun({ text: cleanCurriculumText(result.unit.differentiation.support), size: 17 }),
+              new TextRun({ text: " • Günlük hayatla bağlantı: ", bold: true, size: 17 }),
+              new TextRun({ text: result.unit.application, size: 17 }),
             ],
           }),
           new Paragraph({
             alignment: AlignmentType.CENTER,
-            spacing: { before: 500 },
+            spacing: { before: 160 },
             children: [
               new TextRun({
                 text: "Yetkili onay tarihi / İmza: .... / .... / ........",
