@@ -55,12 +55,21 @@ PR #344 işi tamamlandı ve birleştirilmiş durumda; yeniden açılmayacak. Son
 ### Uygulanan düzeltmeler
 
 - 1A ve 1B kalite sözleşmelerindeki üç nokta yer tutucuları, öğrencinin güçlü kanıtını, geliştireceği ölçütü ve revizyonda yaptığı değişikliği sorgulayan tamamlanmış öğretmen sorularıyla değiştirildi.
-- Günlük plan DOCX çıktısındaki farklılaştırma ve günlük hayat bölümü; dört ayrı başlığı koruyan, iki sütunlu ve iki satırlı bir tablo düzenine alındı. Ders içi uyarlama, zenginleştirme, destekleme ve günlük hayat bağlantısı içerikleri aynen korunuyor; yalnız sunum hiyerarşisi ve okunabilirlik düzenleniyor.
+- İlk uygulamadaki iki sütunlu tablo, Felsefe programının uzun günlük hayat bağlantısı metnini dar hücreye sıkıştırarak CI #994 görsel render'ında belgeyi 6 sayfaya çıkardı; imza satırı altıncı sayfaya taştı. Bu yaklaşım reddedildi.
+- Düzeltme: dört başlık, tablo yerine tam sayfa genişliğinde ve 17 punto metin kullanan ayrı paragraflara dönüştürüldü. Böylece uzun metinler normal sayfa akışında satır kırar; dar hücre kaynaklı gereksiz dikey büyüme oluşmaz. İçerik kısaltılmadı veya çıkarılmadı.
 - Kalite sözleşmesi testi, yer tutucu karakterlerin bulunmamasını ve FEL.11.3.1 için tamamlanmış yönergeyi doğruluyor.
-- DOCX yerleşim testi, farklılaştırma tablosunun varlığını ve FEL.11.3.1 üretilen öğretmen yönergesinin tamamlanmış olmasını doğruluyor.
+- DOCX yerleşim testi, dört başlığın tam genişlikli bölümde korunmasını ve FEL.11.3.1 üretilen öğretmen yönergesinin tamamlanmış olmasını doğruluyor.
 
 ### Doğrulama ölçütleri
 
 A4 yatay sayfa yönü, 720 twip kenar boşlukları, 80 dakikalık dokuz aşama, resmî süreç bileşenleri, değerlendirme ve ders akışı tabloları korunmalıdır. Render doğrulaması dört branş için en fazla dört sayfa, sayfa dışına taşmayan metin ve her sayfaya PNG önizleme koşullarını sürdürmelidir. Sayfa sayısını azaltmak amacıyla yazı puntosu küçültülmemeli; yeni iki sütunlu son bölümün dört sayfa sınırını aşmadığı gerçek LibreOffice render ile kontrol edilmelidir.
 
 **Durum:** Kod ve regresyon testleri için ayrı PR açıldı; CI ve görsel render sonucu bekleniyor. PR birleştirilmeden ve render önizlemeleri incelenmeden iş tamamlandı sayılmayacaktır.
+
+
+### CI #994 kök neden analizi ve düzeltme
+
+- CI #994 (run 49636683250) aşamalarında ürün sözleşmeleri, typecheck, lint ve build başarılıydı; tam test paketinde 1.286 test geçti, 2 test başarısız olarak raporlandı. İki başarısızlık, görsel render testindeki Felsefe alt testinin başarısızlığı ve onu saran üst testin başarısızlık kaydıdır.
+- Kesin hata: `tests/daily-plan-docx-visual-render-2026.test.mjs` Felsefe planının en fazla dört sayfa olmasını beklerken altı sayfa ölçtü. CI artefaktı incelendi: 4. sayfada farklılaştırma tablosu başlıyor, 5. sayfada uzun sağ hücre devam ediyor, 6. sayfada yalnız imza satırı kalıyor.
+- Kök neden `app/modules/daily-plan/export-daily-plan.ts` içindeki 2 sütunlu farklılaştırma tablosudur; Felsefe uygulama metninin uzunluğu dar sütunda aşırı satır sarımına neden oldu. Sayfa sınırını gevşetmek yerine tablo kaldırıldı, içerik tam genişlikte dört başlıklı paragraflara alındı.
+- Yeniden doğrulama koşulu: dört programın tamamında gerçek LibreOffice PDF render en fazla dört sayfa olmalı; 80 dakikalık akış ve bütün farklılaştırma içerikleri korunmalı; imza bölümü son sayfada kalmalı. Yeni CI çalışması bu ölçütleri doğrulamadan PR birleştirilmeyecek.
