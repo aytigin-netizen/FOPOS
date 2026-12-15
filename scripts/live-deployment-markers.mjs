@@ -57,7 +57,9 @@ export const MARKERS = [
   // AÇIKTIR. Satırların canlıda "enabled" olması, ürün yüzeyinin açıldığının doğrudan
   // kanıtıdır. (2. adımda bu satırlar "disabled" idi; o durumun kanıtı artık geçersiz.)
   { pr: "#331", text: "psychology@2026.1=enabled", target: "js" },
-  { pr: "#331", text: "logic@2026.1=enabled", target: "js" },\n\n  // 15 Aralık: Felsefe 2026.2 varsayılan çalışma zamanı aktivasyonu.\n  { pr: "2026.2 activation", text: "philosophy@2026.2=enabled", target: "js" },
+  { pr: "#331", text: "logic@2026.1=enabled", target: "js" },
+
+  // 15 Aralık: Felsefe 2026.2 varsayılan çalışma zamanı aktivasyonu.\n  { pr: "2026.2 activation", text: "philosophy@2026.2=enabled", target: "js" },
 
   // --- 13 Aralık: Psikoloji/Mantık aktivasyonunun 3. adımı (üretim içeriği adaptörü) ---
   // Bu işaretler yeni metnin canlı pakette bulunduğunu gösterir. Ürün yüzeyinin açık
