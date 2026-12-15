@@ -7,7 +7,7 @@ import { isPlaceholderExamAnswer } from '../app/modules/exam-builder/exam-answer
 
 const LEVELS = ['understand', 'apply', 'analyze', 'evaluate', 'create'];
 const CODES = ['FEL.11.5.1', 'FEL.11.5.2'];
-const unit = getCurriculumContext('philosophy').units.find((u) => u.code === 'F11_U5');
+const unit = getCurriculumContext('philosophy', undefined, '2026.1').units.find((u) => u.code === 'F11_U5');
 const sum = (c) => [...c.matchAll(/: (\d+) puan\. Tam:/g)].reduce((n, m) => n + Number(m[1]), 0);
 
 test('FEL.11.5: bileşen sayısı müfredatla aynı; her bileşende 40 görev, her düzeyde sekiz görev', () => {
