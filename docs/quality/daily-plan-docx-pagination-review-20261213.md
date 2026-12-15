@@ -40,3 +40,27 @@ Otomatik kontrol sayfa yönünü, sayfa sayısını, metnin sayfa koordinatları
 ## Kapanış durumu
 
 PR #344 işi tamamlandı ve birleştirilmiş durumda; yeniden açılmayacak. Sonraki görsel denge çalışması ayrı bir kalite iyileştirmesi olarak ele alınacak. Bu takip notu, mevcut A4 yatay düzenin ve başarılı dağıtımın geri alınması gerektiği anlamına gelmez.
+
+## 15 Aralık örnek plan incelemesi ve uygulanan düzeltme
+
+İncelenen kullanıcı örnekleri:
+- 10. sınıf F10_U3, 1. hafta (Varlık Felsefesi): dört sayfa; değerlendirme tablosu sayfa 2–3 arasında tekrar eden başlıkla devam ediyor. Son sayfadaki farklılaştırma/günlük hayat metni üst bölgede toplanıyor ve alt bölümde belirgin boşluk kalıyor.
+- 11. sınıf F11_U3, 1. hafta (Akıl ve İnanç): dört sayfa; 80 dakikalık akış korunuyor. Biçimlendirici değerlendirme aşamasının öğretmen eyleminde tamamlanmamış üç nokta yer tutucuları bulunuyor: “Güçlü kanıtın …; geliştireceğin ölçüt …; revizyonda görünür kılacağın değişiklik …”. Bu ifade üretim kaynağından geliyor; DOCX dışa aktarımı metni olduğu gibi basıyor.
+
+### Kök neden ve sorumlu bileşenler
+
+1. **İçerik kök nedeni:** `app/modules/lesson-studio/pilot-quality-contract-2026.ts` içindeki `shared.feedbackPattern` ve `shared1B.feedbackPattern` değerleri, tamamlanmamış yer tutucu cümlelerdi. `weekly-content-2026.ts`, kalite sözleşmesindeki `feedbackPattern` değerini doğrudan biçimlendirici değerlendirme aşamasının öğretmen eylemine ekliyor. `phase-catalog-2026.ts` F11_U3/FEL.11.3.1 haftalık aşama iskeletini sağlıyor; eksik metnin kaynağı değil.
+2. **Belge yerleşimi sorumlusu:** `app/modules/daily-plan/export-daily-plan.ts`, “Farklılaştırma ve Günlük Hayatla Bağlantı” içeriğini tek, sıkışık paragrafta birleştiriyordu. İçerik kaybı veya taşma yok; görsel hiyerarşi ve son sayfa dengesi iyileştirme alanı.
+
+### Uygulanan düzeltmeler
+
+- 1A ve 1B kalite sözleşmelerindeki üç nokta yer tutucuları, öğrencinin güçlü kanıtını, geliştireceği ölçütü ve revizyonda yaptığı değişikliği sorgulayan tamamlanmış öğretmen sorularıyla değiştirildi.
+- Günlük plan DOCX çıktısındaki farklılaştırma ve günlük hayat bölümü; dört ayrı başlığı koruyan, iki sütunlu ve iki satırlı bir tablo düzenine alındı. Ders içi uyarlama, zenginleştirme, destekleme ve günlük hayat bağlantısı içerikleri aynen korunuyor; yalnız sunum hiyerarşisi ve okunabilirlik düzenleniyor.
+- Kalite sözleşmesi testi, yer tutucu karakterlerin bulunmamasını ve FEL.11.3.1 için tamamlanmış yönergeyi doğruluyor.
+- DOCX yerleşim testi, farklılaştırma tablosunun varlığını ve FEL.11.3.1 üretilen öğretmen yönergesinin tamamlanmış olmasını doğruluyor.
+
+### Doğrulama ölçütleri
+
+A4 yatay sayfa yönü, 720 twip kenar boşlukları, 80 dakikalık dokuz aşama, resmî süreç bileşenleri, değerlendirme ve ders akışı tabloları korunmalıdır. Render doğrulaması dört branş için en fazla dört sayfa, sayfa dışına taşmayan metin ve her sayfaya PNG önizleme koşullarını sürdürmelidir. Sayfa sayısını azaltmak amacıyla yazı puntosu küçültülmemeli; yeni iki sütunlu son bölümün dört sayfa sınırını aşmadığı gerçek LibreOffice render ile kontrol edilmelidir.
+
+**Durum:** Kod ve regresyon testleri için ayrı PR açıldı; CI ve görsel render sonucu bekleniyor. PR birleştirilmeden ve render önizlemeleri incelenmeden iş tamamlandı sayılmayacaktır.
