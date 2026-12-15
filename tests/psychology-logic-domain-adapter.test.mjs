@@ -45,14 +45,14 @@ test("aktivasyon tablosu tek kaynaktan: dört ders açık (4. adım)", () => {
     [...RUNTIME_PACKAGE_ACTIVATION_SUMMARY],
     [
       "philosophy@2026.1=enabled",
-      "philosophy@2026.2=disabled",
+      "philosophy@2026.2=enabled",
       "sociology@2026.1=enabled",
       "psychology@2026.1=enabled",
       "logic@2026.1=enabled",
     ],
   );
   assert.equal(runtimePackageActivated("philosophy"), true);
-  assert.equal(runtimePackageActivated("philosophy", "2026.2"), false);
+  assert.equal(runtimePackageActivated("philosophy", "2026.2"), true);
   assert.equal(runtimePackageActivated("sociology"), true);
   assert.equal(runtimePackageActivated("psychology"), true);
   assert.equal(runtimePackageActivated("logic"), true);
