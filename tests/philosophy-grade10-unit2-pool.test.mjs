@@ -7,7 +7,7 @@ import { earlyUnits, earlyUnitTasks, earlyUnitCriterion } from '../app/modules/e
 // FEL.10.2.1 havuzu: iki bileşende de düzey başına 8 görev (mevcut 2 + yeni 6). Mevcut 10 görev ve sırası değişmez.
 const engine = resolveExamContentEngine('philosophy');
 const LEVELS = ['understand', 'apply', 'analyze', 'evaluate', 'create'];
-const unit = getCurriculumContext('philosophy').units.find(u => u.code === 'F10_U2');
+const unit = getCurriculumContext('philosophy', undefined, '2026.1').units.find(u => u.code === 'F10_U2');
 const outcome = unit.outcomes.find(o => o.code === 'FEL.10.2.1');
 const banks = earlyUnits['FEL.10.2.1'].map(f => earlyUnitTasks(f));
 
