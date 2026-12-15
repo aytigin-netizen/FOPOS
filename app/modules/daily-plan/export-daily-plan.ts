@@ -120,7 +120,7 @@ export async function buildDailyPlanArtifact(
         `Alan Becerileri: ${formatCurriculumList(result.unit.competencyFramework.fieldSkills)}`,
         `Kavramsal Beceriler: ${formatCurriculumList(result.unit.competencyFramework.conceptualSkills)}`,
         `Eğilimler: ${formatCurriculumList(result.unit.competencyFramework.tendencies)}`,
-        `Sosyal-Duygusal Öğrenme: ${formatCurriculumList(result.unit.competencyFramework.socialEmotionalLearning)}`,
+        `Sosyal-Duygusal Öğrenme Becerileri: ${formatCurriculumList(result.unit.competencyFramework.socialEmotionalLearning)}`,
         `Değerler: ${formatCurriculumList(result.unit.competencyFramework.values)}`,
         `Okuryazarlık: ${formatCurriculumList(result.unit.competencyFramework.literacy)}`,
         `Disiplinler Arası İlişkiler: ${formatCurriculumList(result.unit.competencyFramework.interdisciplinaryRelations)}`,
