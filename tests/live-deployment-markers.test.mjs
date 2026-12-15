@@ -99,7 +99,7 @@ test("aktivasyon satırı gösteren canlı işaretleri aktivasyon tablosuyla ça
       `${marker.pr} işareti aktivasyon tablosuyla çelişiyor: ${JSON.stringify(marker.text)}`,
     );
   }
-  assert.ok(checked >= 2, `aktivasyon işareti sayısı ${checked} — çapraz denetim boş kalmış`);
+  assert.ok(checked >= 3, `aktivasyon işareti sayısı ${checked} — çapraz denetim boş kalmış`);
 });
 
 test("işaret metinleri boş değildir ve tekrarlanmaz", () => {
