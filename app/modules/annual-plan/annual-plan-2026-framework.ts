@@ -125,7 +125,7 @@ export function officialAnnualPlanWeekCount2026(unitCode: string) {
 }
 
 export function resolveAnnualPlanWeekFramework(subjectCode: string, datasetVersion: string) {
-  if (subjectCode === "philosophy" && datasetVersion === "2026.1") return getOfficialAnnualPlanWeek2026;
+  if (subjectCode === "philosophy" && ["2026.1", "2026.2"].includes(datasetVersion)) return getOfficialAnnualPlanWeek2026;
   if (subjectCode === "sociology" && datasetVersion === "2026.1") return getSociologyAnnualPlanWeek2026;
   if (["psychology", "logic"].includes(subjectCode) && datasetVersion === "2026.1") return (unitCode: string, week: number) => annualOnlyWeek(subjectCode,unitCode,week);
   throw new CurriculumFeatureUnavailableError("Yıllık plan çerçevesi", subjectCode, datasetVersion);

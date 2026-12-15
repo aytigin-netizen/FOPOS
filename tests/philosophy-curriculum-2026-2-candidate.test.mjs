@@ -1,24 +1,26 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import candidateCatalog from "../app/data/felsefe_curriculum_2026_2.json" with { type: "json" };
+import historicalCatalog from "../app/data/felsefe_curriculum_2026.json" with { type: "json" };
+import { validPhilosophyExamTrace } from "../app/modules/exam-builder/philosophy-exam-content-2026.ts";
 import { philosophy2026_2Package } from "../src/curriculum-packages/philosophy-2026-2.ts";
 import { validateCurriculumPackage } from "../src/core/curriculum/validation.ts";
 import { loadPackage, registeredRuntimePackageKeys } from "../src/core/curriculum/package-loader.ts";
 import { runtimePackageActivated } from "../src/core/curriculum/runtime-activation.ts";
 import { adaptPhilosophy2026_2PackageToRuntimeUnits, getCurriculumContext } from "../app/data/curriculum-runtime.ts";
 import { phaseCatalogForDataset } from "../app/modules/lesson-studio/phase-catalog-runtime.ts";
-import { philosophyPhaseCatalog2026 } from "../app/modules/lesson-studio/phase-catalog-2026.ts";
+import { philosophyPhaseCatalog2026_2 } from "../app/modules/lesson-studio/phase-catalog-2026-2.ts";
 
 const outcomeCodes = philosophy2026_2Package.units.flatMap((unit) =>
   unit.outcomes.map((outcome) => outcome.code),
 );
 
-test("2026.2 aday paketi canonical paket sözleşmesini karşılar", () => {
+test("2026.2 etkin paketi canonical paket sözleşmesini karşılar", () => {
   const validated = validateCurriculumPackage(structuredClone(philosophy2026_2Package));
   assert.equal(validated.manifest.datasetVersion, "2026.2");
-  assert.equal(validated.manifest.lifecycle, "CANDIDATE");
-  assert.equal(validated.manifest.verification.status, "UNVERIFIED");
-  assert.equal(validated.manifest.verification.verifiedAt, null);
+  assert.equal(validated.manifest.lifecycle, "ACTIVE");
+  assert.equal(validated.manifest.verification.status, "VERIFIED");
+  assert.ok(validated.manifest.verification.verifiedAt);
   assert.equal(validated.units.length, 15);
   assert.equal(outcomeCodes.length, 22);
   assert.equal(new Set(outcomeCodes).size, 22);
@@ -209,7 +211,7 @@ test("2026.2 runtime adaptörü kaynak verisini 15 çalışma ünitesine dönü�
 
 test("2026.2 için 22 çıktı mevcut felsefe aşama kataloğunda eşleşir ve 80 dakikayı tamamlar", () => {
   for (const code of outcomeCodes) {
-    const phases = philosophyPhaseCatalog2026[code];
+    const phases = philosophyPhaseCatalog2026_2[code];
     assert.ok(phases?.length, code);
     assert.equal(phases.reduce((total, phase) => total + phase.duration, 0), 80, code);
   }
@@ -226,7 +228,7 @@ test("altı felsefi yazma çıktısı tamamlanmış metin ve revizyon kanıtı �
     "FEL.11.6.2",
   ];
   for (const code of writingOutcomeCodes) {
-    const phases = philosophyPhaseCatalog2026[code];
+    const phases = philosophyPhaseCatalog2026_2[code];
     assert.equal(phases.reduce((total, phase) => total + phase.duration, 0), 80, code);
     const writing = phases.find((phase) => phase.label === "Felsefi Metin Yazma");
     const revision = phases.find((phase) => phase.label === "Akran Dönütü ve Yansıtma");
@@ -250,7 +252,7 @@ test("10. sınıf alan-özgü beş çıktı kendi program problem ve kanıtları
     "FEL.10.9.1": ["bilim olan ve olmayan", "Carnap, Popper ve Kuhn", "yöntem akış diyagramı"],
   };
   for (const [code, phrases] of Object.entries(expectations)) {
-    const phases = philosophyPhaseCatalog2026[code];
+    const phases = philosophyPhaseCatalog2026_2[code];
     assert.equal(phases.reduce((total, phase) => total + phase.duration, 0), 80, code);
     const joined = phases.map((phase) => [phase.facilitator, phase.learner, phase.evidence].join(" ")).join(" ").toLocaleLowerCase("tr-TR");
     for (const phrase of phrases) {
@@ -260,7 +262,7 @@ test("10. sınıf alan-özgü beş çıktı kendi program problem ve kanıtları
     assert.ok(phases.some((phase) => phase.label === "Metin İncelemesi ve Alan Uygulaması"), code);
   }
   const evidence = Object.keys(expectations).map((code) =>
-    philosophyPhaseCatalog2026[code].map((phase) => phase.evidence).join(" "),
+    philosophyPhaseCatalog2026_2[code].map((phase) => phase.evidence).join(" "),
   );
   assert.equal(new Set(evidence).size, 5, "Beş alanın öğrenme kanıtları birbirinden ayrışmalıdır.");
 });
@@ -275,33 +277,32 @@ test("11. sınıf ilk altı çıktı yaşam durumlarını alana özgü kanıta d
     "FEL.11.6.1": ["gündelik", "doğal hukuk", "adalet"],
   };
   for (const [code, phrases] of Object.entries(expectations)) {
-    const phases = philosophyPhaseCatalog2026[code];
+    const phases = philosophyPhaseCatalog2026_2[code];
     assert.equal(phases.reduce((total, phase) => total + phase.duration, 0), 80, code);
     assert.ok(phases.some((phase) => phase.label === "Alan-Özgü Felsefi Muhakeme"), code);
     assert.ok(phases.some((phase) => phase.label === "Metin İncelemesi ve Alan Uygulaması"), code);
     const joined = phases.map((phase) => [phase.facilitator, phase.learner, phase.evidence].join(" ")).join(" ").toLocaleLowerCase("tr-TR");
     for (const phrase of phrases) assert.ok(joined.includes(phrase.toLocaleLowerCase("tr-TR")), code + ": " + phrase);
   }
-  const evidence = Object.keys(expectations).map((code) => philosophyPhaseCatalog2026[code].map((phase) => phase.evidence).join(" "));
+  const evidence = Object.keys(expectations).map((code) => philosophyPhaseCatalog2026_2[code].map((phase) => phase.evidence).join(" "));
   assert.equal(new Set(evidence).size, 6, "Altı ünitenin öğrenme kanıtları birbirinden ayrışmalıdır.");
 });
 
-test("2026.2 paketi kayıtlıdır ancak doğrulama ve aktivasyon kapısı kapalıdır", () => {
+test("2026.2 paketi doğrulanmış, etkin ve varsayılan Felsefe çalışma zamanıdır", () => {
   assert.ok(registeredRuntimePackageKeys().includes("philosophy@2026.2"));
-  assert.equal(runtimePackageActivated("philosophy", "2026.2"), false);
-  assert.throws(
-    () => loadPackage({ disciplineCode: "philosophy", datasetVersion: "2026.2" }),
-    /aktivasyon kapısı kapalı/u,
-  );
-  assert.throws(() => phaseCatalogForDataset("philosophy", "2026.2"));
-  assert.throws(
-    () => getCurriculumContext("philosophy", undefined, "2026.2"),
-    /aktivasyon kapısı kapalı/u,
-  );
+  assert.equal(runtimePackageActivated("philosophy", "2026.2"), true);
+  const active = loadPackage({ disciplineCode: "philosophy", datasetVersion: "2026.2" });
+  assert.equal(active.manifest.lifecycle, "ACTIVE");
+  assert.equal(active.manifest.verification.status, "VERIFIED");
+  assert.equal(phaseCatalogForDataset("philosophy", "2026.2"), philosophyPhaseCatalog2026_2);
+  const context = getCurriculumContext("philosophy");
+  assert.equal(context.datasetVersion, "2026.2");
+  assert.equal(context.units.length, 15);
+  assert.equal(context.units.flatMap((unit) => unit.outcomes).length, 22);
 });
 
-test("varsayılan Felsefe çalışma zamanı 2026.1 olarak kalır", () => {
-  const context = getCurriculumContext("philosophy");
+test("2026.1 açıkça seçildiğinde tarihsel uyumluluk paketi korunur", () => {
+  const context = getCurriculumContext("philosophy", undefined, "2026.1");
   assert.equal(context.datasetVersion, "2026.1");
   assert.equal(context.units.length, 15);
   assert.equal(context.units.flatMap((unit) => unit.outcomes).length, 22);
@@ -323,4 +324,18 @@ test("13 Aralık bağımsız denetim kaydı değiştirilmeksizin korunur; 15 Ara
   assert.equal(history[0].source_hash_reconciliation.uploaded_copy_matches_official_source_sha256, true);
   assert.equal(history[0].source_hash_reconciliation.byte_identity_verified, true);
   assert.equal(history[0].source_file_sha256_for_reconciled_upload, candidateCatalog.source.sha256);
+});
+
+test("sınav süreç izi seçilen Felsefe sürümünün özgün bileşen açıklamasını doğrular", () => {
+  const select = (catalog) => catalog.grades["11"].units
+    .find((unit) => unit.unit_code === "F11_U1")
+    .learning_outcomes.find((outcome) => outcome.outcome_code === "FEL.11.1.2")
+    .process_components.find((component) => component.step === "a");
+  const historical = select(historicalCatalog);
+  const active = select(candidateCatalog);
+  assert.notEqual(historical.description, active.description);
+  assert.equal(validPhilosophyExamTrace("F11_U1", "FEL.11.1.2", "a", historical.description, "2026.1"), true);
+  assert.equal(validPhilosophyExamTrace("F11_U1", "FEL.11.1.2", "a", active.description, "2026.2"), true);
+  assert.equal(validPhilosophyExamTrace("F11_U1", "FEL.11.1.2", "a", historical.description, "2026.2"), false);
+  assert.equal(validPhilosophyExamTrace("F11_U1", "FEL.11.1.2", "a", active.description, "2026.1"), false);
 });

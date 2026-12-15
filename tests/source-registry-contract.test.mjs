@@ -61,6 +61,7 @@ test("source registry canonical kaynak kimliklerini açıkça kaydeder", () => {
       packageKey,
     })),
     [
+      { sourceId: "meb:philosophy:2026-2", disciplineCode: "philosophy", datasetVersion: "2026.2", packageKey: "philosophy@2026.2" },
       { sourceId: "meb:philosophy:2026", disciplineCode: "philosophy", datasetVersion: "2026.1", packageKey: "philosophy@2026.1" },
       { sourceId: "meb:sociology:2026", disciplineCode: "sociology", datasetVersion: "2026.1", packageKey: "sociology@2026.1" },
     ],

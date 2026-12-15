@@ -7,7 +7,7 @@ import {
 const loadCurriculumPackage = () =>
   resolveCurriculumPackage({
     disciplineCode: "philosophy",
-    datasetVersion: "2026.1",
+    datasetVersion: "2026.2",
   }).curriculumPackage;
 
 export const philosophyDomainAdapter: DomainAdapter = Object.freeze({

@@ -12,7 +12,7 @@ import { grade10Unit31Pool } from '../app/modules/exam-builder/philosophy-grade1
 const production = resolveExamContentEngine('philosophy');
 const engine = { ...production, generate: generatePhilosophyExamReviewContent, parallelOrdinal: philosophyReviewParallelOrdinal };
 const LEVELS = ['understand', 'apply', 'analyze', 'evaluate', 'create'];
-const unit = getCurriculumContext('philosophy').units.find(u => u.code === 'F10_U3');
+const unit = getCurriculumContext('philosophy', undefined, '2026.1').units.find(u => u.code === 'F10_U3');
 const outcome = unit.outcomes.find(o => o.code === 'FEL.10.3.1');
 const n = outcome.processComponents.length;
 const input = (ordinal, level) => ({ unitCode: 'F10_U3', outcomeCode: 'FEL.10.3.1', ordinal, level, points: 13, kind: 'open', datasetVersion: '2026.1', mode: 'standard', profile: 'reading' });

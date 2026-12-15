@@ -12,6 +12,7 @@ import {
 import { resolveCurriculumPackage } from "../src/core/curriculum/curriculum-resolver.ts";
 import { loadPackage, registeredRuntimePackageKeys } from "../src/core/curriculum/package-loader.ts";
 import { validateCurriculumPackage } from "../src/core/curriculum/validation.ts";
+import { getCurriculumContext } from "../app/data/curriculum-runtime.ts";
 
 const dataset=JSON.parse(await readFile(new URL("../app/data/felsefe_curriculum_2026.json",import.meta.url),"utf8"));
 const activeDataset=JSON.parse(await readFile(new URL("../app/data/felsefe_curriculum_2026.json",import.meta.url),"utf8"));
@@ -38,7 +39,7 @@ test("çalışma zamanı müfredatı 2026.1 paketinden gelir, 0000.1 kopyasını
   assert.doesNotMatch(source,/felsefe_curriculum_unsupported\.json/);
   assert.doesNotMatch(source,/const enrichments/);
   assert.doesNotMatch(source,/curriculumMetadata/);
-  // Çalışma zamanı yalnızca 2026.1 kabul eder.
+  // 2026.1 kanonik veri arşivlenir; etkin varsayılan Felsefe paketi 2026.2 ayrı kayıttır.
   assert.match(runtimeSource,/philosophy2026RuntimeUnits/);
   assert.match(runtimeSource,/datasetVersion !== "2026\.1"/);
   assert.equal(activeDataset.dataset_version,"2026.1");
@@ -357,4 +358,14 @@ test("2026 sosyoloji paketi resmî kapsamı ve kaynak izini korur", () => {
     sociology.units.flatMap((unit) => unit.outcomes).length,
     21,
   );
+});
+
+test("etkin Felsefe varsayılanı 2026.2 paketidir; 2026.1 açık sürüm olarak korunur", () => {
+  const active = getCurriculumContext("philosophy");
+  const historical = getCurriculumContext("philosophy", undefined, "2026.1");
+  assert.equal(active.datasetVersion, "2026.2");
+  assert.equal(active.units.length, 15);
+  assert.equal(active.units.flatMap((unit) => unit.outcomes).length, 22);
+  assert.equal(historical.datasetVersion, "2026.1");
+  assert.equal(historical.units.length, 15);
 });

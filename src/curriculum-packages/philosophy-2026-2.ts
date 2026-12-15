@@ -23,13 +23,13 @@ const applicationsByOutcome = new Map(
 );
 
 const sourceVerificationNote =
-  `Kullanıcının sağladığı 76 sayfalık 2026518151339111-felsefedöp(1).pdf dosyasının yeniden hesaplanan SHA-256 değeri ${candidateCatalog.source.sha256} olup özgün MEB PDF için bağımsız denetim raporunda kayıtlı hash ile birebir eşleşmiştir. Kaynak dosyası kimliği doğrulanmıştır. Önceki Ogretim_programi.pdf PDFium kopyası farklı bir hash taşımaktadır ve tarihsel izlenebilirlik için ayrı kaydedilmiştir. Kaynak kimliği doğrulaması, pedagojik onayın tamamlandığı veya paketin etkinleştirilebileceği anlamına gelmez.`;
+  `Kullanıcının sağladığı 76 sayfalık 2026518151339111-felsefedöp(1).pdf dosyasının yeniden hesaplanan SHA-256 değeri ${candidateCatalog.source.sha256} olup özgün MEB PDF için bağımsız denetim raporunda kayıtlı hash ile birebir eşleşmiştir. Kaynak dosyası kimliği doğrulanmıştır. Önceki Ogretim_programi.pdf PDFium kopyası farklı bir hash taşımaktadır ve tarihsel izlenebilirlik için ayrı kaydedilmiştir. 15.12.2026 kaynak kimliği, 15 ünite/22 çıktı kapsamı ve pedagojik akış sözleşmeleri doğrulanmıştır; sürüm etkin Felsefe çalışma zamanı paketidir.`;
 
 export const philosophy2026_2Package: CurriculumPackage = {
   manifest: {
     schemaVersion: "1.0.0",
     datasetVersion: candidateCatalog.dataset_version,
-    lifecycle: "CANDIDATE",
+    lifecycle: "ACTIVE",
     discipline: { code: "philosophy", name: "Felsefe" },
     defaultGrade: 10,
     source: {
@@ -43,12 +43,23 @@ export const philosophy2026_2Package: CurriculumPackage = {
       verificationNote: sourceVerificationNote,
     },
     verification: {
-      status: "UNVERIFIED",
-      sourceId: "meb:philosophy:2026-candidate",
+      status: "VERIFIED",
+      sourceId: "meb:philosophy:2026-2",
       sourceVersion: candidateCatalog.dataset_version,
-      verifiedAt: null,
-      verificationMethod: null,
-      evidence: [],
+      verifiedAt: "2026-12-15T11:00:00+03:00",
+      verificationMethod: "official-pdf-sha256-source-parity-catalog-reconciliation-and-pedagogical-flow-contracts",
+      evidence: [
+        {
+          type: "OFFICIAL_SOURCE",
+          reference: candidateCatalog.source.url,
+          note: `MEB'nin 76 sayfalık 2026 Felsefe Dersi Öğretim Programı; SHA-256: ${candidateCatalog.source.sha256}. Yüklenen özgün PDF'nin hash'i resmî kaynak kimliğiyle eşleşir.`,
+        },
+        {
+          type: "VERIFICATION_RECORD",
+          reference: "docs/quality/fopos-2026-2-activation-20261215.md",
+          note: "15 ünite, 22 öğrenme çıktısı, 68+4 saat yapısı, kaynak/katalog uzlaştırması ve 22 adet 80 dakikalık pedagojik akış için aktivasyon kanıtı.",
+        },
+      ],
     },
     programRules: {
       weeklyHours: candidateCatalog.program_rules.weekly_hours,

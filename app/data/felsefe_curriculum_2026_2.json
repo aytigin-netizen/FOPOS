@@ -2,8 +2,8 @@
   "schema_version": "1.0.0",
   "dataset_version": "2026.2",
   "catalog_version": "1.0.1",
-  "status": "candidate-not-activated",
-  "generated_at": "2026-12-13",
+  "status": "runtime-enabled-deployment-pending",
+  "generated_at": "2026-12-15",
   "title": "Türkiye Yüzyılı Maarif Modeli Ortaöğretim Felsefe Dersi Öğretim Programı 2026 — Tek Kaynak Kataloğu",
   "subject": {
     "code": "felsefe",
@@ -11537,7 +11537,7 @@
     "schema_observation": "Bu aday JSON, mevcut app/data/felsefe_curriculum_2026.json yapısına uyarlandı: grades.<grade>.units[] içinde unit_number, unit_code ve learning_outcomes[].outcome_code / description / process_components alanları bulunur. Ünite kodları mevcut FOPOS biçimine (F10_U1 … F11_U6) dönüştürüldü.",
     "runtime_compatibility": "Yapısal veri sözleşmesi eşleşse de mevcut FOPOS runtime yalnız 2026.1 sürümünü çağırıyor; curriculum-runtime.ts felsefe için 2026.1 dışındaki sürümleri reddediyor ve package-loader kayıt defteri 2026.1 anahtarıyla tanımlı. Bu nedenle 2026.2 adayı kod/aktivasyon/test güncellemesi olmadan canlıya alınamaz."
   },
-  "runtime_enabled": false,
+  "runtime_enabled": true,
   "reconciliation_history": [
     {
       "recorded_at": "2026-12-15",
@@ -11579,5 +11579,12 @@
       "updated_runtime_compatibility": "2026.2 adayı package-loader kayıt defterinde philosophy@2026.2 olarak bulunur ve ayrı runtime adaptörü vardır. Buna rağmen runtimePackageActivated('philosophy','2026.2') false kalır; loadPackage, phaseCatalogForDataset ve getCurriculumContext açıkça 2026.2 seçildiğinde reddeder. Varsayılan felsefe çalışma zamanı 2026.1'dir. Aday paket testleri bu izolasyonu korur.",
       "catalog_findings_note": "Kaynak çalışma kitabında raporlanan sapmaların katalogdaki karşılıkları resmî PDF esas alınarak uzlaştırılmıştır. Çalışma kitabının kendisi bu PR kapsamında değiştirilmemiştir."
     }
-  ]
+  ],
+  "activation": {
+    "activated_at": "2026-12-15",
+    "approved_by": "teacher-request",
+    "runtime_package": "philosophy@2026.2",
+    "previous_default": "2026.1",
+    "previous_version_preserved": true
+  }
 }

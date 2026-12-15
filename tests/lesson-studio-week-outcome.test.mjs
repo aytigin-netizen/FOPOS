@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 import { getCurriculumContext } from "../app/data/curriculum-runtime.ts";
-import { philosophyPhaseCatalog2026 } from "../app/modules/lesson-studio/phase-catalog-2026.ts";
+import { philosophyPhaseCatalog2026_2 } from "../app/modules/lesson-studio/phase-catalog-2026-2.ts";
 import { getOutcomeForWeek } from "../app/modules/lesson-studio/week-outcome.ts";
 import { getUnitWeekFocus, specializePhasesForWeek } from "../app/modules/lesson-studio/weekly-content-2026.ts";
 import { getLessonStudioWeekCountByProgramRule } from "../app/modules/lesson-studio/lesson-studio-week-count.ts";
@@ -58,7 +58,7 @@ test("Bilgi Felsefesi sekiz ders saatini dört özgün ve müfredat sıralı haf
 });
 
 test("Bilgi Felsefesi bütün haftalarda ayrı, kaynak güvenli ve 80 dakikalık içerik üretir", () => {
-  const basePhases = philosophyPhaseCatalog2026["FEL.10.4.1"];
+  const basePhases = philosophyPhaseCatalog2026_2["FEL.10.4.1"];
   const weeks = Array.from({ length: 4 }, (_, index) => specializePhasesForWeek("FEL.10.4.1", index + 1, basePhases));
   assert.equal(new Set(weeks.map((phases) => JSON.stringify(phases))).size, 4);
   assert.match(JSON.stringify(weeks[0]), /Platon'un mağara benzetmesi/u);
@@ -86,7 +86,7 @@ test("Felsefenin Doğası on ders saatini beş özgün ve müfredat sıralı haf
 });
 
 test("Felsefenin Doğası bütün haftalarda ayrı ve 80 dakikalık plan içeriği üretir", () => {
-  const basePhases = philosophyPhaseCatalog2026["FEL.10.1.1"];
+  const basePhases = philosophyPhaseCatalog2026_2["FEL.10.1.1"];
   const weeks = Array.from({ length: 5 }, (_, index) => specializePhasesForWeek("FEL.10.1.1", index + 1, basePhases));
   assert.equal(new Set(weeks.map((phases) => JSON.stringify(phases))).size, 5);
   assert.match(JSON.stringify(weeks[0]), /gerekçeli bir tanım önerir/u);
@@ -118,9 +118,9 @@ test("Felsefe, Mantık ve Argümantasyon altı ders saatini üç özgün ve 1+2 
 });
 
 test("Felsefe, Mantık ve Argümantasyon bütün haftalarda ayrı ve 80 dakikalık plan içeriği üretir", () => {
-  const first = specializePhasesForWeek("FEL.10.2.1", 1, philosophyPhaseCatalog2026["FEL.10.2.1"]);
-  const transition = specializePhasesForWeek("FEL.10.2.2", 2, philosophyPhaseCatalog2026["FEL.10.2.2"]);
-  const last = specializePhasesForWeek("FEL.10.2.2", 3, philosophyPhaseCatalog2026["FEL.10.2.2"]);
+  const first = specializePhasesForWeek("FEL.10.2.1", 1, philosophyPhaseCatalog2026_2["FEL.10.2.1"]);
+  const transition = specializePhasesForWeek("FEL.10.2.2", 2, philosophyPhaseCatalog2026_2["FEL.10.2.2"]);
+  const last = specializePhasesForWeek("FEL.10.2.2", 3, philosophyPhaseCatalog2026_2["FEL.10.2.2"]);
 
   assert.notDeepEqual(first, transition);
   assert.notDeepEqual(transition, last);
@@ -154,7 +154,7 @@ test("Varlık Felsefesi beş ayrı ve müfredat sıralı hafta odağı taşır",
 });
 
 test("Varlık Felsefesi ilk, ara ve son haftalarda ayrı ve güvenli plan içeriği üretir", () => {
-  const basePhases = philosophyPhaseCatalog2026["FEL.10.3.1"];
+  const basePhases = philosophyPhaseCatalog2026_2["FEL.10.3.1"];
   const first = specializePhasesForWeek("FEL.10.3.1", 1, basePhases);
   const middle = specializePhasesForWeek("FEL.10.3.1", 3, basePhases);
   const transition = specializePhasesForWeek("FEL.10.3.1", 4, basePhases);
@@ -198,7 +198,7 @@ test("Ahlak Felsefesi dört ayrı ve müfredat sıralı hafta odağı taşır", 
 });
 
 test("Ahlak Felsefesi bütün haftalarda ayrı, güvenli ve 80 dakikalık plan içeriği üretir", () => {
-  const basePhases = philosophyPhaseCatalog2026["FEL.10.5.1"];
+  const basePhases = philosophyPhaseCatalog2026_2["FEL.10.5.1"];
   const weeks = Array.from({ length: 4 }, (_, index) =>
     specializePhasesForWeek("FEL.10.5.1", index + 1, basePhases),
   );
@@ -239,7 +239,7 @@ test("Estetik ve Sanat Felsefesi üç ayrı ve müfredat sıralı hafta odağı 
 });
 
 test("Estetik ve Sanat Felsefesi bütün haftalarda ayrı, güvenli ve 80 dakikalık plan içeriği üretir", () => {
-  const basePhases = philosophyPhaseCatalog2026["FEL.10.6.1"];
+  const basePhases = philosophyPhaseCatalog2026_2["FEL.10.6.1"];
   const weeks = Array.from({ length: 3 }, (_, index) =>
     specializePhasesForWeek("FEL.10.6.1", index + 1, basePhases),
   );
@@ -286,7 +286,7 @@ test("Çevre Sorunları ve Felsefe bütün haftalarda ayrı, güvenli ve 80 daki
   const weeks = Array.from({ length: 6 }, (_, index) => {
     const week = index + 1;
     const outcomeCode = week <= 3 ? "FEL.11.1.1" : "FEL.11.1.2";
-    return specializePhasesForWeek(outcomeCode, week, philosophyPhaseCatalog2026[outcomeCode]);
+    return specializePhasesForWeek(outcomeCode, week, philosophyPhaseCatalog2026_2[outcomeCode]);
   });
 
   assert.equal(new Set(weeks.map((phases) => JSON.stringify(phases))).size, 6);
@@ -333,7 +333,7 @@ test("Teknoloji ve Hayat bütün haftalarda ayrı, güvenli ve 80 dakikalık iç
   const weeks = Array.from({ length: 6 }, (_, index) => {
     const week = index + 1;
     const outcomeCode = week <= 2 ? "FEL.11.2.1" : "FEL.11.2.2";
-    return specializePhasesForWeek(outcomeCode, week, philosophyPhaseCatalog2026[outcomeCode]);
+    return specializePhasesForWeek(outcomeCode, week, philosophyPhaseCatalog2026_2[outcomeCode]);
   });
 
   assert.equal(new Set(weeks.map((phases) => JSON.stringify(phases))).size, 6);
@@ -381,7 +381,7 @@ test("Akıl ve İnanç bütün haftalarda ayrı, çoğulcu, mahremiyet koruyan v
   const weeks = Array.from({ length: 5 }, (_, index) => {
     const week = index + 1;
     const outcomeCode = week <= 2 ? "FEL.11.3.1" : "FEL.11.3.2";
-    return specializePhasesForWeek(outcomeCode, week, philosophyPhaseCatalog2026[outcomeCode]);
+    return specializePhasesForWeek(outcomeCode, week, philosophyPhaseCatalog2026_2[outcomeCode]);
   });
 
   assert.equal(new Set(weeks.map((phases) => JSON.stringify(phases))).size, 5);
@@ -431,7 +431,7 @@ test("Edebiyat ve Felsefe bütün haftalarda ayrı, kaynak güvenli, mahremiyet 
   const weeks = Array.from({ length: 6 }, (_, index) => {
     const week = index + 1;
     const outcomeCode = week <= 2 ? "FEL.11.4.1" : "FEL.11.4.2";
-    return specializePhasesForWeek(outcomeCode, week, philosophyPhaseCatalog2026[outcomeCode]);
+    return specializePhasesForWeek(outcomeCode, week, philosophyPhaseCatalog2026_2[outcomeCode]);
   });
 
   assert.equal(new Set(weeks.map((phases) => JSON.stringify(phases))).size, 6);
@@ -483,7 +483,7 @@ test("Hayatın Anlamı bütün haftalarda ayrı, kaynak güvenli, psikolojik aç
   const weeks = Array.from({ length: 6 }, (_, index) => {
     const week = index + 1;
     const outcomeCode = week <= 2 ? "FEL.11.5.1" : "FEL.11.5.2";
-    return specializePhasesForWeek(outcomeCode, week, philosophyPhaseCatalog2026[outcomeCode]);
+    return specializePhasesForWeek(outcomeCode, week, philosophyPhaseCatalog2026_2[outcomeCode]);
   });
 
   assert.equal(new Set(weeks.map((phases) => JSON.stringify(phases))).size, 6);
@@ -535,7 +535,7 @@ test("Hukuk ve Felsefe bütün haftalarda ayrı, kaynak ve hukuk güvenli, mahre
   const weeks = Array.from({ length: 5 }, (_, index) => {
     const week = index + 1;
     const outcomeCode = week <= 2 ? "FEL.11.6.1" : "FEL.11.6.2";
-    return specializePhasesForWeek(outcomeCode, week, philosophyPhaseCatalog2026[outcomeCode]);
+    return specializePhasesForWeek(outcomeCode, week, philosophyPhaseCatalog2026_2[outcomeCode]);
   });
 
   assert.equal(new Set(weeks.map((phases) => JSON.stringify(phases))).size, 5);
@@ -581,7 +581,7 @@ test("Siyaset Felsefesi dört ayrı ve kanonik sıralı hafta odağı taşır", 
 });
 
 test("Siyaset Felsefesi bütün haftalarda ayrı, kaynak güvenli, siyasi tarafsız, mahremiyet koruyan ve 80 dakikalık içerik üretir", () => {
-  const basePhases = philosophyPhaseCatalog2026["FEL.10.7.1"];
+  const basePhases = philosophyPhaseCatalog2026_2["FEL.10.7.1"];
   const weeks = Array.from({ length: 4 }, (_, index) =>
     specializePhasesForWeek("FEL.10.7.1", index + 1, basePhases),
   );
@@ -626,7 +626,7 @@ test("Din Felsefesi üç ayrı ve kanonik sıralı hafta odağı taşır", () =>
 });
 
 test("Din Felsefesi bütün haftalarda ayrı, kaynak güvenli, çoğulcu, inanç mahremiyetini koruyan ve 80 dakikalık içerik üretir", () => {
-  const basePhases = philosophyPhaseCatalog2026["FEL.10.8.1"];
+  const basePhases = philosophyPhaseCatalog2026_2["FEL.10.8.1"];
   const weeks = Array.from({ length: 3 }, (_, index) =>
     specializePhasesForWeek("FEL.10.8.1", index + 1, basePhases),
   );
@@ -671,7 +671,7 @@ test("Bilim Felsefesi üç ayrı ve kanonik sıralı hafta odağı taşır", () 
 });
 
 test("Bilim Felsefesi bütün haftalarda ayrı, kaynak güvenli, epistemik tarafsız ve 80 dakikalık içerik üretir", () => {
-  const basePhases = philosophyPhaseCatalog2026["FEL.10.9.1"];
+  const basePhases = philosophyPhaseCatalog2026_2["FEL.10.9.1"];
   const weeks = Array.from({ length: 3 }, (_, index) =>
     specializePhasesForWeek("FEL.10.9.1", index + 1, basePhases),
   );

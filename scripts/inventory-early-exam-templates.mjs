@@ -63,7 +63,7 @@ for (const [code, focuses] of Object.entries(earlyUnits)) {
         level: task.level,
         points: 13,
         kind: 'text',
-        datasetVersion: '2026.1',
+        datasetVersion: curriculum.datasetVersion,
         mode: 'standard',
         profile: 'reading',
       });

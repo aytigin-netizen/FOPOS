@@ -24,7 +24,7 @@ test("açıkça seçilen felsefe paketi 2026.1 çalışma zamanını yükler", (
 });
 
 test("felsefe runtime bağlamı 15 ünite ve 22 zenginleştirilmiş çıktı taşır", () => {
-  const context = getCurriculumContext("philosophy");
+  const context = getCurriculumContext("philosophy", undefined, "2026.1");
   assert.equal(context.datasetVersion, "2026.1");
   assert.equal(context.sourceYear, 2026);
   assert.deepEqual(context.supportedGrades, [10, 11]);

@@ -19,7 +19,7 @@ import { philosophyPhaseCatalog2026 } from "../app/modules/lesson-studio/phase-c
 import { getOutcomeForWeek } from "../app/modules/lesson-studio/week-outcome.ts";
 import { specializePhasesForWeek } from "../app/modules/lesson-studio/weekly-content-2026.ts";
 
-const curriculum = getCurriculumContext("philosophy");
+const curriculum = getCurriculumContext("philosophy", undefined, "2026.1");
 const integratedScenarioCatalog = Object.freeze([
   {
     wave: "pilot",

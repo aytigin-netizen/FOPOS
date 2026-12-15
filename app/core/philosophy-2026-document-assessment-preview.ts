@@ -43,7 +43,7 @@ type Phase = Readonly<{
 export type DocumentRegressionFixture2026 = Readonly<{
   documentType: "daily-plan";
   subjectCode: "philosophy";
-  datasetVersion: "2026.1";
+  datasetVersion: "2026.1" | "2026.2";
   grade: 10 | 11;
   unitCode: string;
   unitName: string;
@@ -115,7 +115,7 @@ export function buildDocumentRegressionFixtures2026(
         return Object.freeze({
           documentType: "daily-plan" as const,
           subjectCode: "philosophy" as const,
-          datasetVersion: "2026.1" as const,
+          datasetVersion: dataset.dataset_version as "2026.1" | "2026.2",
           grade,
           unitCode: unit.unit_code,
           unitName: unit.unit_name,

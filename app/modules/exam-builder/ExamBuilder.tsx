@@ -82,6 +82,7 @@ type Question = {
   booklet: "A" | "B";
   unitCode: string;
   outcomeCode: string;
+  datasetVersion?: string;
   kind: Kind;
   level: Level;
   passage: string;
@@ -529,6 +530,7 @@ export default function ExamBuilder({
         booklet: "A" as const,
         unitCode: u.code,
         outcomeCode: o.code,
+        datasetVersion,
         kind: k,
         level: !engine && isText && o.plannedKind === "mixed" ? skill.level : plannedLevel,
         passage,
@@ -648,6 +650,7 @@ export default function ExamBuilder({
           booklet,
           unitCode: u.code,
           outcomeCode: o.code,
+          datasetVersion,
           kind: "text",
           level: skill.level,
           passage: passageVariant(u, i),
@@ -1082,7 +1085,7 @@ export default function ExamBuilder({
   );
   const outcomeTraceValid =
     shown.length > 0 &&
-    shown.every((question) => validOutcomeCodes.has(question.outcomeCode) && (!engine || engine.validTrace(question)));
+    shown.every((question) => validOutcomeCodes.has(question.outcomeCode) && (!engine || engine.validTrace({ ...question, datasetVersion: question.datasetVersion ?? datasetVersion })));
   const answersComplete = shown.every(
     (question) => question.answer.trim() && question.criterion.trim()
       && !isPlaceholderExamAnswer(question.answer),

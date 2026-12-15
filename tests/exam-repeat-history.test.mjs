@@ -11,7 +11,7 @@ import { planExamReservation } from '../app/core/exam-variant-reservation.ts';
 
 const storage = () => { const data = new Map(); return { getItem:k=>data.get(k) ?? null, setItem:(k,v)=>data.set(k,v), removeItem:k=>data.delete(k), key:i=>[...data.keys()][i] ?? null, get length(){return data.size;} }; };
 const engine = resolveExamContentEngine('philosophy');
-const unit = getCurriculumContext('philosophy').units.find(u => u.code === 'F11_U4');
+const unit = getCurriculumContext('philosophy', undefined, '2026.1').units.find(u => u.code === 'F11_U4');
 const rows = unit.outcomes.map(o=>({...o,unitCode:unit.code,questionCount:o.processComponents.length,questionKind:'text',cognitiveLevel:'mixed'}));
 const source = readFileSync(new URL('../app/modules/exam-builder/ExamBuilder.tsx', import.meta.url), 'utf8');
 const prefix = stripTypeScriptTypes(source.slice(0,source.indexOf('export default function')).replace(/import[\s\S]*?from\s+"[^"]+";/g,''));

@@ -1,3 +1,25 @@
+# 15.12.2026 — Felsefe 2026.2 aktivasyon devri
+
+## Tamamlanan kod değişiklikleri
+- 2026.2 paketi ACTIVE / VERIFIED; resmî kaynak kimliği meb:philosophy:2026-2.
+- 2026.2 çalışma zamanı varsayılan; 2026.1 tarihsel/uyumluluk sürümü olarak açık.
+- Felsefe alan adaptörü 2026.2 paketini yükler.
+- 22 öğrenme çıktısının her biri için 9 aşamalı/80 dakikalık sürümlenmiş pedagojik katalog yolu tanımlı.
+- Yıllık plan, standart/BEP sınav üretimi ve belge/sınav regresyon fikstürleri 2026.2 sürümünü destekler.
+- Kaynak manifestine 2026.2 PDF dosya adı, sayfa sayısı, SHA-256, resmî URL ve metin özeti kaydı eklendi.
+- 13 Aralık bağımsız denetimi ve 15 Aralık uzlaştırma geçmişi değişmeden korundu.
+
+## Korunan sınırlar
+- Sosyoloji, Psikoloji ve Mantık 2026.1'de kalır.
+- 2026.1 Felsefe paketi açık sürüm seçimiyle erişilebilir.
+- MEB'in FOPOS pedagojik akışlarına resmî onayı olduğu iddia edilmez; doğrulama, resmî kaynak paritesi ve FOPOS içi akış/test sözleşmeleridir.
+- Canlı dağıtım ve philosophy@2026.2=enabled canlı işareti doğrulanmadan canlı geçiş tamamlandı denmez.
+
+## Sonraki zorunlu işlem
+PR CI → ana dala birleştirme → Cloudflare dağıtımı → canlı sürüm/işaret kontrolü. 2026.2'nin varsayılanı ancak bu zincir başarıyla tamamlandığında canlıda etkin kabul edilir.
+
+---
+
 ## 13 Aralık 2026 — Devir: PR #344 tamamlandı, main CI ve canlı dağıtım yeşil (gönderen: ChatGPT)
 
 **Tamamlanan iş:** PR #344 — günlük plan DOCX sayfa yerleşimi düzeltmesi.

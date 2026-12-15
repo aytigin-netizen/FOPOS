@@ -9,7 +9,7 @@ import { isPlaceholderExamAnswer } from '../app/modules/exam-builder/exam-answer
 const LEVELS = ['understand', 'apply', 'analyze', 'evaluate', 'create'];
 const CODES = ['FEL.11.1.1', 'FEL.11.1.2'];
 const engine = resolveExamContentEngine('philosophy');
-const unit = getCurriculumContext('philosophy').units.find((u) => u.code === 'F11_U1');
+const unit = getCurriculumContext('philosophy', undefined, '2026.1').units.find((u) => u.code === 'F11_U1');
 const sum = (c) => [...c.matchAll(/: (\d+) puan\. Tam:/g)].reduce((n, m) => n + Number(m[1]), 0);
 
 test('FEL.11.1.2 b: kendi argümanını çözümleme ve değerlendirme görevleri önce argüman kurdurur', () => {

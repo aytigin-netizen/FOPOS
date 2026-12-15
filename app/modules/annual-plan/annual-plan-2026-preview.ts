@@ -57,8 +57,8 @@ export function buildAnnualPlanRegressionFixture2026(
   source: AnnualPlanDataset2026,
   grade: 10 | 11,
 ): readonly AnnualPlanRegressionRow2026[] {
-  if (source.dataset_version !== "2026.1") {
-    throw new Error("Yıllık plan doğrulaması yalnız 2026.1 veri sınırında çalışabilir.");
+  if (!["2026.1", "2026.2"].includes(source.dataset_version)) {
+    throw new Error("Yıllık plan doğrulaması yalnız desteklenen 2026 Felsefe veri setlerinde çalışabilir.");
   }
   const annualPlanWeek = resolveAnnualPlanWeekFramework("philosophy", source.dataset_version);
   const weeklyHours = source.program_rules.weekly_hours;

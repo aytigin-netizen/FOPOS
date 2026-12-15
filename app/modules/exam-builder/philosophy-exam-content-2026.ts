@@ -1,5 +1,6 @@
 import { earlyUnits, reviewUnits, pendingPhilosophyOutcomes, earlyUnitTasks, earlyUnitCriterion, grade10PoolContentApproval, type Focus } from './philosophy-early-units-2026.ts';
-import canonicalCurriculum from '../../data/felsefe_curriculum_2026.json' with { type: 'json' };
+import canonicalCurriculum2026_1 from '../../data/felsefe_curriculum_2026.json' with { type: 'json' };
+import canonicalCurriculum2026_2 from '../../data/felsefe_curriculum_2026_2.json' with { type: 'json' };
 import { applyExamBepPresentation } from './exam-bep-presentation.ts';
 import { nextParallelOrdinal } from './exam-variant-math.ts';
 import { case1031 } from './philosophy-cases-10-3.ts';
@@ -23,7 +24,7 @@ import type { Level, PhilosophyCase, Role } from './philosophy-exam-case.ts';
 // 4) Her rolün 10 görevi vardır: 5 bilişsel düzey × 2. Talep edilen düzeye uyan görevler önce gelir.
 // 5) Görev bankası ünite bilmez: tüm görev kökleri ve anahtarlar vaka alanlarından (philosophy-exam-case.ts) beslenir.
 //    Yeni ünite = yeni vaka dosyası; bu dosyada ünite-özgü cümle bulunmaz (bir test bunu kilitler).
-const DATASET_VERSION = '2026.1';
+const SUPPORTED_DATASET_VERSIONS = new Set(['2026.1', '2026.2']);
 export const PHILOSOPHY_VARIANT_POOL = 10;
 
 const cases: Record<string, PhilosophyCase> = {
@@ -131,13 +132,16 @@ export function philosophyCaseCapacity(outcomeCode: string): number | null {
 
 type Input = { unitCode: string; outcomeCode: string; ordinal: number; kind: string; level: string; points: number; datasetVersion: string; mode: string; profile: string };
 
-function findOutcome(unitCode: string, outcomeCode: string) {
+function findOutcome(unitCode: string, outcomeCode: string, datasetVersion = '2026.2') {
+  const canonicalCurriculum = datasetVersion === '2026.1'
+    ? canonicalCurriculum2026_1
+    : canonicalCurriculum2026_2;
   const units = [...canonicalCurriculum.grades['10'].units, ...canonicalCurriculum.grades['11'].units];
   return units.find((u) => u.unit_code === unitCode)?.learning_outcomes.find((o) => o.outcome_code === outcomeCode);
 }
 
 export function philosophyCoversOutcome(outcomeCode: string, datasetVersion: string) {
-  return datasetVersion === DATASET_VERSION && (Object.hasOwn(cases, outcomeCode) || Object.hasOwn(earlyUnits, outcomeCode));
+  return SUPPORTED_DATASET_VERSIONS.has(datasetVersion) && (Object.hasOwn(cases, outcomeCode) || Object.hasOwn(earlyUnits, outcomeCode));
 }
 
 export function generatePhilosophyExamContent(input: Input) {
@@ -152,9 +156,9 @@ export function generatePhilosophyExamReviewContent(input: Input) {
 }
 
 function generateContent(input: Input, registry: Record<string, Focus[]>, poolApproved: boolean) {
-  if (input.datasetVersion !== DATASET_VERSION) throw new Error('Felsefe sınavı için doğrulanmış 2026.1 gerekir.');
+  if (!SUPPORTED_DATASET_VERSIONS.has(input.datasetVersion)) throw new Error('Felsefe sınavı için doğrulanmış 2026.1 veya 2026.2 gerekir.');
   if (!['text', 'short', 'open', 'scenario'].includes(input.kind) || !['standard', 'bep'].includes(input.mode)) throw new Error('Geçersiz soru türü veya sınav modu.');
-  const outcome = findOutcome(input.unitCode, input.outcomeCode);
+  const outcome = findOutcome(input.unitCode, input.outcomeCode, input.datasetVersion);
   const components = outcome?.process_components;
   const c = cases[input.outcomeCode];
   if (!components?.length || (!c && !registry[input.outcomeCode]) || !Number.isInteger(input.ordinal) || input.ordinal < 0) throw new Error('Geçersiz Felsefe ünite/çıktı/bileşen eşleşmesi.');
@@ -199,8 +203,8 @@ function generateContent(input: Input, registry: Record<string, Focus[]>, poolAp
   };
 }
 
-export function validPhilosophyExamTrace(unitCode: string, outcomeCode: string, step?: string, description?: string) {
-  return findOutcome(unitCode, outcomeCode)?.process_components?.some((comp) => comp.step === step && comp.description === description) ?? false;
+export function validPhilosophyExamTrace(unitCode: string, outcomeCode: string, step?: string, description?: string, datasetVersion = '2026.1') {
+  return findOutcome(unitCode, outcomeCode, datasetVersion)?.process_components?.some((comp) => comp.step === step && comp.description === description) ?? false;
 }
 
 // B kitapçığı için A sorusunun karşılığı: aynı çıktı ve süreç bileşeni, A'da ve B'de daha önce kullanılmamış sonraki varyant.

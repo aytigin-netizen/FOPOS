@@ -83,8 +83,7 @@ function packageUnitsToRuntime(curriculumPackage: CurriculumPackage): Unit[] {
       contentFramework: [...(unit.contentFramework ?? [unit.name])],
       canonicalLearningEvidence: unit.canonicalLearningEvidence ?? null,
       pedagogicalEvidence:
-        unit.canonicalLearningEvidence
-        ?? "Öğrenme kanıtı türü, resmî program ve öğretmen kararı birlikte gözetilerek belirlenir.",
+        "FOPOS pedagojik önerileri, seçilen haftanın 80 dakikalık aşama akışındaki kanıt, araç ve geri bildirim adımlarıyla somutlaştırılır.",
       learningTeachingExperiences: unit.learningTeachingExperiences ?? {
         basicAssumptions:
           "Öğrencilerin hazırbulunuşluğu ders öncesinde öğretmen tarafından belirlenir.",
@@ -419,7 +418,7 @@ function resolveRuntimeUnits(curriculumPackage: CurriculumPackage): Unit[] {
 export function getCurriculumContext(
   subjectCode: string,
   schoolType?: SchoolType,
-  datasetVersion = "2026.1",
+  datasetVersion = subjectCode.trim().toLocaleLowerCase("en-US") === "philosophy" ? "2026.2" : "2026.1",
 ): CurriculumContext {
   const { curriculumPackage } = resolveCurriculumPackage({
     disciplineCode: subjectCode,

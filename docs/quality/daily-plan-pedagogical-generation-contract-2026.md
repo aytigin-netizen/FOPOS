@@ -26,7 +26,7 @@ Felsefe müfredatı sözleşme testlerinde 10. sınıf için 9 ünite, 11. sın�
 - Bu yapı günlük ders planı ile performans görevi değerlendirme dokümanının sorumluluklarını karıştırmaktadır.
 
 ### Müfredat kaynağı
-- `app/data/felsefe_curriculum_2026.json` kanonik 2026.1 veri kaynağıdır.
+- `app/data/felsefe_curriculum_2026.json` kanonik 2026.2 veri kaynağıdır.
 - Kanonik veri; öğrenme çıktıları, süreç bileşenleri, içerik çerçevesi, anahtar kavramlar, beceri/değer/eğilim bileşenleri ve öğrenme-öğretme yaşantısı alanlarını taşır.
 - `tests/curriculum-contract.test.mjs` kapsam ve paket bütünlüğünü doğrular.
 

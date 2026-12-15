@@ -42,6 +42,7 @@ export type ExamContentOutput = {
 export type ExamTraceInput = {
   unitCode: string;
   outcomeCode: string;
+  datasetVersion?: string;
   componentStep?: string;
   componentDescription?: string;
 };
@@ -94,14 +95,14 @@ function philosophyVariantPoolFor(codes: readonly string[]): number {
 }
 
 const philosophyExamEngine: ExamContentEngine = Object.freeze({
-  awaitsContentApproval: (code: string, datasetVersion: string) => datasetVersion === '2026.1' && (pendingPhilosophyOutcomes as readonly string[]).includes(code),
+  awaitsContentApproval: (code: string, datasetVersion: string) => ['2026.1', '2026.2'].includes(datasetVersion) && (pendingPhilosophyOutcomes as readonly string[]).includes(code),
   supportsLevelDistribution: true,
   variantPoolFor: philosophyVariantPoolFor,
   variantPool: Math.min(PHILOSOPHY_VARIANT_POOL, 2), // Aynı düzeyde iki görev: A ve paralel B için birer görev.
   generate: generatePhilosophyExamContent,
   parallelOrdinal: philosophyParallelOrdinal,
   validTrace: (question: ExamTraceInput) =>
-    validPhilosophyExamTrace(question.unitCode, question.outcomeCode, question.componentStep, question.componentDescription),
+    validPhilosophyExamTrace(question.unitCode, question.outcomeCode, question.componentStep, question.componentDescription, question.datasetVersion),
   covers: philosophyCoversOutcome,
 });
 

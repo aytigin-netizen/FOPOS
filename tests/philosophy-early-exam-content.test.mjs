@@ -7,7 +7,7 @@ import { resolveExamContentEngine, activeExamContentEngine } from '../app/module
 import { buildExamPackageArtifact } from '../app/modules/exam-builder/export-exam-package.ts';
 import { earlyUnits, earlyUnitTasks, earlyUnitCriterion } from '../app/modules/exam-builder/philosophy-early-units-2026.ts';
 const engine = resolveExamContentEngine('philosophy');
-const context = getCurriculumContext('philosophy');
+const context = getCurriculumContext('philosophy', undefined, '2026.1');
 const units = context.units.filter(u => u.grade === 10 && ['F10_U1','F10_U2'].includes(u.code));
 const input = (u,o,ordinal,level='analyze',points=13) => ({unitCode:u.code,outcomeCode:o.code,ordinal,level,points,kind:'text',datasetVersion:'2026.1',mode:'standard',profile:'reading'});
 for (const u of units) for (const o of u.outcomes) test(`${o.code}: bütün bileşenler, düzeyler ve anahtarlar`, () => {

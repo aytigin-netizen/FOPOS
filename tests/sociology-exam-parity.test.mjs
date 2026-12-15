@@ -21,7 +21,7 @@ function engineFor(subjectCode, outcomeCodes = null) {
 let domain = {};
 try { domain = await import('../app/modules/exam-builder/sociology-exam-content-2026.ts'); } catch (error) { if (error.code !== 'ERR_MODULE_NOT_FOUND') throw error; }
 function produce(subjectCode, outcomes, mode = 'standard', bep = 'reading', setBooklet = () => {}, variantRound = 0) {
- const context = getCurriculumContext(subjectCode);
+ const context = getCurriculumContext(subjectCode, undefined, '2026.1');
  let result;
  const scope = outcomes;
  const blueprintRows = outcomes.map(o => ({...o, questionCount: o.questionCount ?? 1, questionKind: o.questionKind ?? 'text', cognitiveLevel: o.cognitiveLevel ?? 'analyze'}));
@@ -101,7 +101,7 @@ test('tek çıktıda sekiz soru yinelenmez; türler ve düzeyler içerikte uygul
  }
 });
 test('Felsefe gerçek üretici tüm ünitelerde mevcut metin ve cevapları korur',()=>{
- const philosophy=getCurriculumContext('philosophy');
+ const philosophy=getCurriculumContext('philosophy', undefined, '2026.1');
  for(const unit of philosophy.units) for(const kind of ['text','short','open','scenario']) {
   if (!activeExamContentEngine('philosophy', philosophy.datasetVersion, [unit.outcomes[0].code])) {
    assert.throws(() => produce('philosophy',[{...unit.outcomes[0],unitCode:unit.code,questionKind:kind}]), /tamamlanmamış/); continue;
@@ -129,7 +129,7 @@ test('gerçek ekleme, tür/düzey düzenleme, puan dengeleme ve B kitapçığı 
  for(const [i,q] of b.entries()){const src=a[i];for(const field of ['unitCode','outcomeCode','componentStep','componentDescription','kind','level','points'])assert.equal(q[field],src[field],field);assert.notEqual(q.contentOrdinal,src.contentOrdinal);assert.notEqual(q.text,src.text);}
 });
 test('Felsefe öğrenci ve öğretmen DOCX gerçek üretici içeriğini korur',async()=>{
- const context=getCurriculumContext('philosophy');const unit=context.units[0];
+ const context=getCurriculumContext('philosophy', undefined, '2026.1');const unit=context.units[0];
  const questions=produce('philosophy',[{...unit.outcomes[0],unitCode:unit.code}]);
  for(const audience of ['student','teacher']) {
   const artifact=await buildExamPackageArtifact({school:'Test',academicYear:'2026-2027',grade:10,subjectName:'Felsefe',examName:'1. Dönem 1. Sınav',booklet:'A',durationMinutes:40,mode:'standard',questions:mapQuestions(questions)},audience);
@@ -141,7 +141,7 @@ test('Felsefe öğrenci ve öğretmen DOCX gerçek üretici içeriğini korur',a
 function editingSession(outcome, count, mode = 'standard', profile = 'reading', subjectCode = 'sociology', variantRound = 0) {
  const functions=stripTypeScriptTypes(source.slice(source.indexOf('  function update('),source.indexOf('  async function persistExamRecord(')));
  let questions=produce(subjectCode,[{...outcome,questionCount:count}],mode,profile,()=>{},variantRound),booklet='A',operationMessage='';
- const controls=()=>new Function('earlyUnitCriterion','scope','gradeUnits','shown','questions','booklet','setQuestions','setBooklet','invalidateApproval','createId','subjectCode','datasetVersion','mode','bep','engine','setOperationMessage','operationErrorMessage',`${prefix}\n${functions};return {add,update,remove,move,balance,makeB};`)(earlyUnitCriterion,[outcome],getCurriculumContext(subjectCode).units,questions.filter(q=>q.booklet===booklet),questions,booklet,value=>{questions=typeof value==='function'?value(questions):value;},value=>{booklet=value;},()=>{},()=>crypto.randomUUID(),subjectCode,getCurriculumContext(subjectCode).datasetVersion,mode,profile,engineFor(subjectCode,[outcome.code]),message=>{operationMessage=message;},(error,fallback)=>String(error?.message??fallback));
+ const controls=()=>new Function('earlyUnitCriterion','scope','gradeUnits','shown','questions','booklet','setQuestions','setBooklet','invalidateApproval','createId','subjectCode','datasetVersion','mode','bep','engine','setOperationMessage','operationErrorMessage',`${prefix}\n${functions};return {add,update,remove,move,balance,makeB};`)(earlyUnitCriterion,[outcome],getCurriculumContext(subjectCode, undefined, '2026.1').units,questions.filter(q=>q.booklet===booklet),questions,booklet,value=>{questions=typeof value==='function'?value(questions):value;},value=>{booklet=value;},()=>{},()=>crypto.randomUUID(),subjectCode,getCurriculumContext(subjectCode, undefined, '2026.1').datasetVersion,mode,profile,engineFor(subjectCode,[outcome.code]),message=>{operationMessage=message;},(error,fallback)=>String(error?.message??fallback));
  return {controls, selectBooklet(value){booklet=value;}, get questions(){return questions;}, set questions(value){questions=value;}, get operationMessage(){return operationMessage;}};
 }
 const twoComponentOutcome=all.find(o=>o.processComponents.length===2);
@@ -366,7 +366,7 @@ test('P2: B kitapçığında tür değişimi eşdeğerliği ve yapısal onayı e
  }
 });
 test('Felsefe: aynı türde ters sıralı A/B eşdeğerdir; farklı türde eşdeğer değildir', () => {
- const context = getCurriculumContext('philosophy');
+ const context = getCurriculumContext('philosophy', undefined, '2026.1');
  const outcome = {...context.units[0].outcomes[0], unitCode:context.units[0].code, questionCount:3, questionKind:'open'};
  const a = produce('philosophy', [outcome]);
  const b = [...a].reverse().map(q=>({...q,id:crypto.randomUUID(),sourceQuestionId:q.id,booklet:'B'}));
@@ -390,7 +390,7 @@ test('P2: B puan dengeleme ters sırada A/B soru–puan eşleşmesini korur', ()
  }
 });
 test('Felsefe: B dengeleme karşılık gelen A puanlarını korur ve DOCX aynı puanları taşır',async()=>{
- const context=getCurriculumContext('philosophy');
+ const context=getCurriculumContext('philosophy', undefined, '2026.1');
  const outcome={...context.units[0].outcomes[0],unitCode:context.units[0].code,questionKind:'open'};
  const session=editingSession(outcome,3,'standard','reading','philosophy');
  session.controls().makeB();
@@ -629,7 +629,7 @@ test('P4: üretici kaydı sözleşmeyi sağlar; kapsanmayan seçim nihai üretim
  // Psikoloji ve Mantık motorları 4. adımda açıldı: kayıt var ve içerik onaylı.
  for (const code of ['psychology', 'logic']) assert.ok(resolveExamContentEngine(code), code);
  // Felsefe üreticisi kayıtlı ama yalnız içeriği doğrulanmış çıktıları kapsar.
- const philosophy = getCurriculumContext('philosophy');
+ const philosophy = getCurriculumContext('philosophy', undefined, '2026.1');
  const codes = philosophy.units.flatMap(u => u.outcomes.map(o => o.code));
  const covered = codes.filter(c => resolveExamContentEngine('philosophy').covers(c, philosophy.datasetVersion));
  assert.deepEqual(covered, ['FEL.10.1.1', 'FEL.10.2.1', 'FEL.10.2.2', 'FEL.10.3.1', 'FEL.10.4.1', 'FEL.10.5.1', 'FEL.10.6.1', 'FEL.10.7.1', 'FEL.10.8.1', 'FEL.10.9.1', 'FEL.11.1.1', 'FEL.11.1.2', 'FEL.11.2.1', 'FEL.11.2.2', 'FEL.11.3.1', 'FEL.11.3.2', 'FEL.11.4.1', 'FEL.11.4.2', 'FEL.11.5.1', 'FEL.11.5.2', 'FEL.11.6.1', 'FEL.11.6.2'], 'Kapsanan Felsefe çıktıları yalnız içeriği yazılmış olanlar olmalı');
@@ -646,7 +646,7 @@ test('P4: üretici kaydı sözleşmeyi sağlar; kapsanmayan seçim nihai üretim
 });
 
 // ---- Felsefe üreticisi (FEL.10.3.1) ----
-const philosophyAll = getCurriculumContext('philosophy').units.flatMap(u => u.outcomes.map(o => ({ ...o, unitCode: u.code })));
+const philosophyAll = getCurriculumContext('philosophy', undefined, '2026.1').units.flatMap(u => u.outcomes.map(o => ({ ...o, unitCode: u.code })));
 const fel1031 = philosophyAll.find(o => o.code === 'FEL.10.3.1');
 const philosophyInput = (ordinal, extra = {}) => ({ unitCode: fel1031.unitCode, outcomeCode: 'FEL.10.3.1', ordinal, kind: 'open', level: 'analyze', points: 10, datasetVersion: '2026.1', mode: 'standard', profile: 'reading', ...extra });
 const philosophyEngine = resolveExamContentEngine('philosophy');
@@ -1108,7 +1108,7 @@ test('P5: ortak metin planlayıcı ardışık aynı metni tek gruba toplar; fark
 
 test('P5: şablon metni okuma yönergesi taşımaz; aynı ünitenin metni her soruda birebir aynıdır', () => {
  const helpers = new Function(`${prefix};return {passageVariant};`)();
- const philosophy = getCurriculumContext('philosophy');
+ const philosophy = getCurriculumContext('philosophy', undefined, '2026.1');
  const unit = philosophy.units.find(u => u.code === 'F10_U3');
  const first = helpers.passageVariant(unit, 0);
  for (let i = 1; i < 8; i++) assert.equal(helpers.passageVariant(unit, i), first, `metin ${i}`);
@@ -1116,7 +1116,7 @@ test('P5: şablon metni okuma yönergesi taşımaz; aynı ünitenin metni her so
 });
 
 for (const audience of ['student', 'teacher']) test(`P5: Felsefe 10. sınıf sınavı (${audience}) — aynı metin bir kez basılır, 3 soru numarası ve grup etiketi vardır`, async () => {
- const philosophy = getCurriculumContext('philosophy');
+ const philosophy = getCurriculumContext('philosophy', undefined, '2026.1');
  const unit = philosophy.units.find(u => u.code === 'F10_U3');
  const outcome = { ...unit.outcomes[0], unitCode: unit.code, questionKind: 'text' };
  const questions = produce('philosophy', [{ ...outcome, questionCount: 3 }]);
@@ -1134,12 +1134,12 @@ for (const audience of ['student', 'teacher']) test(`P5: Felsefe 10. sınıf sı
 });
 
  test('Felsefe seçilen bilişsel düzeyin kapasitesini aşınca başka düzeye geçmez',()=>{
-  const u=getCurriculumContext('philosophy').units[0];
+  const u=getCurriculumContext('philosophy', undefined, '2026.1').units[0];
   assert.throws(()=>produce('philosophy',[{...u.outcomes[0],unitCode:u.code,questionCount:11,cognitiveLevel:'analyze'}]), /aynı bilişsel düzeyde yeterli soru yok/);
  });
 
  test('FEL.10.1.1: sekiz soruluk belirtke A üretilmeden reddedilir, beş soru A/B için sığar',()=>{
-  const u=getCurriculumContext('philosophy').units[0];
+  const u=getCurriculumContext('philosophy', undefined, '2026.1').units[0];
   const row={...u.outcomes[0],unitCode:u.code,cognitiveLevel:'analyze'};
   assert.throws(()=>produce('philosophy',[{...row,questionCount:8}]),/A ve B kitapçıkları/);
   assert.equal(produce('philosophy',[{...row,questionCount:5}]).length,5);
@@ -1150,7 +1150,7 @@ for (const audience of ['student', 'teacher']) test(`P5: Felsefe 10. sınıf sı
   const counts=source.slice(source.indexOf('onChange={(event) => {\n                        setBlueprintCounts'),source.indexOf('                  <label role="cell">\n                    <span className="sr-only">{row.code} soru türü'));
   const handler=counts.slice(counts.indexOf('=> {')+4,counts.indexOf('                      }}'));
   assert.ok(ratio);assert.ok(handler.includes('setBlueprintCounts'));
-  const context=getCurriculumContext('philosophy'),u=context.units[0];
+  const context=getCurriculumContext('philosophy', undefined, '2026.1'),u=context.units[0];
   const row={...u.outcomes[0],unitCode:u.code,questionCount:5};
   for(const code of [ratio,handler]) {
    let round=1,invalidated=false,ratioValue=75,countsValue={};

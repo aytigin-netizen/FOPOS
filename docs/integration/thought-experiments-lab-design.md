@@ -12,7 +12,7 @@
 Düşünce Deneyleri Laboratuvarı, FOPOS'a bağımsız bir öğretmen modülü olarak eklenecek; ancak fopos-db'deki bileşen ve veri katmanı doğrudan kopyalanmayacaktır. İlk sürüm, doğrulanmış ve sürümlenmiş statik deney kataloğu ile tarayıcı içi etkileşimlerden oluşacaktır. Öğretmenin kendi oluşturduğu deneyler ve favorileri, sonraki alt aşamada FOPOS'un öğretmen hesabına bağlı D1 kalıcılık katmanına taşınacaktır.
 
 - FOPOS'un mevcut kimlik, oturum, yetki ve D1 altyapısı korunur.
-- Müfredatın tek doğruluk kaynağı FOPOS `2026.1` kayıt defteridir.
+- Müfredatın tek doğruluk kaynağı FOPOS `2026.2` kayıt defteridir.
 - Öğrenci adı, okul numarası, e-posta veya başka doğrudan tanımlayıcı veri laboratuvarın veri modeline alınmaz.
 - Deney metinleri ve öğretmen tarafından onaylanan içerik, üretken yapay zekâ olmadan çalışır.
 - fopos-db Express/Node, PostgreSQL, Firestore, Firebase ve Gemini/OpenAI uçları bu modül için taşınmaz.
@@ -84,7 +84,7 @@ Dosya yerleşimi öneridir; mevcut FOPOS modül ve stil düzeni incelenerek uygu
 
 ### Müfredat bağlantısı
 
-- FOPOS `src/core/curriculum/curriculum-registry.ts` ve yüklenen `philosophy@2026.1` paketi tek otoritedir.
+- FOPOS `src/core/curriculum/curriculum-registry.ts` ve yüklenen `philosophy@2026.2` paketi tek otoritedir.
 - fopos-db'deki `TYMM_CURRICULUM_TOPICS`, `tymmCode`, `unitId` veya benzeri alanlar doğrudan FOPOS'a aktarılmaz.
 - Her deney, FOPOS'un gerçek öğrenme çıktısı kodlarına bağlanır. Kod ve açıklama, kayıt defterinden/paketten çözülür; deney veri dosyasında müfredat metninin ikinci kopyası tutulmaz.
 - Kaynakla eşleşmesi kanıtlanamayan deney, yanlış veya tahmini bir çıktı koduyla gösterilmez. `Müfredat bağlantısı doğrulanmadı` olarak işaretlenir ve müfredat filtrelerinde resmi eşleşme gibi sunulmaz.
@@ -114,7 +114,7 @@ type ThoughtExperiment = {
   gradeLevels: Array<10 | 11>;
   themes: string[];
   curriculumLinks: Array<{
-    datasetVersion: "2026.1";
+    datasetVersion: "2026.2";
     subjectCode: "philosophy";
     outcomeCode: string;
     verification: "verified" | "pending";
@@ -172,7 +172,7 @@ Kişisel kayıtlar yalnız sahibi tarafından okunur/değiştirilir. Sunucu her 
 | Senaryo/ikilem/karar çatallanması etkileşimleri | Yeniden uygula | FOPOS UI ve erişilebilirlik standardı |
 | Sokratik soru ve kolaylaştırıcı istemleri | İçerik referansı olarak kullan | Çıktı ve sınıf düzeyine göre doğrulama |
 | Favori ve özel deney localStorage modeli | Taşıma | FOPOS öğretmen hesabı ve D1 yaklaşımı |
-| `TYMM_CURRICULUM_TOPICS` | Taşıma | Müfredat tek kaynağı FOPOS 2026.1 |
+| `TYMM_CURRICULUM_TOPICS` | Taşıma | Müfredat tek kaynağı FOPOS 2026.2 |
 | Express `server.ts` ve API uçları | Taşıma | FOPOS Workers mimarisiyle uyumsuz |
 | Firebase/Firestore senkronizasyonu | Taşıma | FOPOS D1 veri sınırı ve tek hesap modeli |
 | Gemini/OpenAI görsel/metin üretimi | İlk aşamada dışarıda | Kimlik, gizlilik, maliyet ve servis sözleşmesi yeniden tasarlanmalı |
@@ -184,7 +184,7 @@ Kişisel kayıtlar yalnız sahibi tarafından okunur/değiştirilir. Sunucu her 
 
 - Her deney benzersiz ve kararlı bir `id` taşır.
 - Zorunlu alanlar, sınıf seviyeleri, tema ve soru listeleri şema doğrulamasından geçer.
-- `verified` müfredat bağlantılarının tamamı FOPOS `philosophy@2026.1` paketinde bulunur.
+- `verified` müfredat bağlantılarının tamamı FOPOS `philosophy@2026.2` paketinde bulunur.
 - Kayıt dışı/yanlış öğrenme çıktısı kodu resmi eşleşme olarak gösterilemez.
 - Eski veya kaynak dışı müfredat verisi modül paketine eklenemez.
 
@@ -212,7 +212,7 @@ Kişisel kayıtlar yalnız sahibi tarafından okunur/değiştirilir. Sunucu her 
 ## 10. Uygulama aşamaları
 
 1. **Aşama A — İçerik envanteri:** fopos-db deneylerini tek tek çıkar; kaynak, sınıf seviyesi, kavram, soru ve müfredat adayını kaydet.
-2. **Aşama B — Pedagojik doğrulama:** deney metinlerini ve filozof atıflarını incele; FOPOS 2026.1 çıktı bağlantılarını kanıtla.
+2. **Aşama B — Pedagojik doğrulama:** deney metinlerini ve filozof atıflarını incele; FOPOS 2026.2 çıktı bağlantılarını kanıtla.
 3. **Aşama C — Statik katalog ve UI:** yalnız onaylı içeriklerle katalog, ayrıntı ve sunum akışını geliştir.
 4. **Aşama D — Test ve erişilebilirlik:** içerik, modül sınırı, klavye, responsive ve gizlilik sözleşmelerini ekle.
 5. **Aşama E — Öğretmen kişisel kayıtları:** favori/özel deney ihtiyacı doğrulanırsa D1 migration, repository ve API tasarla.
@@ -224,7 +224,7 @@ Her aşama kendi kabul ölçütlerini karşılamadan bir sonraki aşamaya geçil
 
 İlk pilot içerik kararı verilmiştir: öğretmen onaylı sekiz kayıt (10. sınıfta dört, 11. sınıfta dört) statik katalogda yer alacaktır. İçerik doğruluğu ve ders içinde kullanılabilirlik, katalog büyüklüğünden önce gelir.
 
-Diğer mimari kararlar korunur: FOPOS ana ürün, D1 yalnızca ilerideki öğretmen kişisel kayıtları için tek kalıcı veri katmanı, 2026.1 tek müfredat kaynağı, AI ve canlı sınıf ilk sürüm dışında.
+Diğer mimari kararlar korunur: FOPOS ana ürün, D1 yalnızca ilerideki öğretmen kişisel kayıtları için tek kalıcı veri katmanı, 2026.2 tek müfredat kaynağı, AI ve canlı sınıf ilk sürüm dışında.
 
 
 ## 12. Öğretmen onayı ve ilk uygulama durumu

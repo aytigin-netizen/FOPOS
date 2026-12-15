@@ -1,3 +1,17 @@
+# 15.12.2026 — Felsefe 2026.2 geçişi
+
+- Felsefe 2026.2 paketi ACTIVE / VERIFIED olarak düzenlendi; resmî MEB PDF SHA-256 kimliği doğrulandı.
+- meb:philosophy:2026-2 kaynak kimliği eklendi; 2026.1 kaydı ve dosyası tarihsel uyumluluk için korundu.
+- Varsayılan Felsefe çalışma zamanı 2026.2; 2026.1 açık sürüm seçimiyle yüklenebilir.
+- 2026.2 aktivasyon tablosu açıldı; Ders Tasarım Stüdyosu için 2026.2 aşama kataloğu sürüm bağı eklendi.
+- Yıllık plan, sınav içeriği/iz doğrulaması ve belge regresyon fikstürleri 2026.2 ile uyumlu hale getirildi.
+- 15 ünite, 22 çıktı, sınıf başına 68 öğretim + 4 okul temelli planlama saati korunuyor.
+- 2026.2 geçiş kaydı: app/data/felsefe_curriculum_2026_2_transition.json.
+- Aktivasyon kanıtı: docs/quality/fopos-2026-2-activation-20261215.md.
+- Kod değişiklikleri PR üzerinden CI ve dağıtıma gönderilecek; canlıya geçiş ancak dağıtım ve canlı işaret doğrulamasından sonra tamamlanmış sayılacak.
+
+---
+
 ## 13 Aralık 2026 — PR #344 birleştirildi; CI #927 ve canlı dağıtım doğrulandı (gönderen: ChatGPT)
 
 **Birleştirme.** Günlük plan DOCX sayfa yerleşimi düzeltmesi PR #344 ile `main` dalına alındı.

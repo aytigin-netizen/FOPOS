@@ -43,7 +43,7 @@ export async function buildDailyPlanArtifact(
       borders: { top: border, bottom: border, left: border, right: border },
       children: [
         new Paragraph({
-          children: [new TextRun({ text, bold: true, color: "0B2545" })],
+          children: [new TextRun({ text, bold: true, color: "0B2545", size: 18 })],
         }),
       ],
     });
@@ -52,7 +52,7 @@ export async function buildDailyPlanArtifact(
       width: { size: width, type: WidthType.PERCENTAGE },
       borders: { top: border, bottom: border, left: border, right: border },
       children: [
-        new Paragraph({ children: [new TextRun({ text, size: 19 })] }),
+        new Paragraph({ children: [new TextRun({ text, size: 17 })] }),
       ],
     });
 
@@ -95,7 +95,7 @@ export async function buildDailyPlanArtifact(
     ],
     [
       "Süreç Bileşenleri",
-      result.outcome.processComponents.map(component => `${component.step}) ${component.description}`).join(" "),
+      result.outcome.processComponents.map(component => component.step).join(", "),
     ],
     [
       "Öğrenme Çıktısı Açıklaması",
@@ -114,16 +114,23 @@ export async function buildDailyPlanArtifact(
         .join(", ")}`,
     ],
     ["Belirli Gün ve Haftalar", meta.specialDays || "—"],
-    ["Alan Becerileri", formatCurriculumList(result.unit.competencyFramework.fieldSkills)],
-    ["Kavramsal Beceriler", formatCurriculumList(result.unit.competencyFramework.conceptualSkills)],
-    ["Eğilimler", formatCurriculumList(result.unit.competencyFramework.tendencies)],
-    ["Sosyal-Duygusal Öğrenme Becerileri", formatCurriculumList(result.unit.competencyFramework.socialEmotionalLearning)],
-    ["Değerler", formatCurriculumList(result.unit.competencyFramework.values)],
-    ["Okuryazarlık Becerileri", formatCurriculumList(result.unit.competencyFramework.literacy)],
-    ["Disiplinler Arası İlişkiler", formatCurriculumList(result.unit.competencyFramework.interdisciplinaryRelations)],
-    ["Beceriler Arası İlişkiler", formatCurriculumList(result.unit.competencyFramework.interSkillRelations)],
-    ["İçerik Çerçevesi", formatCurriculumList(result.unit.contentFramework)],
-    ["Anahtar Kavramlar", formatCurriculumList(result.unit.keywords)],
+    [
+      "TYMM Becerileri ve Değerler",
+      [
+        `Alan Becerileri: ${formatCurriculumList(result.unit.competencyFramework.fieldSkills)}`,
+        `Kavramsal Beceriler: ${formatCurriculumList(result.unit.competencyFramework.conceptualSkills)}`,
+        `Eğilimler: ${formatCurriculumList(result.unit.competencyFramework.tendencies)}`,
+        `Sosyal-Duygusal Öğrenme Becerileri: ${formatCurriculumList(result.unit.competencyFramework.socialEmotionalLearning)}`,
+        `Değerler: ${formatCurriculumList(result.unit.competencyFramework.values)}`,
+        `Okuryazarlık Becerileri: ${formatCurriculumList(result.unit.competencyFramework.literacy)}`,
+        `Disiplinler Arası İlişkiler: ${formatCurriculumList(result.unit.competencyFramework.interdisciplinaryRelations)}`,
+        `Beceriler Arası İlişkiler: ${formatCurriculumList(result.unit.competencyFramework.interSkillRelations)}`,
+      ].join(" • "),
+    ],
+    [
+      "İçerik Çerçevesi ve Anahtar Kavramlar",
+      `İçerik: ${formatCurriculumList(result.unit.contentFramework)} • Anahtar Kavramlar: ${formatCurriculumList(result.unit.keywords)}`,
+    ],
   ];
 
   const doc = new Document({
@@ -158,7 +165,7 @@ export async function buildDailyPlanArtifact(
                 text: `${result.unit.grade}. SINIF ${subjectName.toLocaleUpperCase("tr-TR")} DERSİ GÜNLÜK PLANI`,
                 bold: true,
                 color: "0B2545",
-                size: 30,
+                size: 26,
               }),
             ],
             spacing: { after: 80 },
@@ -169,7 +176,7 @@ export async function buildDailyPlanArtifact(
               new TextRun({
                 text: `${result.unit.grade}. Sınıf • 80 Dakika`,
                 color: "64748B",
-                size: 22,
+                size: 18,
               }),
             ],
             spacing: { after: 300 },
@@ -223,21 +230,13 @@ export async function buildDailyPlanArtifact(
             heading: HeadingLevel.HEADING_1,
           }),
           new Paragraph({
+            spacing: { after: 120 },
             children: [
               new TextRun({ text: "Temel kabuller: ", bold: true }),
               new TextRun(cleanCurriculumText(result.unit.learningTeachingExperiences.basicAssumptions)),
-            ],
-          }),
-          new Paragraph({
-            children: [
-              new TextRun({ text: "Ön değerlendirme süreci: ", bold: true }),
+              new TextRun({ text: " • Ön değerlendirme: ", bold: true }),
               new TextRun(cleanCurriculumText(result.unit.learningTeachingExperiences.preAssessment)),
-            ],
-          }),
-          new Paragraph({
-            spacing: { after: 180 },
-            children: [
-              new TextRun({ text: "Köprü kurma: ", bold: true }),
+              new TextRun({ text: " • Köprü kurma: ", bold: true }),
               new TextRun(cleanCurriculumText(result.unit.learningTeachingExperiences.bridging)),
             ],
           }),
@@ -336,26 +335,19 @@ export async function buildDailyPlanArtifact(
             ],
           }),
           new Paragraph({
+            spacing: { line: 220, after: 60 },
             children: [
-              new TextRun({ text: "Zenginleştirme: ", bold: true }),
-              new TextRun(cleanCurriculumText(result.unit.differentiation.enrichment)),
-            ],
-          }),
-          new Paragraph({
-            children: [
-              new TextRun({ text: "Destekleme: ", bold: true }),
-              new TextRun(cleanCurriculumText(result.unit.differentiation.support)),
-            ],
-          }),
-          new Paragraph({
-            children: [
-              new TextRun({ text: "Günlük hayatla bağlantı: ", bold: true }),
-              new TextRun(result.unit.application),
+              new TextRun({ text: "Zenginleştirme: ", bold: true, size: 17 }),
+              new TextRun({ text: cleanCurriculumText(result.unit.differentiation.enrichment), size: 17 }),
+              new TextRun({ text: " • Destekleme: ", bold: true, size: 17 }),
+              new TextRun({ text: cleanCurriculumText(result.unit.differentiation.support), size: 17 }),
+              new TextRun({ text: " • Günlük hayatla bağlantı: ", bold: true, size: 17 }),
+              new TextRun({ text: result.unit.application, size: 17 }),
             ],
           }),
           new Paragraph({
             alignment: AlignmentType.CENTER,
-            spacing: { before: 500 },
+            spacing: { before: 160 },
             children: [
               new TextRun({
                 text: "Yetkili onay tarihi / İmza: .... / .... / ........",

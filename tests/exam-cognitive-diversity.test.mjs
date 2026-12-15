@@ -19,7 +19,7 @@ const makeB = stripTypeScriptTypes(source.slice(source.indexOf('  function makeB
 const { expandExamBlueprint } = new Function(`${prefix}; return {expandExamBlueprint};`)();
 const exportMapping = source.slice(source.indexOf('questions: shown.map(') + 'questions: '.length, source.indexOf('    }, audience);')).trim().replace(/,$/, '');
 const mapQuestions = new Function('shown', `${prefix}; return ${exportMapping};`);
-const context = getCurriculumContext('philosophy');
+const context = getCurriculumContext('philosophy', undefined, '2026.1');
 const engine = resolveExamContentEngine('philosophy');
 const units = context.units.filter(u => u.grade === 10 && ['F10_U1', 'F10_U2'].includes(u.code));
 const outcomes = units.flatMap(u => u.outcomes.map(o => ({ ...o, unitCode: u.code })));

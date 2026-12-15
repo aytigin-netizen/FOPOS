@@ -17,7 +17,7 @@ import {
   getSociologyWeeklyContent,
 } from "../app/modules/lesson-studio/sociology-weekly-content-2026.ts";
 import { sociologyPhaseCatalog2026 } from "../app/modules/lesson-studio/phase-catalog-sociology-2026.ts";
-import { philosophyPhaseCatalog2026 } from "../app/modules/lesson-studio/phase-catalog-2026.ts";
+import { philosophyPhaseCatalog2026_2 } from "../app/modules/lesson-studio/phase-catalog-2026-2.ts";
 import { resolveDomainCapability } from "../src/core/domain-adapter/registry.ts";
 import { sociology2026Package } from "../src/curriculum-packages/sociology-2026.ts";
 
@@ -54,7 +54,7 @@ test("sosyoloji alan adaptörü ürün çalışma zamanını açar ve tanımsız
 test("aşama kataloğu subjectCode ve datasetVersion ikilisine bağlı davranır", () => {
   assert.equal(
     phaseCatalogForDataset("philosophy", "2026.1"),
-    philosophyPhaseCatalog2026,
+    philosophyPhaseCatalog2026_2,
   );
   assert.throws(() => phaseCatalogForDataset("philosophy", "0000.1"), CurriculumFeatureUnavailableError);
   assert.equal(
@@ -170,7 +170,7 @@ test("felsefe 2026 pozitif yolu canlı üretim zincirini bütünlükle korur", (
   assert.equal(result.phases.length, 9);
   assert.equal(result.phases.reduce((sum, phase) => sum + phase.duration, 0), 80);
   assert.equal(result.productVisibility.rubric.totalPoints, 100);
-  assert.equal(result.pedagogicalRecord.curriculum.datasetVersion, "2026.1");
+  assert.equal(result.pedagogicalRecord.curriculum.datasetVersion, "2026.2");
 });
 
 test("kanonik pakette 21 çıktının tamamı resmî süreç bileşenlerini taşır", () => {

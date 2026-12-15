@@ -15,7 +15,7 @@ const production = resolveExamContentEngine('philosophy');
 const engine = { ...production, generate: generatePhilosophyExamReviewContent, parallelOrdinal: philosophyReviewParallelOrdinal };
 const LEVELS = ['understand', 'apply', 'analyze', 'evaluate', 'create'];
 const CODE = 'FEL.10.4.1';
-const unit = getCurriculumContext('philosophy').units.find((u) => u.code === 'F10_U4');
+const unit = getCurriculumContext('philosophy', undefined, '2026.1').units.find((u) => u.code === 'F10_U4');
 const outcome = unit.outcomes.find((o) => o.code === CODE);
 const n = outcome.processComponents.length;
 const input = (ordinal, level) => ({ unitCode: 'F10_U4', outcomeCode: CODE, ordinal, level, points: 13, kind: 'open', datasetVersion: '2026.1', mode: 'standard', profile: 'reading' });
