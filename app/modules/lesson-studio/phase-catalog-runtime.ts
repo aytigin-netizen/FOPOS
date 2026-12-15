@@ -1,5 +1,6 @@
 import { CurriculumFeatureUnavailableError } from "../../core/curriculum-feature-unavailable.ts";
 import { philosophyPhaseCatalog2026 } from "./phase-catalog-2026.ts";
+import { philosophyPhaseCatalog2026_2 } from "./phase-catalog-2026-2.ts";
 import { sociologyPhaseCatalog2026 } from "./phase-catalog-sociology-2026.ts";
 import { psychologyPhaseCatalog2026 } from "./phase-catalog-psychology-2026.ts";
 import { logicPhaseCatalog2026 } from "./phase-catalog-logic-2026.ts";
@@ -13,7 +14,9 @@ export function phaseCatalogForDataset(
   if (subjectCode === "philosophy" && datasetVersion === "2026.1") {
     return philosophyPhaseCatalog2026;
   }
-  // 2026.2 aday akış eşlemesi yalnızca ayrı aktivasyon kapısı açıldığında kullanılabilir.
+  if (subjectCode === "philosophy" && datasetVersion === "2026.2" && runtimePackageActivated("philosophy", "2026.2")) {
+    return philosophyPhaseCatalog2026_2;
+  }
   if (
     subjectCode === "philosophy" &&
     datasetVersion === "2026.2" &&
