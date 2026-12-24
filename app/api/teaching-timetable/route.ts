@@ -1,4 +1,5 @@
 import { getChatGPTUser } from "../../chatgpt-auth";
+import { sameOrigin } from "../../core/same-origin";
 import { ensureWorkspaceAccount } from "../../../db/teacher-workspace";
 import { readTeachingTimetable,writeTeachingTimetable,validateAcademicYear,TimetableConflict } from "../../../db/teaching-timetables";
 export const dynamic="force-dynamic";
@@ -9,7 +10,7 @@ export async function GET(request:Request){
 }
 export async function PUT(request:Request){
   const user=await getChatGPTUser();if(!user)return Response.json({error:"Oturum gerekli."},{status:401});
-  const origin=request.headers.get("origin");if(!origin||origin!==new URL(request.url).origin)return Response.json({error:"İstek kaynağı doğrulanamadı."},{status:403});
+  if(!sameOrigin(request))return Response.json({error:"İstek kaynağı doğrulanamadı."},{status:403});
   if(Number(request.headers.get("content-length"))>500000)return Response.json({error:"Program boyut sınırını aşıyor."},{status:413});
   try{
     const reader=request.body?.getReader();if(!reader)throw new Error("İstek gövdesi boş.");

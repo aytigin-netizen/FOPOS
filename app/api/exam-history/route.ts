@@ -1,4 +1,5 @@
 import { getChatGPTUser } from '../../chatgpt-auth';
+import { sameOrigin } from '../../core/same-origin';
 import { ensureWorkspaceAccount } from '../../../db/teacher-workspace';
 import { readExamHistoryState, reserveExamHistory } from '../../../db/exam-generation-history';
 import { activeExamContentEngine } from '../../modules/exam-builder/exam-content-engine';
@@ -25,8 +26,7 @@ export async function GET(request: Request) {
 export async function POST(request: Request) {
   const user = await getChatGPTUser();
   if (!user) return Response.json({ error: 'Oturum gerekli.' }, { status: 401 });
-  const origin = request.headers.get('origin');
-  if (!origin || origin !== new URL(request.url).origin) return Response.json({ error: 'İstek kaynağı doğrulanamadı.' }, { status: 403 });
+  if (!sameOrigin(request)) return Response.json({ error: 'İstek kaynağı doğrulanamadı.' }, { status: 403 });
   try {
     const body = await request.json() as Scope & { width: number; maxRound: number; allowReuse?: boolean };
     if (body.allowReuse !== undefined && typeof body.allowReuse !== 'boolean') throw new Error('Yeniden kullanım seçimi geçersiz.');

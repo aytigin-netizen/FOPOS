@@ -1,3 +1,18 @@
+## 24 Aralık 2026 — Güvenlik sertleştirmesi ve temizlik devri (gönderen: Antigravity)
+
+- **Dal:** `fix/security-origin-cleanup-20261224` (taban: `ddf6bea`). Yerelde commit'lendi; GitHub eklentisi bağlı olmadığı için henüz uzak depoya push edilmedi ve PR açılmadı.
+- **Uygulanan düzeltmeler:**
+  1. `app/core/resolve-authenticated-user.ts` eklendi ve `app/chatgpt-auth.ts` buna yönlendirildi: `selfHostedIdentityConfigured(environment)` doğruyken geçerli oturum çerezi yoksa `return null;` döner, `oai-authenticated-user-email` başlığına düşmez.
+  2. `app/core/same-origin.ts` eklendi (`try/catch` korumalı `sameOrigin(request)`). 11 API rotası ve `app/signin-with-chatgpt/route.ts` bu ortak yardımcıya taşındı.
+  3. `xlsx` (`^0.18.5`) `dependencies` → `devDependencies` altına taşındı; `package-lock.json` güncellendi.
+  4. `app/layout.tsx` içinde `metadata.themeColor` → `export const viewport: Viewport` olarak taşındı.
+  5. `README.md` üzerindeki güncel olmayan Psikoloji/Mantık ifadesi `runtime-activation.ts` gerçeğiyle eşlendi.
+  6. `tests/self-hosted-auth.test.mjs`, `tests/saved-student-rosters.test.mjs` ve `tests/secure-profile-gate.test.mjs` davranışsal testler ve ortak `sameOrigin(request)` sözleşmesiyle güncellendi.
+- **Doğrulama:** `npm run test:contracts` (1128/1128), `npm run typecheck` (0 hata), `npm run lint` (0 hata, 9 mevcut uyarı) ve `npm run build` (başarılı, Sites artifact doğrulandı).
+- **Sonraki adım:** Dalı `origin`'e push edip `main` hedefli PR açmak, PR CI'sını ve merge sonrası canlı Workers dağıtımını doğrulamak. `config/release-baseline-2026.2.json` dosyası bilinçli olarak değiştirilmedi (canlı dağıtım ve `2026.2` kabul kararıyla ayrı PR'da tazelenmelidir).
+
+---
+
 # 15.12.2026 — Felsefe 2026.2 aktivasyon devri
 
 ## Tamamlanan kod değişiklikleri

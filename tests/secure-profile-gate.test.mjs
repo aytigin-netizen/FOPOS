@@ -133,7 +133,7 @@ test("uygulama üyeliksiz açılır; hesap profili yalnız girişten sonra isten
 test("profil yazımı kimlik ve aynı-origin kontrollerinden geçer", () => {
   assert.match(route, /getChatGPTUser/);
   assert.match(route, /status: 401/);
-  assert.match(route, /request\.headers\.get\("origin"\)/);
+  assert.match(route, /sameOrigin\(request\)/);
   assert.match(route, /status: 403/);
   assert.doesNotMatch(route, /oai-authenticated-user-email.*body/s);
 });
@@ -149,7 +149,7 @@ test("profil D1 üzerinde kullanıcıya özgü ve tekil saklanır", () => {
 test("pedagojik kayıt yazımı doğrulanmış oturum ve aynı-origin ister", () => {
   assert.match(recordRoute, /getChatGPTUser/);
   assert.match(recordRoute, /status: 401/);
-  assert.match(recordRoute, /request\.headers\.get\("origin"\)/);
+  assert.match(recordRoute, /sameOrigin\(request\)/);
   assert.match(recordRoute, /status: 403/);
   assert.match(recordRoute, /ensureWorkspaceAccount\(user\.email\)/);
 });
@@ -199,7 +199,7 @@ test("v46 arşivi açık onayla kopyalanır ve yerel kayıt silinmez", () => {
 test("hesap dışa aktarımı oturum, aynı-origin ve açık öğretmen onayı ister", () => {
   assert.match(exportRoute, /getChatGPTUser/);
   assert.match(exportRoute, /status: 401/);
-  assert.match(exportRoute, /request\.headers\.get\("origin"\)/);
+  assert.match(exportRoute, /sameOrigin\(request\)/);
   assert.match(exportRoute, /status: 403/);
   assert.match(exportRoute, /confirmed\?: unknown/);
   assert.match(exportRoute, /confirmed !== true/);
@@ -243,7 +243,7 @@ test("etkin kayıt sorguları silme alanındaki revizyonları dışlar", () => {
 test("güvenli silme doğrulanmış oturum, aynı-origin ve çift onay ister", () => {
   assert.match(dataManagementRoute, /getChatGPTUser/);
   assert.match(dataManagementRoute, /status: 401/);
-  assert.match(dataManagementRoute, /request\.headers\.get\("origin"\)/);
+  assert.match(dataManagementRoute, /sameOrigin\(request\)/);
   assert.match(dataManagementRoute, /status: 403/);
   assert.match(dataManagementRoute, /input\.confirmed !== true/);
   assert.match(
@@ -284,7 +284,7 @@ test("öğretmen arayüzü silme kapsamını açıklar ve geri alma sunar", () =
 test("kalıcı hesap silme oturum, aynı-origin ve üçlü doğrulama ister", () => {
   assert.match(accountClosureRoute, /getChatGPTUser/);
   assert.match(accountClosureRoute, /status: 401/);
-  assert.match(accountClosureRoute, /request\.headers\.get\("origin"\)/);
+  assert.match(accountClosureRoute, /sameOrigin\(request\)/);
   assert.match(accountClosureRoute, /status: 403/);
   assert.match(accountClosureRoute, /input\.confirmed !== true/);
   assert.match(

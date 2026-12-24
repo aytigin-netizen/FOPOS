@@ -3,6 +3,7 @@ import {
   selfHostedIdentityConfigured,
 } from "../core/runtime-environment";
 import { safeRelativeReturnPath } from "../core/auth-return-path";
+import { sameOrigin } from "../core/same-origin";
 import { renderSelfHostedLoginPage } from "../core/self-hosted-login-page";
 import {
   accessCodeMatches,
@@ -17,16 +18,6 @@ export const dynamic = "force-dynamic";
 
 const NOT_CONFIGURED_MESSAGE =
   "Bu dağıtımda öğretmen girişi yapılandırılmamış. FOPOS_ACCESS_CODE, FOPOS_SESSION_SECRET ve FOPOS_TEACHER_EMAIL tanımlanmalıdır.";
-
-function requestOriginMatches(request: Request): boolean {
-  const origin = request.headers.get("origin");
-  if (!origin) return false;
-  try {
-    return new URL(origin).origin === new URL(request.url).origin;
-  } catch {
-    return false;
-  }
-}
 
 export async function GET(request: Request) {
   const environment = getRuntimeEnvironment();
@@ -70,7 +61,7 @@ export async function POST(request: Request) {
   }
 
   // Aynı kök kontrolü: form yalnızca bu uygulamanın kendi sayfasından gönderilebilir.
-  if (!requestOriginMatches(request)) {
+  if (!sameOrigin(request)) {
     return new Response("İstek kaynağı doğrulanamadı.", {
       status: 403,
       headers: { "content-type": "text/plain; charset=utf-8" },

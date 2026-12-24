@@ -8,6 +8,7 @@ import {
   chatGPTSignOutPath,
   getChatGPTUser,
 } from "../../chatgpt-auth";
+import { sameOrigin } from "../../core/same-origin";
 
 export const dynamic = "force-dynamic";
 
@@ -28,8 +29,7 @@ export async function GET() {
 export async function POST(request: Request) {
   const user = await getChatGPTUser();
   if (!user) return Response.json({ error: "Oturum gerekli." }, { status: 401 });
-  const origin = request.headers.get("origin");
-  if (!origin || new URL(request.url).origin !== new URL(origin).origin) {
+  if (!sameOrigin(request)) {
     return Response.json({ error: "İstek kaynağı doğrulanamadı." }, { status: 403 });
   }
 

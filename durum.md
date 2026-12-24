@@ -1,3 +1,15 @@
+## 24 Aralık 2026 — Güvenlik sertleştirmesi ve temizlik dalı hazırlandı (gönderen: Antigravity)
+
+- **Dal:** `fix/security-origin-cleanup-20261224` (`ddf6bea` tabanlı; henüz push edilmedi / PR açılmadı).
+- **Kritik kimlik açığı kapatıldı:** `app/core/resolve-authenticated-user.ts` çıkarıldı ve `app/chatgpt-auth.ts` buna delege edildi. Kendi oturum ortamı (`FOPOS_ACCESS_CODE`, `FOPOS_SESSION_SECRET`, `FOPOS_TEACHER_EMAIL`) yapılandırıldığında eksik veya geçersiz oturum çerezinde `oai-authenticated-user-email` başlığına düşülmeyip doğrudan `null` döndürülüyor.
+- **Güvenli `Origin` kontrolü merkezileştirildi:** `app/core/same-origin.ts` oluşturuldu (`try/catch` ile bozuk `Origin` başlığı 500 yerine `false` → `403`). Tüm 11 API rotası (`account-closure`, `account-data-management`, `account-export`, `class-workspaces`, `document-generations`, `exam-history`, `pedagogical-records`, `profile`, `student-rosters`, `teacher-disciplines`, `teaching-timetable`) ve `app/signin-with-chatgpt/route.ts` bu yardımcıyı kullanacak biçimde güncellendi.
+- **Temizlik ve doküman:** `xlsx` (`^0.18.5`) yalnızca testlerde kullanıldığı için `dependencies` → `devDependencies` altına taşındı (`package-lock.json` güncellendi); `app/layout.tsx` içinde deprecated `metadata.themeColor` `export const viewport` içine alındı; `README.md` dört branşın (Felsefe `2026.2`/`2026.1`, Sosyoloji, Psikoloji, Mantık `2026.1`) etkin durumunu yansıtacak biçimde düzeltildi.
+- **Sözleşme testleri:** `tests/self-hosted-auth.test.mjs` içine gerçek davranışsal kimlik izolasyonu ve bozuk `Origin` testleri eklendi, kaçış testi başlığı düzeltildi; `tests/saved-student-rosters.test.mjs` ve `tests/secure-profile-gate.test.mjs` ortak `sameOrigin(request)` sözleşmesine uyarlandı.
+- **Ölçüm:** `npm run test:contracts` **1128/1128** · `npm run typecheck` **0 hata** · `npm run lint` **0 hata** (9 mevcut uyarı) · `npm run build` **başarılı** (Sites artifact doğrulaması dahil).
+- **Bilinçli olarak kapsam dışı bırakılanlar:** `config/release-baseline-2026.2.json` (`tests/release-baseline-2026.2.test.mjs` tarihsel `2026.1` kabul anlık görüntüsüne bağlıdır; yeni PR merge + canlı dağıtım sonrasında ayrıca tazelenmeli). `StudentPerformanceModule.tsx` ve `.vinext/fonts/geist-*` temizliği ayrı bir karar/PR olarak bırakıldı.
+
+---
+
 # 15.12.2026 — Felsefe 2026.2 geçişi
 
 - Felsefe 2026.2 paketi ACTIVE / VERIFIED olarak düzenlendi; resmî MEB PDF SHA-256 kimliği doğrulandı.

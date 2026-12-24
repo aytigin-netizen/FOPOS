@@ -66,6 +66,6 @@ test("hesap silinince bağlı öğrenci listesi de silinir",async()=>{
 });
 test("API oturum kimliğini kullanır, yazma kaynağını denetler ve kimlikleri önbelleğe almaz",async()=>{
   const route=await readFile(new URL('../app/api/student-rosters/route.ts',import.meta.url),'utf8');
-  assert.match(route,/getChatGPTUser/);assert.match(route,/ensureWorkspaceAccount\(user.email\)/);assert.match(route,/origin!==new URL\(request.url\).origin/);assert.match(route,/"Cache-Control":"no-store"/);assert.match(route,/409/);
+  assert.match(route,/getChatGPTUser/);assert.match(route,/ensureWorkspaceAccount\(user.email\)/);assert.match(route,/sameOrigin\(request\)/);assert.match(route,/"Cache-Control":"no-store"/);assert.match(route,/409/);
   const ui=await readFile(new URL('../app/modules/student-rosters/StudentRostersModule.tsx',import.meta.url),'utf8');assert.match(ui,/Öğrenci listesini kaydet/);assert.match(ui,/expectedRevision:revision/);assert.doesNotMatch(ui,/localStorage|sessionStorage/);
 });

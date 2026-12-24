@@ -49,8 +49,7 @@
     "lucide-react": "^1.24.0",
     "next": "16.2.6",
     "react": "19.2.6",
-    "react-dom": "19.2.6",
-    "xlsx": "^0.18.5"
+    "react-dom": "19.2.6"
   },
   "devDependencies": {
     "@cloudflare/vite-plugin": "1.37.1",
@@ -68,7 +67,8 @@
     "typescript": "5.9.3",
     "vinext": "0.0.50",
     "vite": "8.0.13",
-    "wrangler": "4.92.0"
+    "wrangler": "4.92.0",
+    "xlsx": "^0.18.5"
   },
   "type": "module",
   "displayName": "FOPOS Ders Tasarım Stüdyosu"

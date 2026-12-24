@@ -6,9 +6,9 @@ güvenlik sınırlarını ve etkin MEB 2026 Felsefe Dersi Öğretim Programı ba
 Felsefe için etkin varsayılan müfredat sürümü `2026.2`'dir; `2026.1` tarihsel/uyumluluk sürümü olarak korunur. Sosyoloji, Psikoloji ve Mantık `2026.1` paketlerini kullanır. Müfredat seçimi, doğrulama ve belge üretimi branşın etkin paket sürümüne bağlıdır.
 
 Dört dersin kullanıcı tarafından sağlanan 2026 PDF kaynakları ve SHA-256
-özetleri `sources/curriculum-2026/manifest.json` içinde kayıtlıdır. Felsefe ve
-Sosyoloji çalışma zamanı paketleri vardır; Psikoloji ve Mantık kaynaklarının
-kayıtlı olması bu derslerin üretim modüllerini etkinleştirmez.
+özetleri `sources/curriculum-2026/manifest.json` içinde kayıtlıdır. Felsefe
+(`2026.2` varsayılan, `2026.1` uyumluluk), Sosyoloji, Psikoloji ve Mantık
+(`2026.1`) çalışma zamanı paketleri ve üretim modülleri etkindir.
 
 ## Güncel mimari gerçekler
 
