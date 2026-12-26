@@ -1,4 +1,5 @@
 import { getChatGPTUser } from "../../chatgpt-auth";
+import { sameOrigin } from "../../core/same-origin";
 import {
   ensureWorkspaceAccount,
   getProfilePedagogicalRecordCount,
@@ -9,11 +10,6 @@ import {
 } from "../../../db/teacher-workspace";
 
 export const dynamic = "force-dynamic";
-
-function sameOrigin(request: Request) {
-  const origin = request.headers.get("origin");
-  return Boolean(origin && new URL(request.url).origin === new URL(origin).origin);
-}
 
 function publicProfile(
   profile: NonNullable<Awaited<ReturnType<typeof getTeacherProfile>>>,

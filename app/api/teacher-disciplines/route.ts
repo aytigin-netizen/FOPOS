@@ -6,13 +6,9 @@ import {
 import { ensureWorkspaceAccount } from "../../../db/teacher-workspace";
 import { listRegisteredDisciplines } from "../../../src/core/curriculum/curriculum-registry";
 import { getChatGPTUser } from "../../chatgpt-auth";
+import { sameOrigin } from "../../core/same-origin";
 
 export const dynamic = "force-dynamic";
-
-function sameOrigin(request: Request) {
-  const origin = request.headers.get("origin");
-  return Boolean(origin && new URL(request.url).origin === new URL(origin).origin);
-}
 
 function availableDisciplines() {
   return listRegisteredDisciplines().map((discipline) => ({

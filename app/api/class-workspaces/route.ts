@@ -10,13 +10,9 @@ import {
   listTeacherDisciplines,
 } from "../../../db/teacher-disciplines";
 import { classCourseCatalog, rosterSchoolGrades, isClassCourse } from "../../core/class-course-catalog";
+import { sameOrigin } from "../../core/same-origin";
 
 export const dynamic = "force-dynamic";
-
-function sameOrigin(request: Request) {
-  const origin = request.headers.get("origin");
-  return Boolean(origin && new URL(request.url).origin === new URL(origin).origin);
-}
 
 async function workspacePayload(userId: string) {
   await ensureDefaultTeacherDiscipline(userId);
