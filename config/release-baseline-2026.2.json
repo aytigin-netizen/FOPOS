@@ -1,9 +1,9 @@
 {
   "schemaVersion": "1.0.0",
   "baselineId": "OPUS-FOPOS-2026.2-INTEGRATED-REGRESSION",
-  "acceptedMainCommit": "9c04b42181bc698fa15c3043dffe9366037dde3d",
-  "acceptedLiveVersion": "e2d7f741-e4dc-44eb-90d6-cc3a828663d9",
-  "acceptedLiveVersionNote": "Kabul anındaki canlı Workers sürüm kimliği. 12 Aralık 2026 tarihli release-closure öncesi doğrulanmış sürüm: e2d7f741-e4dc-44eb-90d6-cc3a828663d9. Her yeni dağıtım farklı kimlik üretir; güncel canlı sürüm Deploy Cloudflare Workers iş akışı özetinden okunur.",
+  "acceptedMainCommit": "32a714be2324bb220f34d622a6307f1ba0dd01a2",
+  "acceptedLiveVersion": "6390204e-b1c3-49ce-86f4-22cb294a4373",
+  "acceptedLiveVersionNote": "Kabul anındaki canlı Workers sürüm kimliği. 26 Aralık 2026 tarihinde PR #357 merge commit'i 32a714be2324bb220f34d622a6307f1ba0dd01a2 için dağıtılan ve canlı sürüm eşleşmesi ile işaret doğrulaması 1. denemede başarılı olan sürüm: 6390204e-b1c3-49ce-86f4-22cb294a4373. Her yeni dağıtım farklı kimlik üretir; güncel canlı sürüm Deploy Cloudflare Workers iş akışı özetinden okunur.",
   "curriculum": {
     "datasetVersion": "2026.1",
     "grades": [
@@ -52,7 +52,7 @@
   },
   "tests": {
     "targetedIntegratedBaseline": 60,
-    "contractBaseline": 1101
+    "contractBaseline": 1128
   },
   "compatibility": {
     "preserveDataset": null,
