@@ -13,14 +13,14 @@ const engine = { ...resolveExamContentEngine('philosophy'), generate: generatePh
 const unit = getCurriculumContext('philosophy', undefined, '2026.1').units.find((u) => u.code === 'F11_U3');
 const sum = (c) => [...c.matchAll(/: (\d+) puan\. Tam:/g)].reduce((n, m) => n + Number(m[1]), 0);
 
-test('FEL.11.3: bileşen sayısı müfredatla aynı; 11.3.1 bileşenlerinde 40, 11.3.2 bileşenlerinde 10 görev', () => {
+test('FEL.11.3: bileşen sayısı müfredatla aynı; her iki çıktının bileşenlerinde 40 görev (11.3.2 havuzu 30 Aralık 2026\'da genişletildi)', () => {
   assert.deepEqual(CODES.map((c) => earlyUnits[c].length), [2, 3]);
   for (const code of CODES) {
     const outcome = unit.outcomes.find((o) => o.code === code);
     assert.equal(earlyUnits[code].length, outcome.processComponents.length);
     earlyUnits[code].forEach((focus, i) => {
       const tasks = earlyUnitTasks(focus);
-      const count = code === 'FEL.11.3.1' ? 40 : 10;
+      const count = 40;
       assert.equal(tasks.length, count, `${code}#${i + 1}`);
       for (const level of LEVELS) assert.equal(tasks.filter((t) => t.level === level).length, count / 5, `${code}#${i + 1} ${level}`);
       assert.equal(new Set(tasks.map((t) => t.stem)).size, count, 'görev kökleri yinelenmemeli');
@@ -55,7 +55,7 @@ test('FEL.11.3: her ölçüt etiketinin kendi açıklaması vardır; genel “do
 test('FEL.11.3.2 c: yazım görevleri programın 7 ölçütünün 32/32/36 gruplamasını kullanır; sınav toplamı 100', () => {
   const tasks = earlyUnitTasks(earlyUnits['FEL.11.3.2'][2]);
   const writing = tasks.filter((t) => t.criteria[1] === WRITING_CRITERION_LABELS[1]);
-  assert.equal(writing.length, 2); assert.ok(writing.every((t) => t.level === 'create'));
+  assert.equal(writing.length, 8); assert.ok(writing.every((t) => t.level === 'create'));
   assert.ok(writing.every((t) => t.stem.includes('en az 8 cümlelik')));
   assert.ok(writing.every((t) => /Tek bir doğru metin yoktur/.test(t.key) && /küçültülmüş/.test(t.key)));
   const lines = earlyUnitCriterion(100, writing[0].criteria).split('\n');
@@ -131,7 +131,7 @@ test('FEL.11.3: gündelik vaka görüşlerinin gerekçe yükü korunur', () => {
 test('FEL.11.3.1: üretim ve inceleme aynı sekiz varyantı sunar; A/B kapasitesi dolunca seçim durur', () => {
   const production = resolveExamContentEngine('philosophy');
   assert.equal(production.variantPoolFor(['FEL.11.3.1']), 8);
-  assert.equal(production.variantPoolFor(['FEL.11.3.1', 'FEL.11.3.2']), 2);
+  assert.equal(production.variantPoolFor(['FEL.11.3.1', 'FEL.11.3.2']), 8);
   for (const mode of ['standard', 'bep']) for (const kind of ['text', 'short', 'open', 'scenario']) {
     for (let component = 0; component < 2; component++) for (const level of LEVELS) {
       const generated = [];

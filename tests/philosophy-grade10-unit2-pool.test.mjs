@@ -71,10 +71,10 @@ test('FEL.10.2.1: üretici bütün 8 varyantı düzeye uygun ve farklı üretir;
   }
 });
 
-test('FEL.10.2.1: A/B kapasitesi yalnız bu çıktı seçildiğinde 8’dir; 10.2.2 ile birlikte en dar çıktı belirler', () => {
+test('FEL.10.2.1 ve FEL.10.2.2: ikisi de 8 kapasitelidir; birlikte seçildiğinde havuz 8 kalır (30 Aralık 2026 havuz genişletmesi)', () => {
   assert.equal(engine.variantPoolFor(['FEL.10.2.1']), 8);
-  assert.equal(engine.variantPoolFor(['FEL.10.2.2']), 2);
-  assert.equal(engine.variantPoolFor(['FEL.10.2.1', 'FEL.10.2.2']), 2);
+  assert.equal(engine.variantPoolFor(['FEL.10.2.2']), 8);
+  assert.equal(engine.variantPoolFor(['FEL.10.2.1', 'FEL.10.2.2']), 8);
 });
 
 test('gerekçeli alternatif açıklama isteyen soruda ortak rubrik, istenmeyen genelleme cezası koymaz', () => {

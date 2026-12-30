@@ -697,3 +697,35 @@ eklendi; `philosophy@2026.2=disabled` kapısı kapalıdır. Varsayılan bağlam 
 nedeniyle resmî kaynak kayıt defterine eklenmedi ve VERIFIED yapılmadı. Yeni sözleşme testleri
 paket bütünlüğünü, 22 çıktının 80 dakikalık faz kapsamasını ve kapalı kapıyı denetler.
 CI run #935 başarılı: 1.105 sözleşme testi + derleme sonrası 1.272 test geçti; typecheck, lint ve build başarılı (lintte mevcut uyarılar sürüyor). PR açık; merge veya dağıtım yapılmadı.
+
+## 30 Aralık 2026 — Felsefe sınav kâğıdı soru tekrarı: kök neden bulundu, üç dar havuz genişletildi (gönderen: MCode)
+
+**Belirti.** Felsefe sınav kâğıdı basıldığında sorular tekrarlanıyordu. Ekli 10-A kitapçığı
+(8 soru: FEL.10.2.1×2, FEL.10.2.2×3, FEL.10.3.1×3) üretimde birebir yeniden üretildi.
+
+**Ölçüm (`scripts/measure-question-repetition.mjs`).** Sınav havuzu, seçimdeki çıktıların EN DÜŞÜK
+varyant kapasitesidir (`philosophyVariantPoolFor`). FEL.10.1.1, FEL.10.2.2 ve FEL.11.3.2 düzey
+başına yalnız 2 görev taşıyordu → havuz 2 → belirtkede TEK A/B çifti. Havuz tükenince
+“Önceki sorularla sınav oluştur” yolu tek bantlı havuzda daima 0. banda dönüyordu: ölçülen
+ikinci kazımada 10-A için 16/16, 10. sınıf için 22/22, 11. sınıf için 26/26 soru BİREBİR aynıydı.
+Canlı doğrulama: `/assets/ExamBuilder-D8ZN4fvT.js` içinde 10.2.2 odak metinleri ve havuz-tükendi
+yolu VAR → canlı site de dar bankayla çalışıyor.
+
+**Düzeltme.**
+1. **İçerik:** üç dar çıktı için bileşen başına 30 özgün görevlik havuz (düzey başına 6):
+   `philosophy-grade10-unit1-pool-2026.ts` (10.1.1, 5 bileşen, 150 görev),
+   `philosophy-grade10-unit22-pool-2026.ts` (10.2.2, 3 bileşen, 90 görev),
+   `philosophy-grade11-unit32-pool-2026.ts` (11.3.2, 3 bileşen, 90 görev).
+   Düzey başına kapasite 2 → 8; havuz 2 → 8; **farklı A/B kâğıdı 1 → 4**.
+   Ölçüm: dar çıktı sayısı 3 → 0; 10-A kapsamı 4 kâğıt; dört kâğıtta 64 sorunun 64'ü farklı.
+2. **Davranış:** `planExamReservation` artık `identical` alanını döndürüyor (havuzda tek bant varsa
+   yeniden kullanım birebir aynı kâğıdı verir). Arayüz bunu saklamıyor: hangi çıktının havuzu
+   daraltıtığını adıyla söylüyor ve çözüm yolunu (dar çıktıyı kapsamdan çıkar) gösteriyor.
+3. **Sözleşme:** `tests/philosophy-question-repetition.test.mjs` (S1 kapasite, S2 en-dar-çıktı kuralı,
+   S3 birebir-ayni bildirimi, S4 dört kâğıtta 64 farklı soru) → CI `test:contracts` satırına eklendi.
+   Ölçüm aracı `scripts/measure-question-repetition.mjs` kalıcı betik olarak eklendi.
+
+**Not.** A/B kitapçıkları arasındaki %66–%74 örtüşme (aynı odaktan iki paralel görev) projenin
+bilinçli tasarımıdır; ölçüm aracı bunu ayrı satırda raporlar. Erken ünite havuz genişletmeleri
+onay kapısına tabi değildir (10.2.1 ve 11.3.1 havuzlarıyla aynı durum).
+

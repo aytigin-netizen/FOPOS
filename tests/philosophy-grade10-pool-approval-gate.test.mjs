@@ -32,8 +32,9 @@ test('FEL.10.3.1 havuzu 17 Ekim 2026 onayıyla açıldı; 12 Aralık 2026 tırna
   assert.equal(production.covers(CODE, '2026.1'), true);
   assert.equal(philosophyCaseCapacity(CODE), 8);
   assert.equal(production.variantPoolFor([CODE]), 8);
-  // Onay yalnız bu çıktının havuzunu kapsar: havuz genişletmesi yazılmamış çıktının kapasitesi 2'de kalır.
-  assert.equal(production.variantPoolFor(['FEL.10.1.1']), 2);
+  // Onay yalnız bu çıktının (vaka) havuzunu kapsar: erken ünite havuzu (FEL.10.1.1, 30 Aralık 2026)
+  // onay kapısına tabi değildir ve kapasitesi 8'dir.
+  assert.equal(production.variantPoolFor(['FEL.10.1.1']), 8);
   let seen = 0;
   for (const level of LEVELS) for (let ordinal = 0; ordinal < 160; ordinal++) if (isPoolStem(production.generate(input(ordinal, level)).text)) seen++;
   assert.ok(seen > 0, 'onaylı havuzun görevleri üretimde görünmeli');
