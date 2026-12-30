@@ -604,3 +604,18 @@ yeniden deneme mantığı taşır.
 deploy kaydının (run kimliği, canlı sürüm kimliği) `durum.md`/`devir.md` içine yazılması.
 Erken ünite havuz genişletmeleri onay kapısına tabi olmadığı için 330 yeni görev metni
 (10.1.1: 150 · 10.2.2: 90 · 11.3.2: 90) yine de öğretmen gözden geçirmesine açıktır.
+## 30 Aralık 2026 — PR #359 canlıya alındı (gönderen: MCode)
+
+PR #359 squash merge ile main'e alındı (`ca08b1c`) ve `Deploy Cloudflare Workers` run 52728439668
+yeşil tamamlandı. Canlı Worker sürümü `f75cf0b0-3be7-4ee9-b5a7-51491319d5bf`; sürüm doğrulaması ve
+işaret doğrulaması 1. denemede geçti. Bağımsız kontrol: 59 canlı JS parçası, 0 erişilemeyen aday,
+40/40 işaret VAR (5 #359 işareti dâhil). Canlı `ExamBuilder-BN7FBTRP.js` yerel doğrulamalı derlemeyle
+aynı hash'te.
+
+**Kapanan konu.** Felsefe sınav kâğıdında soru tekrarı: üç dar havuz genişletildi (kapasite 2 → 8,
+4 farklı A/B kâğıdı), yeniden kullanımda birebir aynı kâğıt durumu `identical` alanıyla bildiriliyor
+ve arayüz dar çıktının adını söylüyor. Artık canlıda dar çıktı yok.
+
+**Sıradaki adım.** 330 yeni görev metninin (10.1.1: 150 · 10.2.2: 90 · 11.3.2: 90) öğretmen
+gözden geçirmesi; onay sonrası not düşülür. Sıra: ~~10.4~~ → ~~10.6~~ → ~~10.5~~ → ~~10.7~~ →
+~~10.8~~ → **10.9** → Psikoloji/Mantık aktivasyonu.

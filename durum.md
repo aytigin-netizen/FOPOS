@@ -745,3 +745,24 @@ hâlâ dar bankayla çalışıyor (beklenen durum: PR birleşmedi).
 **Sıradaki adım.** PR #359 merge → main → `Deploy Cloudflare Workers` → canlı doğrulama:
 işaretlerin canlıda bulunması ve foposophos.com 200. Dağıtım zinciri push → main üzerinden
 otomatik çalışır; PR dalı push'u dağıtım tetiklemez.
+## 30 Aralık 2026 — PR #359 canlıya alındı: dağıtım ve bağımsız doğrulama (gönderen: MCode)
+
+**Merge.** PR #359 squash merge: main `ca08b1c` (dal `fix/philosophy-question-repetition-20261230`).
+CI (PR dalında `validate`): yeşil — sözleşme 1.132/1.132, typecheck 0 hata, lint 0 hata (9 mevcut
+uyarı), build çıkış 0.
+
+**Dağıtım.** `Deploy Cloudflare Workers` run 52728439668 → yeşil. Worker sürüm kimliği
+`f75cf0b0-3be7-4ee9-b5a7-51491319d5bf`. Canlı sürüm doğrulaması 1. denemede geçti; canlı işaret
+doğrulaması 1. denemede geçti (56 parça, 2 erişilemeyen aday, tüm işaretler var).
+
+**Bağımsız canlı doğrulama (yerel `scripts/verify-live-deployment.mjs` çalıştırması).**
+59 JS parçası indirildi, 0 erişilemeyen aday, 40/40 işaret VAR. #359 işaretlerinin beşi de canlıda:
+`Kapsamı sınırlayan çıktı`, birebir-ayni bildirimi ve üç yeni havuzun görev kökü
+(10.1.1 / 10.2.2 / 11.3.2). Canlı `assets/ExamBuilder-BN7FBTRP.js` parçası, yerelde doğrulanan
+derlemenin parçasıyla AYNI hash'te → canlı paket birebir doğrulanan yapıdır.
+HTTP: apex 200 · www 200 · workers.dev 200.
+
+**Canlıda ölçülen davranış (aynı kod).** Dar çıktı sayısı 0; 22 felsefe çıktısının tamamı
+havuz 8 → 4 farklı A/B kâğıdı; 10-A kapsamında dört kâğıtta 64 sorunun 64'ü farklı.
+Uçtan uca dışa aktarım: iki kitapçıkta 8+8 soru, ortak soru sayısı 0 (yalnız başlık satırı ortak;
+okuma metinleri kazanım başına aynıdır, sorular farklıdır).
