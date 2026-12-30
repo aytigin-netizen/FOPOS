@@ -588,3 +588,19 @@ gibi); yeni görevler yine de öğretmen incelemesine açıktır. A/B kitapçık
 
 **Sıradaki adım (yeni görev havuzlarının öğretmen gözden geçirmesi).** 330 yeni görev metni
 (10.1.1: 150 · 10.2.2: 90 · 11.3.2: 90) öğretmen incelemesine açıktır; onay sonrası not düşülür.
+## 30 Aralık 2026 — Canlı işaretleri eklendi, dağıtım kapısı (gönderen: MCode)
+
+PR #359 `validate` iş akışı yeşil (sözleşme 1.132, typecheck/lint/build temiz). Düzeltmenin
+canlıya çıktığını otomatik kanıtlayabilmek için `scripts/live-deployment-markers.mjs` içine
+#359 işaretleri eklendi: arayüz uyarısı, birebir-ayni bildirimi ve üç yeni havuzun görev kökleri.
+Yerel derlemede beşi de `ExamBuilder` parçasında doğrulandı; canlıda henüz yok.
+
+**Devralınacak nokta.** Canlı doğrulama betiği (`scripts/verify-live-deployment.mjs`) işaretleri
+canlı paket arar. Dağıtımdan sonra bu betik çalıştırılmalı; #359 işaretleri YOK çıkarsa canlı
+eski sürümdür ve dağıtım tekrar edilmelidir. Yayılma yarışı için betik zaten 12 denemeli
+yeniden deneme mantığı taşır.
+
+**Sıradaki adım.** PR #359 merge → `Deploy Cloudflare Workers` → canlı işaret doğrulaması →
+deploy kaydının (run kimliği, canlı sürüm kimliği) `durum.md`/`devir.md` içine yazılması.
+Erken ünite havuz genişletmeleri onay kapısına tabi olmadığı için 330 yeni görev metni
+(10.1.1: 150 · 10.2.2: 90 · 11.3.2: 90) yine de öğretmen gözden geçirmesine açıktır.

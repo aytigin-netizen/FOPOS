@@ -729,3 +729,19 @@ yolu VAR → canlı site de dar bankayla çalışıyor.
 bilinçli tasarımıdır; ölçüm aracı bunu ayrı satırda raporlar. Erken ünite havuz genişletmeleri
 onay kapısına tabi değildir (10.2.1 ve 11.3.1 havuzlarıyla aynı durum).
 
+## 30 Aralık 2026 — PR #359 canlı işaretleri: dağıtım kapısı açıldı (gönderen: MCode)
+
+**CI.** PR #359 dalında `validate` iş akışı yeşil: sözleşme 1.132/1.132, typecheck 0 hata, lint 0,
+build çıkış 0. Dal `fix/philosophy-question-repetition-20261230`, commit `2d0fe69`.
+
+**Canlı işaretleri (#359).** `scripts/live-deployment-markers.mjs` içine beş işaret eklendi:
+1) arayüz uyarısı `Kapsamı sınırlayan çıktı` (havuzu daraltan çıktının adı),
+2) birebir-ayni bildirimi `belirtkede tek bir A/B çifti bulunduğu için önceki kâğıtla BİREBİR aynı
+   sorularla oluşturuldu`, 3–5) üç yeni havuzun görev kökleri (10.1.1, 10.2.2, 11.3.2).
+Yerel derlemede beşinin de `ExamBuilder` parçasında bulunduğu doğrulandı. Canlıda şu an YOK:
+canlı paket 59 parçada taranmış, yeni görev metinleri ve uyarı metni bulunamamış → canlı site
+hâlâ dar bankayla çalışıyor (beklenen durum: PR birleşmedi).
+
+**Sıradaki adım.** PR #359 merge → main → `Deploy Cloudflare Workers` → canlı doğrulama:
+işaretlerin canlıda bulunması ve foposophos.com 200. Dağıtım zinciri push → main üzerinden
+otomatik çalışır; PR dalı push'u dağıtım tetiklemez.

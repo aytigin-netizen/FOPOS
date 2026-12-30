@@ -71,6 +71,16 @@ export const MARKERS = [
   { pr: "#327", text: "Program kazanım izi:", target: "js" },
   { pr: "#327", text: "Okul rehberlik servisine gelen bir öğrenci", target: "js" },
   { pr: "#327", text: "Geçerli bir çıkarım her zaman doğru bir sonuca ulaştırır mı?", target: "js" },
+
+  // --- 30 Aralık: PR #359 — dar soru havuzlarının genişletilmesi ve sessiz kâğıt tekrarının kapatılması ---
+  // İşaretler üç şeyi kanıtlar: (1) arayüz artık havuzu tükenen çıktının adını söylüyor,
+  // (2) yeniden kullanımda kâğıdın birebir aynı çıktığı açıkça bildiriliyor,
+  // (3) üç dar havuzun YENİ görev metinleri canlı pakette bulunuyor.
+  { pr: "#359", text: "Kapsamı sınırlayan çıktı", target: "js" },
+  { pr: "#359", text: "belirtkede tek bir A/B çifti bulunduğu için önceki kâğıtla BİREBİR aynı sorularla oluşturuldu", target: "js" },
+  { pr: "#359", text: "Metinde felsefe, “bilgeliği arama” biçiminde tanımlanmıştır", target: "js" },
+  { pr: "#359", text: "Metinde atlasın kayıtlı olduğu sonucuna ulaşılırken", target: "js" },
+  { pr: "#359", text: "Metnin sonundaki inceleme sorusu hangi iki kavramı içerir", target: "js" },
 ];
 
 // Öğretmen onay kaydı: tek parçada hem ad hem tarih aranır (kapasite 2→8 onayı).
