@@ -362,6 +362,7 @@ export default function ExamBuilder({
   // "Sınavı oluştur" her basıldığında bir sonraki varyant bandına geçilir; 0 ilk üretimdir.
   const [history, setHistory] = useState<{ key: string; round: number; reuseRound: number } | null>(null);
   const [generatedWithReuse, setGeneratedWithReuse] = useState(false);
+  const [generatedIdentical, setGeneratedIdentical] = useState(false);
   const [generating, setGenerating] = useState(false);
   const [teacherReviewConfirmed, setTeacherReviewConfirmed] = useState(false);
   const [approvedExamRecord, setApprovedExamRecord] = useState<PedagogicalRecord | null>(null);
@@ -381,6 +382,12 @@ export default function ExamBuilder({
   const selectedOfficialScenario = officialScenarios.find((scenario) => scenario.id === officialScenarioId) ?? null;
   const engine = activeExamContentEngine(subjectCode, datasetVersion, scope.map((outcome) => outcome.code));
   const variantPool = engine?.variantPoolFor?.(scope.map(o => o.code)) ?? engine?.variantPool ?? 0;
+  // Havuz, seçimdeki en dar çıktının kapasitesidir. Havuz 2 ise belirtkede yalnız BİR A/B
+  // çifti üretilebilir; öğretmene hangi çıktının dar olduğunu söylemek gerekir (aksi hâlde
+  // "havuz tükendi" mesajı sebebi göstermez).
+  const limitingOutcomes = engine && variantPool <= 2
+    ? scope.filter((outcome) => (engine.variantPoolFor?.([outcome.code]) ?? 0) === variantPool).map((outcome) => outcome.code)
+    : [];
   const engineAvailableButUncovered = !engine && resolveExamContentEngine(subjectCode) !== null;
   const pendingContentApproval = scope.filter(outcome => resolveExamContentEngine(subjectCode)?.awaitsContentApproval(outcome.code, datasetVersion));
   // Öneri, A+B birlikte sığan kapasiteyi aşmaz (çıktı kapasitesi = bileşen sayısı × varyant havuzu / 2);
@@ -578,7 +585,7 @@ export default function ExamBuilder({
         method: "POST", headers: { "content-type": "application/json" },
         body: JSON.stringify({ subject: subjectCode, dataset: datasetVersion, codes: historyCodes, width, maxRound: Math.floor(variantPool / 2), allowReuse }),
       });
-      const reservation = await response.json() as { start?: number; next?: number; reused?: boolean; reuseRound?: number; error?: string };
+      const reservation = await response.json() as { start?: number; next?: number; reused?: boolean; reuseRound?: number; identical?: boolean; error?: string };
       if (!response.ok) {
         // Another device may have used the last fresh band after our GET.
         // Refresh the action label; never silently turn a fresh request into reuse.
@@ -588,11 +595,13 @@ export default function ExamBuilder({
         if (refreshed && Number.isSafeInteger(refreshed.round) && Number.isSafeInteger(refreshed.reuseRound)) setHistory({ key: historyKey, round: refreshed.round!, reuseRound: refreshed.reuseRound! });
         throw new Error(reservation.error ?? "Hesap geçmişi kaydedilemedi.");
       }
-      if (!Number.isSafeInteger(reservation.start) || !Number.isSafeInteger(reservation.next) || !Number.isSafeInteger(reservation.reuseRound) || typeof reservation.reused !== "boolean") throw new Error("Üretim kaydı doğrulanamadı. Sayfayı yenileyiniz.");
+      if (!Number.isSafeInteger(reservation.start) || !Number.isSafeInteger(reservation.next) || !Number.isSafeInteger(reservation.reuseRound) || typeof reservation.reused !== "boolean" || typeof reservation.identical !== "boolean") throw new Error("Üretim kaydı doğrulanamadı. Sayfayı yenileyiniz.");
       setHistory({ key: historyKey, round: reservation.next!, reuseRound: reservation.reuseRound! });
       // Concurrent tabs may reserve a later band. Use the server's atomic result.
       generate(reservation.start!);
       setGeneratedWithReuse(reservation.reused);
+      // Tek bantlı havuzda yeniden kullanım aynı kâğıdı üretir; öğretmen bunu bilmelidir.
+      setGeneratedIdentical(reservation.reused && reservation.identical);
     } finally { setGenerating(false); }
   }
   function update(id: string, patch: Partial<Question>) {
@@ -1605,6 +1614,8 @@ export default function ExamBuilder({
                 ? `Bu belirtkede A ve B için aynı bilişsel düzey korunur. Kalan farklı üretim: ${variantRoundsLeft}. Öğretmen hesabınızda A/B geçmişi korunur.`
                 : variantBudget === 0
                   ? "A/B kapasitesi yetersiz. Bir çıktıdaki soru sayısını azaltın veya kapsamı genişletin."
+                  : limitingOutcomes.length
+                  ? `Kullanılmamış soru havuzu tükendi. Kapsamı sınırlayan çıktı: ${limitingOutcomes.join(", ")} — bu çıktılarda düzey başına yalnız 2 görev var, bu yüzden belirtkede yalnız BİR A/B çifti üretilebiliyor. "Önceki sorularla sınav oluştur" seçeneği bu kâğıdı önceki kâğıtla BİREBİR aynı üretir; farklı bir kâğıt için bu çıktıyı kapsamdan çıkarın veya soru havuzunun genişletilmesini isteyin.`
                   : "Kullanılmamış soru havuzu tükendi. Önceki sorularla sınav oluşturabilirsiniz; sorular önceki sınavlarınızda yer almış olabilir. A ve B kitapçıkları birbirinden farklı kalır, üretim geçmişiniz silinmez."}
             </p>
           )}
@@ -1637,7 +1648,9 @@ export default function ExamBuilder({
                   ? "Bu kitapçıkta soru tekrarı yok"
                   : `${duplicateCount} tekrar var`}
               </p>
-              {generatedWithReuse && <p role="status">Bu sınav, önceki sınavlarda kullanılmış olabilecek sorularla oluşturuldu. Yeniden kullanım kaydedildi; yeni soru üretildiği anlamına gelmez.</p>}
+              {generatedWithReuse && <p role="status">{generatedIdentical
+                ? "Bu sınav, belirtkede tek bir A/B çifti bulunduğu için önceki kâğıtla BİREBİR aynı sorularla oluşturuldu. Farklı bir kâğıt için kapsamı değiştirin (dar çıktıyı çıkarın) veya soru havuzunun genişletilmesini isteyin."
+                : "Bu sınav, önceki sınavlarda kullanılmış olabilecek sorularla oluşturuldu. Yeniden kullanım kaydedildi; yeni soru üretildiği anlamına gelmez."}</p>}
             </div>
             <div className="result-actions">
               <button className="secondary-button" onClick={balance}>

@@ -82,7 +82,9 @@ test('her bileşen ve düzeyde dört farklı görev ve anahtar; ikinci B ilk çi
     assert.equal(engine.variantPoolFor([row.code]),8);
     for(const q of generated) assert.equal([...q.criterion.matchAll(/: (\d+) puan\. Tam:/g)].reduce((n,m)=>n+Number(m[1]),0),20);
   }
-  assert.equal(engine.variantPoolFor(['FEL.11.4.1','FEL.11.3.2']),2);
+  // Havuz, seçimdeki en dar çıktının kapasitesidir: 11.3.2 de genişletildiği için (30 Aralık 2026)
+  // iki çıktı birlikte 8 havuzdadır.
+  assert.equal(engine.variantPoolFor(['FEL.11.4.1','FEL.11.3.2']),8);
 });
 
 test('geçmiş anahtarı sıralamadan ve kişisel veriden bağımsızdır; bozuk veya erişilemeyen kayıt sessizce sıfırlanmaz',()=>{

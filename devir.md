@@ -566,3 +566,41 @@ faz kataloğu rotası yalnızca kapı açılırsa erişilebilir. 15 ünite, 22 �
 farklılaştırma ve uygulama metinleri pakete taşındı. Resmî kaynak registry'ye eklenmedi; PDF
 SHA-256 uyuşmazlığı çözülmeden etkinleştirme yok. Yeni testler eklendi ve CI run #935 geçti: 1.105 sözleşme testi, 1.272 tam test; typecheck, lint ve build başarılı (mevcut lint uyarıları dışında hata yok).
 PR açık, merge/deploy yok.
+
+## 30 Aralık 2026 — Felsefe soru tekrarı düzeltmesi: dar havuzlar genişletildi, sessiz tekrar kapatıldı (gönderen: MCode)
+
+**Neden oluyordu (ölçüldü).** Sınav havuzu, seçimdeki çıktıların EN DÜŞÜK varyant kapasitesidir.
+FEL.10.1.1, FEL.10.2.2 ve FEL.11.3.2 düzey başına yalnız 2 görev taşıyordu → havuz 2 → belirtkede
+TEK A/B çifti. Havuz tükendiğinde “Önceki sorularla sınav oluştur” yolu tek bantlı havuzda daima
+0. banda dönüyor → ikinci kazımada kâğıt BİREBİR aynı (10-A için 16/16 soru).
+
+**Yapılanlar.**
+1. Üç dar çıktı için özgün görev havuzu (bileşen başına 30, düzey başına 6): 10.1.1 → 150,
+   10.2.2 → 90, 11.3.2 → 90 görev. Kapasite 2 → 8; **4 farklı A/B kâğıdı** (önce 1).
+2. planExamReservation → identical alanı: havuzda tek bant varsa yeniden kullanımın birebir
+   aynı kâğıdı vereceği bilinir. Arayüz bunu söyler, dar çıktının adını verir, çözüm yolunu gösterir.
+3. Yeni sözleşme tests/philosophy-question-repetition.test.mjs (CI'ya eklendi) + kalıcı ölçüm
+   aracı scripts/measure-question-repetition.mjs.
+
+**Devralınacak nokta.** Erken ünite havuzları onay kapısına tabi değildir (10.2.1 ve 11.3.1 havuzu
+gibi); yeni görevler yine de öğretmen incelemesine açıktır. A/B kitapçıkları arasındaki %66–%74
+örtüşme projenin bilinçli paralel-görev tasarımıdır, soru tekrarı kusuru değildir.
+
+**Sıradaki adım (yeni görev havuzlarının öğretmen gözden geçirmesi).** 330 yeni görev metni
+(10.1.1: 150 · 10.2.2: 90 · 11.3.2: 90) öğretmen incelemesine açıktır; onay sonrası not düşülür.
+## 30 Aralık 2026 — Canlı işaretleri eklendi, dağıtım kapısı (gönderen: MCode)
+
+PR #359 `validate` iş akışı yeşil (sözleşme 1.132, typecheck/lint/build temiz). Düzeltmenin
+canlıya çıktığını otomatik kanıtlayabilmek için `scripts/live-deployment-markers.mjs` içine
+#359 işaretleri eklendi: arayüz uyarısı, birebir-ayni bildirimi ve üç yeni havuzun görev kökleri.
+Yerel derlemede beşi de `ExamBuilder` parçasında doğrulandı; canlıda henüz yok.
+
+**Devralınacak nokta.** Canlı doğrulama betiği (`scripts/verify-live-deployment.mjs`) işaretleri
+canlı paket arar. Dağıtımdan sonra bu betik çalıştırılmalı; #359 işaretleri YOK çıkarsa canlı
+eski sürümdür ve dağıtım tekrar edilmelidir. Yayılma yarışı için betik zaten 12 denemeli
+yeniden deneme mantığı taşır.
+
+**Sıradaki adım.** PR #359 merge → `Deploy Cloudflare Workers` → canlı işaret doğrulaması →
+deploy kaydının (run kimliği, canlı sürüm kimliği) `durum.md`/`devir.md` içine yazılması.
+Erken ünite havuz genişletmeleri onay kapısına tabi olmadığı için 330 yeni görev metni
+(10.1.1: 150 · 10.2.2: 90 · 11.3.2: 90) yine de öğretmen gözden geçirmesine açıktır.
