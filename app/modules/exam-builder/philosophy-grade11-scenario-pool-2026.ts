@@ -142,6 +142,82 @@ function tasksFor(code: Code, context: string): Task[] {
   ];
 }
 
+
+function secondTasksFor(code: Code): Task[] {
+  if (code === 'FEL.11.1.1') return [
+    task('understand', 'Metindeki kararın yalnızca ekonomik yararla açıklanamayacağını gösteren iki değeri belirtiniz.',
+      'Ekonomik yararın yanında canlıların yaşamı ve ekolojik bütünlüğün korunması değerleri de vardır. Bu değerler insan yararıyla aynı ölçüte indirgenemez.', U[0], U[1], U[2]),
+    task('apply', 'Metindeki üç yaklaşımı, okul bahçesindeki bir ağacın gölgesi nedeniyle korunması veya kesilmesi kararına uygulayınız.',
+      'İnsan merkezli yaklaşım gölge ve kullanım yararını; canlı merkezli yaklaşım ağacın ve üzerinde yaşayan canlıların değerini; çevre merkezli yaklaşım ağacın bahçe ekosistemindeki rolünü dikkate alır.', A[0], A[1], A[2]),
+    task('analyze', '“Ağaç kesilirse yerine daha çok ağaç dikilecek.” gerekçesinin hangi etik soruyu tek başına cevaplayamadığını çözümleyiniz.',
+      'Yeni ağaç dikmek, mevcut ağacın ve onunla ilişkili canlıların değerini ortadan kaldırmaz. Sayısal telafi, canlıların ve ekolojik ilişkilerin aynı olup olmadığını açıklamaz; bu nedenle değerin neye dayandığı sorusu açık kalır.', N[0], N[1], N[2]),
+    task('evaluate', '“Çevre etiğinde yalnızca insanın ihtiyaçları dikkate alınmalıdır.” görüşünü iki farklı yaklaşımın itirazını kullanarak değerlendiriniz.',
+      'Canlı merkezli yaklaşım her canlının kendi değerini, çevre merkezli yaklaşım ekolojik bütünün değerini öne sürerek insan ihtiyaçlarının tek ölçüt olmasına itiraz eder. İnsan merkezli yaklaşım ise insan yararını temel alır. Tutarlı gerekçeli değerlendirmeler kabul edilir.', E[0], E[1], E[2]),
+    task('create', 'Bir belediye toplantısında çevre kararı üzerine iki farklı etik yaklaşımı savunan kişilerin kısa diyaloğunu yazınız.',
+      'Diyalogda iki kişi aynı çevre kararını farklı değer ölçütleriyle değerlendirmelidir. Örneğin biri insan ihtiyacını, diğeri canlıların kendi değerini veya ekolojik bütünlüğü savunabilir. Görüşler ve gerekçeler açık olmalıdır.', C[0], C[1], C[2]),
+  ];
+  if (code === 'FEL.11.1.2') return [
+    task('understand', 'Metindeki bugünkü kararın gelecekte yaşayan insanlar üzerinde oluşturabileceği iki sonucu belirtiniz.',
+      'Temiz suya erişimin azalması ve doğal yaşam koşullarının bozulması olası sonuçlardır. Yanıt, bugünkü eylem ile gelecekteki koşul arasındaki ilişkiyi kurmalıdır.', U[0], U[1], U[2]),
+    task('apply', 'Bir okulun su tüketimini azaltmak için uygulayabileceği iki önlem öneriniz ve bunların gelecek kuşaklarla ilişkisini açıklayınız.',
+      'Musluk ve tesisat kaçaklarının giderilmesi, yağmur suyu biriktirme, gereksiz tüketimin azaltılması gibi önlemler önerilebilir. Önlemler doğal kaynağın korunması ve gelecekteki erişimin sürmesiyle ilişkilendirilmelidir.', A[0], A[1], A[2]),
+    task('analyze', 'Gelecek kuşakların bugünkü kararlara katılamaması ile bu kararlardan etkilenmesi arasındaki ahlaki ilişkiyi çözümleyiniz.',
+      'Gelecek kuşaklar karar sürecinde söz sahibi olamaz; ancak kararların sonuçlarını yaşayabilir. Bu asimetri, bugünkü kuşağın yalnız kendi çıkarını değil, gelecektekilerin temel yaşam koşullarını da gözetmesini gerektiren bir sorumluluk problemi doğurur.', N[0], N[1], N[2]),
+    task('evaluate', '“Gelecekteki ihtiyaçları bugünden bilemeyiz; bu nedenle doğal kaynakları korumak için bugünkü kullanımı sınırlamak anlamsızdır.” görüşünü değerlendiriniz.',
+      'Gelecekteki ihtiyaçların ayrıntıları bilinmeyebilir; ancak temiz su, hava ve yaşanabilir çevre gibi temel koşulların önemi öngörülebilir. Belirsizlik, kaynakları sınırsız tüketmeyi haklı çıkarmaz. Tutarlı bir karşı görüş de kabul edilir.', E[0], E[1], E[2]),
+    task('create', 'Gelecek kuşaklara karşı sorumluluğu anlatan kısa bir okul duyurusu yazınız; duyuruda bir ilke ve uygulanabilir bir davranış bulunsun.',
+      'Duyuru, doğal kaynakların yalnız bugünkü kuşağa ait olmadığı ilkesini açıkça ifade etmeli ve su tasarrufu, atık azaltma veya yeşil alanı koruma gibi uygulanabilir bir davranış önermelidir.', C[0], C[1], C[2]),
+  ];
+  if (code === 'FEL.11.2.1') return [
+    task('understand', 'Metindeki teknoloji kullanımına ilişkin iki farklı tutumu ve bunların temel farkını açıklayınız.',
+      'Bir tutum teknolojinin risklerinden korkarak bütünüyle uzak durur; diğeri yeni teknolojileri ihtiyaç ve sonuçlarını sorgulamadan benimser. Temel fark, teknolojiyi eleştirel değerlendirmek yerine iki uç tutumdan biriyle karşılamalarıdır.', U[0], U[1], U[2]),
+    task('apply', 'Bir köy okulunun internet bağlantısı için teknoloji seçerken dikkate alması gereken üç ölçüt belirtiniz.',
+      'İhtiyaç duyulan bağlantı kapasitesi, maliyet ve bakım imkânı, çevresel etki, güvenlik ve yerel koşullar dikkate alınabilir. Seçim en yeni veya en güçlü araç yerine ihtiyaca uygun olmalıdır.', A[0], A[1], A[2]),
+    task('analyze', 'Bir teknolojinin “yeni” olmasının onun “uygun” olduğunu göstermediğini metinden hareketle çözümleyiniz.',
+      'Yenilik tek başına ihtiyaç, erişilebilirlik, güvenlik, bakım ve çevresel etki hakkında bilgi vermez. Uygunluk, aracın belirli koşullarda hangi ihtiyacı ne ölçüde ve hangi sonuçlarla karşıladığına bağlıdır.', N[0], N[1], N[2]),
+    task('evaluate', '“Teknolojik gelişmenin önüne hiçbir etik sınır konulmamalıdır.” iddiasını gerekçeli biçimde değerlendiriniz.',
+      'Gelişme yarar sağlayabilir; ancak güvenlik, mahremiyet, adalet, çevre ve insan onuru gibi değerler zarar görebilir. Bu nedenle teknik imkân ile etik izin aynı şey değildir. Gerekçeli kabul veya ret yanıtları değerlendirilir.', E[0], E[1], E[2]),
+    task('create', 'Bir teknolojik yenilik için “kullanılmalı mı?” kararını vermeye yardımcı olacak üç soruluk bir kontrol listesi oluşturunuz.',
+      'Sorular ihtiyacın gerçek olup olmadığı, olası yarar ve zararların kimleri etkilediği, güvenlik ve sorumluluğun nasıl sağlanacağı gibi ölçütleri kapsamalıdır. Sorular açık ve karar vermeye elverişli olmalıdır.', C[0], C[1], C[2]),
+  ];
+  if (code === 'FEL.11.2.2') return [
+    task('understand', 'Metindeki dijital sistemin karar sürecinde şeffaflık ve hesap verebilirlik ilkelerinin ne anlama geldiğini açıklayınız.',
+      'Şeffaflık, sistemin hangi verileri ve ölçütleri kullanarak karar verdiğinin anlaşılabilir olmasıdır. Hesap verebilirlik, hata veya haksızlık durumunda kararın sorumluluğunu üstlenecek kişi ya da kurumun bulunmasıdır.', U[0], U[1], U[2]),
+    task('apply', 'İşe alım platformunda haksız elenmeyi önlemek için iki denetim adımı öneriniz.',
+      'Karar ölçütleri açıklanmalı ve ayrımcı sonuçlar düzenli denetlenmelidir. Adaylara itiraz ve insan incelemesi yolu tanınabilir. Öneriler adalet ve hesap verebilirlik ilkeleriyle ilişkilendirilmelidir.', A[0], A[1], A[2]),
+    task('analyze', 'Bir çalışanı yalnızca teslimat sayısına göre değerlendirmenin insanı bir işleve indirgeme riskini çözümleyiniz.',
+      'Tek ölçüt çalışanın emek koşullarını, güvenliğini, iletişim becerisini ve işin niteliğini görünmez kılar. İnsan bütün özellikleriyle değil, tek bir işlevin çıktısıyla değerlendirilmiş olur.', N[0], N[1], N[2]),
+    task('evaluate', '“Sosyal medyada bağlantı sayısının artması, insan ilişkilerinin de güçlendiğini gösterir.” yargısını değerlendiriniz.',
+      'Bağlantı sayısı iletişim imkânını artırabilir; ancak ilişkinin derinliğini, güveni ve yüz yüze etkileşimi tek başına göstermez. Nicelik ile nitelik ayrılmalıdır. Gerekçeli farklı yargılar kabul edilir.', E[0], E[1], E[2]),
+    task('create', 'Bir kurumun yapay zekâ ile karar verirken uyması gereken dört etik ilkeyi ve bunlardan birinin uygulanışını yazınız.',
+      'Adalet, şeffaflık, mahremiyet ve hesap verebilirlik ilkeleri belirtilebilir. Öğrenci bunlardan birini somut bir uygulamayla açıklamalıdır; örneğin aday verilerinin korunması mahremiyet ilkesidir.', C[0], C[1], C[2]),
+  ];
+  if (code === 'FEL.11.3.1') return [
+    task('understand', 'Metindeki kişinin bir inancı doğru kabul etmesi ile o inanca güvenerek yaşaması arasındaki farkı açıklayınız.',
+      'Bir önermeyi doğru kabul etmek inançtır; ona güvenmek, bağlanmak ve yaşamını ona göre düzenlemek iman boyutunu gösterir. İman yalnızca bir iddianın doğruluğunu kabul etmekten daha kapsamlıdır.', U[0], U[1], U[2]),
+    task('apply', 'Delilleri araştırarak inancını temellendiren bir kişinin tutumunu temelcilik kavramıyla ilişkilendiriniz.',
+      'Temelcilik, inancın akıl ve sağlam dayanaklarla temellendirilebileceğini savunur. Kişinin delilleri inceleyip akıl yürütmesi bu yaklaşımla ilişkilendirilebilir.', A[0], A[1], A[2]),
+    task('analyze', 'Aquinas’ın akıl ile imanın çatışmayacağı düşüncesi ile fideizmin akla verdiği rolü karşılaştırınız.',
+      'Aquinas akıl ve imanın çatışmadığını, aklın imanı destekleyebileceğini savunur. Fideizm ise imanın akılla kanıtlanmasının zorunlu olmadığını ve imanın önceliğini vurgular. Karşılaştırma aklın rolüne odaklanmalıdır.', N[0], N[1], N[2]),
+    task('evaluate', '“Bir kişi ailesinden gördüğü için inandığı bir düşünceyi hiçbir zaman sorgulamamalıdır.” yargısını değerlendiriniz.',
+      'Aileden gelen kabul taklidî iman olarak adlandırılabilir; ancak kişinin gerekçeleri araştırması ve inancını bilinçli biçimde temellendirmesi delile dayalı imanla ilişkilidir. Sorgulamanın inancı güçlendirebileceği veya farklı sonuç doğurabileceği gerekçelendirilmelidir.', E[0], E[1], E[2]),
+    task('create', 'İnanç ile iman arasındaki farkı açıklayan, iki öğrencinin farklı örnekler verdiği kısa bir diyalog yazınız.',
+      'Diyalogda bir öğrenci herhangi bir önermeyi doğru kabul etmeyi, diğeri güven ve bağlılık içeren dinî imanı örneklemelidir. İki kavramın farkı diyalog içinde açıkça görünmelidir.', C[0], C[1], C[2]),
+  ];
+  return [
+    task('understand', 'Metindeki görüşlerden hangilerinin din ile felsefeyi aynı hakikat arayışı içinde gördüğünü, hangisinin eylem farkını vurguladığını belirtiniz.',
+      'Din ve felsefenin farklı yollarla aynı hakikati aradığını savunan görüş ile içeriklerinin aynı olduğunu, anlatım biçimlerinin farklılaştığını savunan görüş ortak hakikat arayışına vurgu yapar. Üçüncü görüş dinî yaşantının eyleme yöneltmesini, felsefenin kavramsal yönünü öne çıkarır.', U[0], U[1], U[2]),
+    task('apply', 'İbn Rüşd’ün hakikatin hakikatle çelişmeyeceği düşüncesini, din ile felsefenin çatıştığını ileri süren bir iddiaya uygulayınız.',
+      'İbn Rüşd’e göre din ve felsefe hakikati arar; yöntem ve anlatım biçimlerinin farklı olması zorunlu düşmanlık anlamına gelmez. Bir iddia çatışma gibi görünüyorsa kendi alanının ölçüleriyle ve uygun yorumla incelenmelidir.', A[0], A[1], A[2]),
+    task('analyze', 'Dinî anlatımın tasavvurlara, felsefi anlatımın kavramlara dayanması görüşünün iki alan arasındaki ilişkiyi nasıl açıkladığını çözümleyiniz.',
+      'Bu görüş, iki alanın içerik bakımından aynı hakikati ele alabileceğini; ancak onu ifade etme biçimlerinin farklı olduğunu varsayar. Dinî anlatım imgeler ve tasavvurlarla, felsefi anlatım kavramsal çözümleme ve akıl yürütmeyle ilerler.', N[0], N[1], N[2]),
+    task('evaluate', '“Dinî yaşantının eyleme yöneltmesi, felsefi düşüncenin değersiz olduğu anlamına gelir.” yargısını değerlendiriniz.',
+      'Eyleme yöneltme ile kavramsal anlama farklı işlevlerdir; birinin öne çıkması diğerini değersiz kılmaz. Felsefi düşünce iddiaları sorgulayıp gerekçelendirebilir; dinî yaşantı da kişiye yön ve pratik kazandırabilir. Gerekçeli farklı değerlendirmeler kabul edilir.', E[0], E[1], E[2]),
+    task('create', 'Din ve felsefenin ilişkisine dair iki farklı yaklaşımı temsil eden kısa bir tartışma sorusu ve iki karşıt yanıt oluşturunuz.',
+      'Soru, iki alanın aynı hakikati farklı yollarla arayıp aramadığını veya yöntem farkının çatışma doğurup doğurmadığını sorgulamalıdır. Yanıtlar iki farklı yaklaşımı doğru temsil etmelidir.', C[0], C[1], C[2]),
+  ];
+}
+
 export function appendGrade11ScenarioTasks(registry: Record<string, Focus[]>) {
   const codes: Code[] = ['FEL.11.1.1', 'FEL.11.1.2', 'FEL.11.2.1', 'FEL.11.2.2', 'FEL.11.3.1', 'FEL.11.3.2'];
   for (const code of codes) {
@@ -149,7 +225,7 @@ export function appendGrade11ScenarioTasks(registry: Record<string, Focus[]>) {
     if (!focuses?.length) throw new Error(`11. sınıf ek soru havuzu için ${code} bileşenleri bulunamadı.`);
     registry[code] = focuses.map((focus, index) => {
       const context = contexts[code][index % contexts[code].length];
-      const additions = tasksFor(code, context).map(item => ({ ...item, context }));
+      const additions = [...tasksFor(code, context), ...secondTasksFor(code)].map(item => ({ ...item, context }));
       const existing = focus.tasks ?? [];
       const stems = new Set(existing.map(item => item.stem.trim().toLocaleLowerCase('tr-TR')));
       for (const item of additions) {
