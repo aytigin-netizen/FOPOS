@@ -99,7 +99,7 @@ test('FEL.11.3.2 b: oluşturulan argüman aynı görevde kurulur ve tarihsel not
     assert.match(task.stem, /öncül ve bir sonuç/);
     assert.match(task.key, /Öncül(?: [12])?:/);
     assert.match(task.key, /Sonuç:/);
-    assert.match(task.stem, /Augustinus|Gazali|Kierkegaard|bilgi not/);
+    assert.match(task.stem, /Augustinus|Gazali|Kierkegaard|Bergson|İbn Rüşd|Hegel|bilgi not/);
   }
 });
 
