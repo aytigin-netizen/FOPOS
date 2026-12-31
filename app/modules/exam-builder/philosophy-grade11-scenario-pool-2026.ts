@@ -1,36 +1,36 @@
 import type { Focus, Task } from './philosophy-early-units-2026.ts';
-import { task } from './philosophy-grade11-units-2026.ts';
+import { task, type Criterion } from './philosophy-grade11-units-2026.ts';
 
 // 11. sınıf Felsefe için öğretmen örneklerinden hareketle hazırlanmış özgün ek görevler.
 // Her süreç bileşenine beş bilişsel düzeyde birer görev eklenir. Metinler örnek senaryoların
 // kopyası değildir; aynı kazanım alanını yeni durumlarla ölçer. Üretim havuzuna eklenir,
 // mevcut senaryo dağılımı ve puan ağırlıkları değiştirilmez.
 
-const U = [
+const U: [Criterion, Criterion, Criterion] = [
   ['Ek havuz – kavramı açıklama', 'kavramı doğru tanımlar ve metindeki anlamıyla ilişkilendirir'],
   ['Ek havuz – metin dayanağı', 'açıklamasını verilen durumdan uygun bir ayrıntıyla destekler'],
   ['Ek havuz – açık anlatım', 'yanıtını açık, tutarlı ve kendi cümleleriyle ifade eder'],
-] as const;
-const A = [
+];
+const A: [Criterion, Criterion, Criterion] = [
   ['Ek havuz – durumun kavranması', 'yeni durumu temel özellikleriyle doğru kavrar'],
   ['Ek havuz – görüşün uygulanması', 'seçilen görüşü yeni duruma uygun biçimde uygular'],
   ['Ek havuz – uygulama tutarlılığı', 'uygulamasını görüşün ölçütleriyle tutarlı biçimde tamamlar'],
-] as const;
-const N = [
+];
+const N: [Criterion, Criterion, Criterion] = [
   ['Ek havuz – unsurların ayrılması', 'iddia, gerekçe, varsayım veya kavramları doğru ayırır'],
   ['Ek havuz – varsayımın gösterilmesi', 'görüşün dayandığı açık ya da örtük varsayımı belirler'],
   ['Ek havuz – çözümlemenin gerekçesi', 'çözümlemesini metindeki ayrıntılarla gerekçelendirir'],
-] as const;
-const E = [
+];
+const E: [Criterion, Criterion, Criterion] = [
   ['Ek havuz – yargının kurulması', 'değerlendirmeye ilişkin açık bir yargı belirtir'],
   ['Ek havuz – gerekçelendirme', 'yargısını uygun felsefi ölçüt ve metin dayanağıyla gerekçelendirir'],
   ['Ek havuz – karşı noktanın tartılması', 'yargısına yöneltilebilecek bir karşı noktayı dikkate alır'],
-] as const;
-const C = [
+];
+const C: [Criterion, Criterion, Criterion] = [
   ['Ek havuz – özgün ürün', 'istenen soruyu, öneriyi veya kısa argümanı özgün biçimde oluşturur'],
   ['Ek havuz – göreve uygunluk', 'oluşturduğu ürünü ilgili felsefi problemle ilişkilendirir'],
   ['Ek havuz – ürünün tutarlılığı', 'ürünü kendi içinde ve metindeki bilgilerle tutarlı kurar'],
-] as const;
+];
 
 type Code = 'FEL.11.1.1' | 'FEL.11.1.2' | 'FEL.11.2.1' | 'FEL.11.2.2' | 'FEL.11.3.1' | 'FEL.11.3.2';
 
