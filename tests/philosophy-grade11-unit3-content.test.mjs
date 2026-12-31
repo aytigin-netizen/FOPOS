@@ -128,7 +128,7 @@ test('FEL.11.3: gündelik vaka görüşlerinin gerekçe yükü korunur', () => {
   }
 });
 
-test('FEL.11.3.1: üretim ve inceleme aynı sekiz varyantı sunar; A/B kapasitesi dolunca seçim durur', () => {
+test('FEL.11.3.1: üretim ve inceleme aynı on varyantı sunar; A/B kapasitesi dolunca seçim durur', () => {
   const production = resolveExamContentEngine('philosophy');
   assert.equal(production.variantPoolFor(['FEL.11.3.1']), 10);
   assert.equal(production.variantPoolFor(['FEL.11.3.1', 'FEL.11.3.2']), 10);
