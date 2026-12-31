@@ -36,10 +36,10 @@ test('FEL.11.1: bileşen sayısı müfredatla aynı; her bileşende 40 görev, h
     assert.equal(earlyUnits[code].length, outcome.processComponents.length);
     earlyUnits[code].forEach((focus, i) => {
       const tasks = earlyUnitTasks(focus);
-      assert.equal(tasks.length, 40, `${code}#${i + 1}`);
-      for (const level of LEVELS) assert.equal(tasks.filter((t) => t.level === level).length, 8, `${code}#${i + 1} ${level}`);
-      assert.equal(new Set(tasks.map((t) => t.stem)).size, 40, 'görev kökleri yinelenmemeli');
-      assert.equal(new Set(tasks.map((t) => t.key)).size, 40, 'cevap anahtarları yinelenmemeli');
+      assert.equal(tasks.length, 50, `${code}#${i + 1}`);
+      for (const level of LEVELS) assert.equal(tasks.filter((t) => t.level === level).length, 10, `${code}#${i + 1} ${level}`);
+      assert.equal(new Set(tasks.map((t) => t.stem)).size, 50, 'görev kökleri yinelenmemeli');
+      assert.equal(new Set(tasks.map((t) => t.key)).size, 50, 'cevap anahtarları yinelenmemeli');
       for (const t of tasks) { assert.ok(!isPlaceholderExamAnswer(t.key)); assert.match(t.stem, /[.?]”?$/); assert.equal(new Set(t.criteria).size, 3); }
     });
   }
