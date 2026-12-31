@@ -137,8 +137,8 @@ function tasksFor(code: Code, context: string): Task[] {
       'Öncül: Din ve felsefe farklı yöntemlerle hakikati araştırabilir. Öncül: Yöntem farkı tek başına içerik çelişkisi değildir. Sonuç: İki alan zorunlu olarak düşman değildir; belirli iddialar ayrıca karşılaştırılmalıdır. Bu argüman, Augustinus, Gazali ve Kierkegaard hakkındaki bilgi notlarıyla ilişkilendirilmelidir.', N[0], N[1], N[2]),
     task('evaluate', '“Din ve felsefe birbirine düşmandır.” yargısını din-felsefe ilişkisine dair farklı yaklaşımları dikkate alarak değerlendiriniz.',
       'Yargı bütün yaklaşımları kapsayan zorunlu bir sonuç değildir. Bazı görüşler iki alanı aynı hakikatin farklı yolları sayar; bazıları yöntem ve anlatım farkına vurgu yapar. Gerçek çatışma iddia bazında incelenmelidir. Gerekçeli farklı değerlendirmeler kabul edilir.', E[0], E[1], E[2]),
-    task('create', 'Din ve felsefenin ilişkisini açıklayan, önceki üç görüşten farklı veya onları uzlaştıran bir önerme yazınız; bir gerekçeyle savununuz.',
-      'Öğrenci iki alanın hem ortak sorularını hem yöntem farklarını dikkate alan tutarlı bir önerme kurabilir. Önerme özgün olmalı ve en az bir gerekçeyle savunulmalıdır.', C[0], C[1], C[2]),
+    task('create', 'Augustinus, Gazali ve Kierkegaard hakkındaki bilgi notlarından hareketle din ve felsefenin ilişkisini açıklayan özgün bir önerme yazınız; en az bir öncül ve bir sonuçla savununuz.',
+      'Örnek: Din ve felsefe aynı soruya farklı gerekçelendirme yollarıyla yaklaşabilir. Öncül: Her iki alan da insanın anlam ve hakikat arayışına katılır. Sonuç: Yöntem farkı tek başına düşmanlık anlamına gelmez. Önerme Augustinus, Gazali ve Kierkegaard hakkındaki bilgi notlarıyla ilişkilendirilmelidir.', C[0], C[1], C[2]),
   ];
 }
 
@@ -209,8 +209,8 @@ function secondTasksFor(code: Code): Task[] {
       'Din ve felsefenin farklı yollarla aynı hakikati aradığını savunan görüş ile içeriklerinin aynı olduğunu, anlatım biçimlerinin farklılaştığını savunan görüş ortak hakikat arayışına vurgu yapar. Üçüncü görüş dinî yaşantının eyleme yöneltmesini, felsefenin kavramsal yönünü öne çıkarır.', U[0], U[1], U[2]),
     task('apply', 'İbn Rüşd’ün hakikatin hakikatle çelişmeyeceği düşüncesini, din ile felsefenin çatıştığını ileri süren bir iddiaya uygulayınız.',
       'İbn Rüşd’e göre din ve felsefe hakikati arar; yöntem ve anlatım biçimlerinin farklı olması zorunlu düşmanlık anlamına gelmez. Bir iddia çatışma gibi görünüyorsa kendi alanının ölçüleriyle ve uygun yorumla incelenmelidir.', A[0], A[1], A[2]),
-    task('analyze', 'Dinî anlatımın tasavvurlara, felsefi anlatımın kavramlara dayanması görüşünün iki alan arasındaki ilişkiyi nasıl açıkladığını çözümleyiniz.',
-      'Bu görüş, iki alanın içerik bakımından aynı hakikati ele alabileceğini; ancak onu ifade etme biçimlerinin farklı olduğunu varsayar. Dinî anlatım imgeler ve tasavvurlarla, felsefi anlatım kavramsal çözümleme ve akıl yürütmeyle ilerler.', N[0], N[1], N[2]),
+    task('analyze', 'Augustinus, Gazali ve Kierkegaard hakkındaki bilgi notlarından hareketle dinî anlatımın tasavvurlara, felsefi anlatımın kavramlara dayanması görüşünü en az bir öncül ve bir sonuçla çözümleyiniz.',
+      'Öncül: Dinî anlatım tasavvur ve imgelerden yararlanabilir. Öncül: Felsefi anlatım kavram ve akıl yürütmeyle ilerler. Sonuç: Anlatım biçimi farkı, ele alınan hakikatin zorunlu olarak farklı olduğunu göstermez. Açıklama Augustinus, Gazali ve Kierkegaard hakkındaki bilgi notlarıyla ilişkilendirilmelidir.', N[0], N[1], N[2]),
     task('evaluate', 'Augustinus, Gazali ve Kierkegaard hakkındaki bilgi notlarını dikkate alarak “Dinî yaşantının eyleme yöneltmesi, felsefi düşüncenin değersiz olduğu anlamına gelir.” yargısını en az bir öncül ve bir sonuçla değerlendiriniz.',
       'Öncül: Dinî yaşantı insanı eyleme yöneltebilir. Öncül: Felsefi düşünce kavramları ve gerekçeleri inceleyebilir. Sonuç: İşlev farkı bir alanı değersiz kılmaz. Öğrenci bu akıl yürütmeyi Augustinus, Gazali ve Kierkegaard hakkındaki bilgi notlarıyla ilişkilendirerek kabul, ret veya koşullu değerlendirme yapabilir.', E[0], E[1], E[2]),
     task('create', 'Augustinus, Gazali ve Kierkegaard hakkındaki bilgi notlarından hareketle din ve felsefenin ilişkisine dair bir tartışma sorusu yazınız; en az bir öncül ve bir sonuç içeren iki karşıt yanıt oluşturunuz.',
