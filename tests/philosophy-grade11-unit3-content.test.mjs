@@ -20,7 +20,7 @@ test('FEL.11.3: bileşen sayısı müfredatla aynı; her iki çıktının bileş
     assert.equal(earlyUnits[code].length, outcome.processComponents.length);
     earlyUnits[code].forEach((focus, i) => {
       const tasks = earlyUnitTasks(focus);
-      const count = 40;
+      const count = 50;
       assert.equal(tasks.length, count, `${code}#${i + 1}`);
       for (const level of LEVELS) assert.equal(tasks.filter((t) => t.level === level).length, count / 5, `${code}#${i + 1} ${level}`);
       assert.equal(new Set(tasks.map((t) => t.stem)).size, count, 'görev kökleri yinelenmemeli');
@@ -130,12 +130,12 @@ test('FEL.11.3: gündelik vaka görüşlerinin gerekçe yükü korunur', () => {
 
 test('FEL.11.3.1: üretim ve inceleme aynı sekiz varyantı sunar; A/B kapasitesi dolunca seçim durur', () => {
   const production = resolveExamContentEngine('philosophy');
-  assert.equal(production.variantPoolFor(['FEL.11.3.1']), 8);
-  assert.equal(production.variantPoolFor(['FEL.11.3.1', 'FEL.11.3.2']), 8);
+  assert.equal(production.variantPoolFor(['FEL.11.3.1']), 10);
+  assert.equal(production.variantPoolFor(['FEL.11.3.1', 'FEL.11.3.2']), 10);
   for (const mode of ['standard', 'bep']) for (const kind of ['text', 'short', 'open', 'scenario']) {
     for (let component = 0; component < 2; component++) for (const level of LEVELS) {
       const generated = [];
-      for (let variant = 0; variant < 8; variant++) {
+      for (let variant = 0; variant < 10; variant++) {
         const input = { unitCode: 'F11_U3', outcomeCode: 'FEL.11.3.1', ordinal: component + variant * 2, level, points: 25, kind, datasetVersion: '2026.1', mode, profile: 'reading' };
         const question = production.generate(input);
         assert.deepEqual(question, engine.generate(input));
@@ -143,9 +143,9 @@ test('FEL.11.3.1: üretim ve inceleme aynı sekiz varyantı sunar; A/B kapasites
         assert.equal(sum(question.criterion), 25);
         generated.push(question);
       }
-      assert.equal(new Set(generated.map(q => q.text)).size, 8);
-      assert.equal(new Set(generated.map(q => q.answer)).size, 8);
-      assert.throws(() => production.parallelOrdinal('F11_U3', 'FEL.11.3.1', component + 14, Array.from({ length: 8 }, (_, v) => component + v * 2), level, level), /farklı B sorusu kalmadı/);
+      assert.equal(new Set(generated.map(q => q.text)).size, 10);
+      assert.equal(new Set(generated.map(q => q.answer)).size, 10);
+      assert.throws(() => production.parallelOrdinal('F11_U3', 'FEL.11.3.1', component + 18, Array.from({ length: 10 }, (_, v) => component + v * 2), level, level), /farklı B sorusu kalmadı/);
     }
   }
 });
