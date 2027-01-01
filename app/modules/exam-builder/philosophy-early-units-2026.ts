@@ -1,4 +1,5 @@
 import type { Level } from './philosophy-exam-case.ts';
+import { appendGrade11ScenarioTasks } from './philosophy-grade11-scenario-pool-2026.ts';
 import { reviewedEarlyTasks, reviewedCriterionDescriptions } from './philosophy-reviewed-pairs-2026.ts';
 import { grade11Units, grade11CriterionDescriptions, WRITING_CRITERION_LABELS, REVIEW_WRITING_FIRST_LABELS } from './philosophy-grade11-units-2026.ts';
 import { grade11Unit1Pooled } from './philosophy-grade11-unit1-pool-2026.ts';
@@ -348,3 +349,6 @@ export function earlyUnitCriterion(points: number, labels: [string, string, stri
     return `${label}: ${shares[i]} puan. Tam: ${descriptions[label] ?? reviewedCriterionDescriptions[label] ?? grade11CriterionDescriptions[label] ?? 'doğru ve eksiksiz'}; kısmi: doğru fakat eksik (${Math.floor(shares[i] / 2)} puan); yok/yanlış: 0 puan.`;
   }).join('\n') + '\nEşdeğer gerekçeli yanıtlar kabul edilir. Sunum biçimi ayrıca puan kaybettirmez.';
 }
+// 11. sınıf yazılı senaryolarından türetilen özgün görevler, aynı çıktı ve bileşen izini koruyarak üretim ve inceleme havuzlarına eklenir.
+appendGrade11ScenarioTasks(earlyUnits);
+appendGrade11ScenarioTasks(reviewUnits);

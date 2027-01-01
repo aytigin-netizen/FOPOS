@@ -71,6 +71,12 @@ test('S1 — hiçbir felsefe çıktısı tek A/B çiftine düşmez; her çıktı
   }
 });
 
+test('11. sınıf örnek senaryo havuzu her hedef çıktıda en az 5 farklı A/B turu sağlar', () => {
+  for (const code of ['FEL.11.1.1', 'FEL.11.1.2', 'FEL.11.2.1', 'FEL.11.2.2', 'FEL.11.3.1', 'FEL.11.3.2']) {
+    assert.ok(engine.variantPoolFor([code]) >= 10, code + ' ek havuz sonrası kapasite 10 altında: ' + engine.variantPoolFor([code]));
+  }
+});
+
 test('S2 — havuz, seçimdeki en dar çıktının kapasitesidir; dar çıktı kapsamdan çıkarılınca kapasite artar', () => {
   // Onay kapısı kalkınca FEL.10.3.1 daralır: "en dar çıktı belirler" kuralı ölçülür.
   const saved = grade10PoolContentApproval['FEL.10.3.1'];
