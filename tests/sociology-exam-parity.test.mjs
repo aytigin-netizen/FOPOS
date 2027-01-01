@@ -774,7 +774,7 @@ import { createHash } from 'node:crypto';
 const fel1041 = philosophyAll.find(o => o.code === 'FEL.10.4.1');
 const input41 = (ordinal, extra = {}) => ({ unitCode: fel1041.unitCode, outcomeCode: 'FEL.10.4.1', ordinal, kind: 'open', level: 'analyze', points: 10, datasetVersion: '2026.1', mode: 'standard', profile: 'reading', ...extra });
 
-test('F6: FEL.10.3.1 onaylı üretim yüzeyi #235 öncesiyle aynıdır (altın özet, 60 birleşim): aynı düzeyin ilk iki görevi bayt düzeyinde değişmez, özgün 40 çıktının tamamı hâlâ üretilir', () => {
+test('F6: FEL.10.3.1 onaylı görev içeriği korunur; ortak kaynak metin ayrı passage alanında sunulur', () => {
  const golden = JSON.parse(readFileSync(new URL('./fixtures/philosophy-fel1031-golden.json', import.meta.url), 'utf8'));
  const bare = JSON.parse(readFileSync(new URL('./fixtures/philosophy-fel1031-golden-bare.json', import.meta.url), 'utf8'));
  assert.equal(Object.keys(golden).length, 60);
@@ -784,13 +784,22 @@ test('F6: FEL.10.3.1 onaylı üretim yüzeyi #235 öncesiyle aynıdır (altın �
  for (const [key, expected] of Object.entries(golden)) {
   const [mode, profile, kind, level] = key.split('/');
   const gen = (i) => philosophyEngine.generate(philosophyInput(i, { mode, profile, kind, level }));
-  // Havuzdan önceki altın özetin ilk 8 sırası (aynı düzeyin 2 görevi × 4 bileşen) aynen korunur.
+  // Metin türünün altın çıktısı aynen korunur. Diğer türlerde ortak kaynak metin artık
+  // passage alanına taşındığından eski bayt özeti yerine yeni ayrık alan sözleşmesi doğrulanır.
   const oldFull = expected.split(',');
   assert.equal(oldFull.length, 40);
-  for (let i = 0; i < 8; i++) assert.equal(hash(without(gen(i), 'level', 'generationLevel')), oldFull[i], `${key}/${i}: özgün görev değişti`);
-  // Onaylı 10 şablon görevin tamamı (ordinal hariç) üretimde korunur.
-  const now = new Set(Array.from({ length: 160 }, (_, i) => hash(without(gen(i), 'level', 'generationLevel', 'contentOrdinal'))));
-  for (const [i, h] of bare[key].entries()) assert.ok(now.has(h), `${key}/${i}: özgün şablon görev havuzdan kayboldu`);
+  if (kind === 'text') {
+   for (let i = 0; i < 8; i++) assert.equal(hash(without(gen(i), 'level', 'generationLevel')), oldFull[i], `${key}/${i}: özgün görev değişti`);
+   // Onaylı 10 şablon görevin tamamı (ordinal hariç) üretimde korunur.
+   const now = new Set(Array.from({ length: 160 }, (_, i) => hash(without(gen(i), 'level', 'generationLevel', 'contentOrdinal'))));
+   for (const [i, h] of bare[key].entries()) assert.ok(now.has(h), `${key}/${i}: özgün şablon görev havuzdan kayboldu`);
+  } else {
+   for (let i = 0; i < 8; i++) {
+    const question = gen(i);
+    assert.ok(question.passage.length > 80, `${key}/${i}: ortak kaynak metin eksik`);
+    assert.ok(!question.text.includes(question.passage), `${key}/${i}: kaynak metin soru köküne gömülmüş`);
+   }
+  }
  }
 });
 

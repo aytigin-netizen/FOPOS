@@ -174,8 +174,10 @@ function generateContent(input: Input, registry: Record<string, Focus[]>, poolAp
   const earlyEntry = orderedEarly?.[variationIndex];
   if (focus && earlyEntry) {
     const context = earlyEntry.context ?? focus.context;
-    let passage = input.kind === 'text' ? context : '';
-    let text = `${input.kind === 'text' ? '' : `${context}\n`}${earlyEntry.stem}${input.kind === 'short' && earlyEntry.responseFormat !== 'extended' ? ' Kısa ve öz yanıt veriniz.' : ''}`;
+    // Soru türü yalnız yanıt biçimini belirler. Ortak kaynak metin her türde ayrı passage alanında
+    // tutulur; böylece aynı metne bağlı ardışık sorular kitapçıkta yalnız bir kez gösterilebilir.
+    let passage = context;
+    let text = earlyEntry.stem + (input.kind === 'short' && earlyEntry.responseFormat !== 'extended' ? ' Kısa ve öz yanıt veriniz.' : '');
     let fontSize = 22;
     ({ passage, text, fontSize } = applyExamBepPresentation(input.mode, input.profile, { passage, text, fontSize }, focus.focus));
     return { passage, text, answer: `Beklenen yanıt: ${earlyEntry.key}`, criterion: earlyUnitCriterion(input.points, earlyEntry.criteria),
@@ -185,8 +187,11 @@ function generateContent(input: Input, registry: Record<string, Focus[]>, poolAp
   if (!entry || !c) throw new Error('Bu çıktı için tekrarsız soru kapasitesi aşıldı. Soru kapsamını genişletiniz.');
   const stem = entry.stem(c);
   // Öğrenci kitapçığında yalnızca metin ve görev bulunur; kazanım/bileşen cümlesi öğretmen anahtarında ve ölçütte yer alır.
-  let passage = input.kind === 'text' ? c.context : '';
-  let text = `${input.kind === 'text' ? '' : `${c.context}\n`}${stem}${input.kind === 'short' ? ' Kısa ve öz yanıt veriniz.' : ''}`;
+  // Metin, açık uçlu, kısa cevap ve senaryo türleri aynı kaynak metni paylaşabilir.
+  // Kaynak metni soru köküne gömmek A/B kitapçığında gereksiz tekrar üretir ve ortak metin
+  // gruplamasını devre dışı bırakır; tür yalnızca yönerge/yanıt biçimini değiştirmelidir.
+  let passage = c.context;
+  let text = stem + (input.kind === 'short' ? ' Kısa ve öz yanıt veriniz.' : '');
   let fontSize = 22;
   ({ passage, text, fontSize } = applyExamBepPresentation(input.mode, input.profile, { passage, text, fontSize }, c.concepts));
   return {

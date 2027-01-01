@@ -4,6 +4,7 @@ import { getCurriculumContext } from '../app/data/curriculum-runtime.ts';
 import { resolveExamContentEngine } from '../app/modules/exam-builder/exam-content-engine.ts';
 import { generatePhilosophyExamReviewContent, philosophyReviewParallelOrdinal } from '../app/modules/exam-builder/philosophy-exam-content-2026.ts';
 import { grade10Unit31Pool } from '../app/modules/exam-builder/philosophy-grade10-unit3-pool-2026.ts';
+import { planSharedPassages } from '../app/modules/exam-builder/exam-passage-groups.ts';
 
 // FEL.10.3.1: dört bileşende de düzey başına 8 görev (şablondan 2 + havuzdan 6). Mevcut 10 şablon görev ve sırası değişmez
 // (özgün çıktı kilidi tests/sociology-exam-parity.test.mjs F6 içindedir).
@@ -40,6 +41,21 @@ test('FEL.10.3.1 havuzu: kök ve anahtarlar bütün üretilebilir havuzda benzer
   }
 });
 
+test('FEL.10.3.1: tüm soru türleri kaynak metni kökten ayrı tutar ve ardışık ortak metni tek kez gösterir', () => {
+  const questions = ['text', 'short', 'open', 'scenario'].map((kind, index) => engine.generate({
+    ...input(index * n, 'understand'), kind,
+  }));
+  const shared = questions[0].passage;
+  assert.ok(shared.length > 80);
+  for (const question of questions) {
+    assert.equal(question.passage, shared);
+    assert.doesNotMatch(question.text, /Bir öğrenci, buz küpünün eriyip suya, sonra buhara dönüştüğünü izler/);
+  }
+  const slots = planSharedPassages(questions.map(question => ({
+    passage: question.passage, unitCode: 'F10_U3', fontSize: question.fontSize,
+  })));
+  assert.deepEqual(slots.map(slot => slot.show), [true, false, false, false]);
+});
 test('FEL.10.3.1 havuzu: düşünür adı, program cümlesi ve bilimsel bulgu iddiası yoktur; kökler soru/emir cümlesidir', () => {
   for (const task of grade10Unit31Pool.flat()) {
     const text = `${task.stem} ${task.key}`;
