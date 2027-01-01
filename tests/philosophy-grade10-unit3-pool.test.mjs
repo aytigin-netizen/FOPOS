@@ -4,6 +4,7 @@ import { getCurriculumContext } from '../app/data/curriculum-runtime.ts';
 import { resolveExamContentEngine } from '../app/modules/exam-builder/exam-content-engine.ts';
 import { generatePhilosophyExamReviewContent, philosophyReviewParallelOrdinal } from '../app/modules/exam-builder/philosophy-exam-content-2026.ts';
 import { grade10Unit31Pool } from '../app/modules/exam-builder/philosophy-grade10-unit3-pool-2026.ts';
+import { planSharedPassages } from '../app/modules/exam-builder/exam-passage-groups.ts';
 
 // FEL.10.3.1: dört bileşende de düzey başına 8 görev (şablondan 2 + havuzdan 6). Mevcut 10 şablon görev ve sırası değişmez
 // (özgün çıktı kilidi tests/sociology-exam-parity.test.mjs F6 içindedir).
