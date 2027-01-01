@@ -42,7 +42,7 @@ test('FEL.10.3.1 havuzu: kök ve anahtarlar bütün üretilebilir havuzda benzer
 });
 
 test('FEL.10.3.1: tüm soru türleri kaynak metni kökten ayrı tutar ve ardışık ortak metni tek kez gösterir', () => {
-  const questions = ['text', 'open', 'scenario'].map((kind, index) => engine.generate({
+  const questions = ['text', 'short', 'open', 'scenario'].map((kind, index) => engine.generate({
     ...input(index * n, 'understand'), kind,
   }));
   const shared = questions[0].passage;
@@ -54,7 +54,7 @@ test('FEL.10.3.1: tüm soru türleri kaynak metni kökten ayrı tutar ve ardış
   const slots = planSharedPassages(questions.map(question => ({
     passage: question.passage, unitCode: 'F10_U3', fontSize: question.fontSize,
   })));
-  assert.deepEqual(slots.map(slot => slot.show), [true, false, false]);
+  assert.deepEqual(slots.map(slot => slot.show), [true, false, false, false]);
 });
 test('FEL.10.3.1 havuzu: düşünür adı, program cümlesi ve bilimsel bulgu iddiası yoktur; kökler soru/emir cümlesidir', () => {
   for (const task of grade10Unit31Pool.flat()) {
