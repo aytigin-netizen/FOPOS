@@ -4,6 +4,10 @@ import { assertNoExamQuestionRepetitions, findExamQuestionRepetitions } from '..
 import { createProductionExamContent } from '../app/modules/exam-builder/production-exam-content-2026.ts';
 import { generateSociologyExamContent } from '../app/modules/exam-builder/sociology-exam-content-2026.ts';
 import { sociology2026Package } from '../src/curriculum-packages/sociology-2026.ts';
+import { psychology2026Package } from '../src/curriculum-packages/psychology-2026.ts';
+import { logic2026Package } from '../src/curriculum-packages/logic-2026.ts';
+import { psychologyProductionEngine } from '../app/modules/exam-builder/psychology-exam-content-2026.ts';
+import { logicProductionEngine } from '../app/modules/exam-builder/logic-exam-content-2026.ts';
 import { readFileSync } from 'node:fs';
 
 test('11. sınıf örneği: farklı ifadelerle yinelenen felsefi soru kurma görevi yakalanır', () => {
@@ -126,4 +130,32 @@ test('düzeltilen 11. sınıf soruları farklı düşünme işlemleri ölçer', 
     { booklet: 'A', text: 'Augustinus, Gazali ve Kierkegaard notlarında inanç ile akıl arasındaki ilişkiye verilen rolleri karşılaştırınız. Her düşünürün notundan bir dayanak gösteriniz ve bu kısa notlardan üçünün bütün görüşleri hakkında kesin bir sonuç çıkarılıp çıkarılamayacağını açıklayınız.' },
   ];
   assert.deepEqual(findExamQuestionRepetitions(questions), []);
+});
+
+
+test('Psikoloji ve Mantık gerçek motorları her soru türünde ortak bağlamı ayrı tutar', () => {
+  const cases = [
+    { pkg: psychology2026Package, engine: psychologyProductionEngine },
+    { pkg: logic2026Package, engine: logicProductionEngine },
+  ];
+  for (const entry of cases) {
+    const unit = entry.pkg.units.find(item => item.grade === entry.pkg.manifest.defaultGrade);
+    assert.ok(unit);
+    const outcome = unit.outcomes[0];
+    for (const kind of ['text', 'short', 'open', 'scenario']) {
+      const result = entry.engine.generate({
+        unitCode: unit.code,
+        outcomeCode: outcome.code,
+        ordinal: 0,
+        kind,
+        level: 'understand',
+        points: 10,
+        datasetVersion: entry.pkg.manifest.datasetVersion,
+        mode: 'standard',
+        profile: 'reading',
+      });
+      assert.ok(result.passage.length > 40);
+      assert.ok(!result.text.includes(result.passage));
+    }
+  }
 });
