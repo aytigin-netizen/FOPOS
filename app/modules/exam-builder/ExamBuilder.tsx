@@ -31,6 +31,7 @@ import { activeExamContentEngine, resolveExamContentEngine } from "./exam-conten
 import { earlyUnitCriterion } from "./philosophy-early-units-2026.ts";
 import { isPlaceholderExamAnswer } from "./exam-answer-validation.ts";
 import { planSharedPassages, groupQuestionsByPassage } from "./exam-passage-groups";
+import { assertNoExamQuestionRepetitions } from "./exam-question-diversity";
 import { buildExamPackageArtifact } from "./export-exam-package";
 import { allocateWithinComponentBands, normalizeExamQuestionCount } from "./exam-variant-math.ts";
 import { planExamReservation } from "../../core/exam-variant-reservation.ts";
@@ -551,6 +552,7 @@ export default function ExamBuilder({
         ...(engine ? engine.generate({ unitCode: u.code, outcomeCode: o.code, ordinal, kind: k, level: plannedLevel, points: pts[i], datasetVersion, mode, profile: bep }) : {}),
       };
     });
+    assertNoExamQuestionRepetitions(created);
     if (created.some((q, i) => q.level !== chosen[i % chosen.length].plannedLevel)) {
       throw new Error("Seçilen bilişsel düzey için soru kapasitesi aşıldı. Soru sayısını azaltınız veya kapsamı genişletiniz.");
     }
@@ -718,6 +720,7 @@ export default function ExamBuilder({
         used.push(ordinal);
         return { ...copy, ...engine.generate({ unitCode: q.unitCode, outcomeCode: q.outcomeCode, ordinal, kind: q.kind, level: q.generationLevel ?? q.level, points: q.points, datasetVersion, mode, profile: bep }) };
       });
+      assertNoExamQuestionRepetitions(bQuestions);
       setQuestions((qs) => [...qs.filter((q) => q.booklet !== "B"), ...bQuestions]);
       setBooklet("B");
       invalidateApproval();
