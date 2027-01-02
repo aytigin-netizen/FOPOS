@@ -116,3 +116,14 @@ test('Sosyoloji motoru da tüm soru türlerinde ortak bağlamı ayrı passage al
     assert.ok(!result.text.includes(result.passage));
   }
 });
+
+
+test('düzeltilen 11. sınıf soruları farklı düşünme işlemleri ölçer', () => {
+  const questions = [
+    { booklet: 'A', text: 'Tanıklığa güvenin sınırını sorgulayan yeni bir felsefi soru yazınız ve bunun vakadaki problemle bağlantısını açıklayınız.' },
+    { booklet: 'A', text: 'Geçmiş davranışın yeni bir söze duyulan güven açısından neden önemli olduğunu ve akıl ile inanç arasındaki ilişkiyi açıklayınız.' },
+    { booklet: 'A', text: 'Bu yazıdaki argümanı öncül, sonuç ve örtük öncül olarak çözümleyiniz.' },
+    { booklet: 'A', text: 'Augustinus, Gazali ve Kierkegaard notlarında inanç ile akıl arasındaki ilişkiye verilen rolleri karşılaştırınız. Her düşünürün notundan bir dayanak gösteriniz ve bu kısa notlardan üçünün bütün görüşleri hakkında kesin bir sonuç çıkarılıp çıkarılamayacağını açıklayınız.' },
+  ];
+  assert.deepEqual(findExamQuestionRepetitions(questions), []);
+});
