@@ -97,7 +97,7 @@ test('tek çıktıda sekiz soru yinelenmez; türler ve düzeyler içerikte uygul
  assert.equal(new Set(questions.map(q=>q.text)).size,8);
  for(const kind of ['text','short','open','scenario']) for(const level of ['understand','apply','analyze','evaluate','create']) {
   const q=domain.generateSociologyExamContent({unitCode:all[0].unitCode,outcomeCode:all[0].code,ordinal:0,kind,level,points:100,datasetVersion:'2026.1',mode:'standard',profile:'reading'});
-  assert.equal(Boolean(q.passage),kind==='text'); assert.ok(q.text.length>100);
+  assert.ok(q.passage.length>40, `${kind}: ortak bağlam passage alanında kalmalı`); assert.ok(!q.text.includes(q.passage)); assert.ok(q.text.length>100);
  }
 });
 test('Felsefe gerçek üretici tüm ünitelerde mevcut metin ve cevapları korur',()=>{

@@ -131,10 +131,10 @@ export const extraInquiryExplanation: Task[] = [
 ];
 
 export const extraInquiryLife: Task[] = [
-  task("understand", "Bir öğrenci grup ödevini zamanında bitireceğine söz verir. Arkadaşı ona güvenmek ister, ama daha önce bir kez sözünü tutmadığını hatırlar. Gündelik durumdaki akıl–inanç problemini bir soru biçiminde belirtiniz ve kişi için neden önemli olduğunu açıklayınız.", "Geçmiş davranışlar gelecekte verilen söze güvenmek için ne ölçüde gerekçedir? Bu soruya verilen cevap kişinin davranışını etkiler. Örnek tutum: Ödevi tek kişiye bırakmak yerine ara teslimler belirleyerek birlikte ilerlemek.",
-    ["Problemin soru olarak belirtilmesi (11.3.1 b söz)", "Geçmiş davranışlar gelecekte verilen söze güvenmek için ne ölçüde gerekçedir? veya aynı problemi ifade eden bir soru yazar"],
-    ["Gündelik durumla bağlantı (11.3.1 b söz)", "soruyu bu olayın belirli ayrıntılarıyla ilişkilendirir"],
-    ["Hayattaki öneminin açıklanması (11.3.1 b söz)", "verilecek cevabın kişinin davranışına etkisini açıklar"]),
+  task("understand", "Bir öğrenci grup ödevini zamanında bitireceğine söz verir. Arkadaşı, daha önce sözünü tutmadığını hatırlamaktadır. Geçmiş davranışın yeni bir söze duyulan güven açısından neden önemli olduğunu ve akıl ile inanç arasındaki ilişkiyi açıklayınız.", "Geçmiş davranış, yeni söze güvenmek için değerlendirilebilecek bir gerekçedir; ancak tek bir olay gelecekteki davranışı kesin olarak belirlemez. Akıl geçmiş kanıtı tartar; güven ise yalnızca bir önermeyi doğru kabul etmekten farklı olarak ona dayanarak davranmayı da içerir.",
+    ["Geçmiş davranışın gerekçe olarak açıklanması (11.3.1 b söz)", "önceki sözün tutulmamasını yeni söze güveni etkileyen bir dayanak olarak açıklar"],
+    ["Kesinlik sınırının belirtilmesi (11.3.1 b söz)", "tek bir geçmiş olayın gelecekteki davranışı kesinleştirmediğini belirtir"],
+    ["Akıl, inanç ve davranış ilişkisinin kurulması (11.3.1 b söz)", "aklın geçmiş kanıtı tartması ile güvenerek davranma arasındaki farkı açıklar"]),
   task("apply", "Bir öğrenci grup ödevini zamanında bitireceğine söz verir. Arkadaşı ona güvenmek ister, ama daha önce bir kez sözünü tutmadığını hatırlar. Kulüp metnindeki görüşlerden ikisini bu duruma uygulayınız; her birinin hangi sözünden hareket ettiğinizi ve nasıl bir tutum önerebileceğini belirtiniz.", "Derya geçmiş davranışları ve bu kez sunulan gerekçeyi sorgular. Funda bu gerekçeleri makul bulmakla birlikte çalışma kararını ayrı bir adım sayabilir. Başka iki görüşün metne uygun uygulamaları da kabul edilir; görüşlerin aynı kararı vermesi zorunlu değildir.",
     ["Birinci görüşün uygulanması (11.3.1 b söz)", "bir kulüp görüşünü bu olayda benimsenebilecek bir tutuma dönüştürür"],
     ["İkinci görüşün uygulanması (11.3.1 b söz)", "ikinci bir kulüp görüşünü bu olayda benimsenebilecek bir tutuma dönüştürür"],
