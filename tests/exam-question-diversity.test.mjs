@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { assertNoExamQuestionRepetitions, findExamQuestionRepetitions } from '../app/modules/exam-builder/exam-question-diversity.ts';
+import { createProductionExamContent } from '../app/modules/exam-builder/production-exam-content-2026.ts';
+import { readFileSync } from 'node:fs';
 
 test('11. sınıf örneği: farklı ifadelerle yinelenen felsefi soru kurma görevi yakalanır', () => {
   const questions = [
@@ -51,4 +53,43 @@ test('aynı kökün küçük sözcük değişiklikleriyle yinelenmesi yakalanır
     { booklet: 'A', text: 'İki görüşün dayanaklarını ayrı ayrı çözümleyiniz.' },
   ];
   assert.ok(findExamQuestionRepetitions(questions).length > 0);
+});
+
+
+test('ortak üretim motoru tüm soru türlerinde kaynak metni passage alanında tekilleştirir', () => {
+  const engine = createProductionExamContent({
+    subjectCode: 'test',
+    disciplineName: 'Test',
+    datasetVersion: '2026.1',
+    units: [{ code: 'U1', name: 'Test ünitesi', durationHours: 1, outcomes: [{ code: 'T.1', description: 'Test çıktısı', processComponents: [{ step: 'a', description: 'Test bileşeni' }] }] }],
+    content: {
+      'T.1': {
+        context: 'Bu ortak kaynak metindir ve soru kökünde tekrar edilmemelidir.',
+        answer: 'Test yanıtı.',
+        concepts: ['kavram A', 'kavram B'],
+        components: [{ step: 'a', answer: 'Bileşen yanıtı.' }],
+        facts: ['Birinci dayanak.', 'İkinci dayanak.'],
+        counter: 'Karşı örnek.',
+        alternative: 'Alternatif açıklama.',
+        check: 'Ek veri toplanır.',
+        causal: 'Neden sonuç ilişkisi.',
+        institution: 'Okul',
+        solution: 'Öneri.',
+        tymm: [],
+      },
+    },
+    baseOutcomeCode: code => code,
+    baseUnitCode: code => code,
+  });
+  for (const kind of ['text', 'short', 'open', 'scenario']) {
+    const result = engine.generate({ unitCode: 'U1', outcomeCode: 'T.1', ordinal: 0, kind, level: 'understand', points: 10, datasetVersion: '2026.1', mode: 'standard', profile: 'reading' });
+    assert.equal(result.passage, 'Bu ortak kaynak metindir ve soru kökünde tekrar edilmemelidir.');
+    assert.ok(!result.text.includes(result.passage));
+  }
+});
+
+test('sınav üreticisi A ve B kitapçıklarında tekrar denetimini zorunlu uygular', () => {
+  const source = readFileSync(new URL('../app/modules/exam-builder/ExamBuilder.tsx', import.meta.url), 'utf8');
+  assert.match(source, /assertNoExamQuestionRepetitions\(created\)/u);
+  assert.match(source, /assertNoExamQuestionRepetitions\(bQuestions\)/u);
 });
