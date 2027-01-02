@@ -8,6 +8,7 @@ import { psychology2026Package } from '../src/curriculum-packages/psychology-202
 import { logic2026Package } from '../src/curriculum-packages/logic-2026.ts';
 import { psychologyProductionEngine } from '../app/modules/exam-builder/psychology-exam-content-2026.ts';
 import { logicProductionEngine } from '../app/modules/exam-builder/logic-exam-content-2026.ts';
+import { earlyUnits, earlyUnitTasks } from '../app/modules/exam-builder/philosophy-early-units-2026.ts';
 import { readFileSync } from 'node:fs';
 
 test('11. sınıf örneği: farklı ifadelerle yinelenen felsefi soru kurma görevi yakalanır', () => {
@@ -158,4 +159,21 @@ test('Psikoloji ve Mantık gerçek motorları her soru türünde ortak bağlamı
       assert.ok(!result.text.includes(result.passage));
     }
   }
+});
+
+
+test('gerçek 11. sınıf görev bankaları örnek kitapçıktaki tekrarları içerik düzeyinde giderir', () => {
+  const faithTasks = earlyUnits['FEL.11.3.1'].flatMap(earlyUnitTasks);
+  const historicalTasks = earlyUnits['FEL.11.3.2'].flatMap(earlyUnitTasks);
+  const q5 = faithTasks.find(task => task.stem.startsWith('Bir öğrenci, daha önce doğru bilgiler veren arkadaşının okul gezisinin ertelendiğini'));
+  const q6 = faithTasks.find(task => task.stem.startsWith('Bir öğrenci grup ödevini zamanında bitireceğine söz verir.'));
+  const q7 = historicalTasks.find(task => task.stem.startsWith('Bir okul panosundaki yazı'));
+  const q8 = historicalTasks.find(task => task.stem.startsWith('Augustinus, Gazali ve Kierkegaard notlarında'));
+  assert.ok(q5 && q6 && q7 && q8);
+  assert.deepEqual(findExamQuestionRepetitions([
+    { booklet: 'A', text: q5.stem },
+    { booklet: 'A', text: q6.stem },
+    { booklet: 'A', text: q7.stem },
+    { booklet: 'A', text: q8.stem },
+  ]), []);
 });
