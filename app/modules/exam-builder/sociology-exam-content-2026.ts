@@ -184,8 +184,9 @@ export function generateSociologyExamContent(input: Input) {
   ? `\nVaka değerlendirmesi: ${expectedComponent} Dayanaklar: ${evidence.facts.join('; ')}. İlişki: ${evidence.causal}\nÖneri ve olası etkileri: ${solution} Değerlendirmenin sınırı: ${evidence.counter} Etkiyi sınama yolu: ${evidence.check}`
   : '';
  const focus = `İnceleme odağı: ${component.description}`;
- let passage = input.kind === 'text' ? context : '';
- let text = `${input.kind === 'text' ? '' : `${context}\n`}${focus}\n${tasks[input.level]} Yanıtınızı örnekteki bilgilerle gerekçelendiriniz. ${variation}${input.kind === 'short' ? ' Kısa ve öz yanıt veriniz.' : ''}`;
+ // Kaynak bağlam soru türünden bağımsızdır; soru kökü yalnızca görevi taşır.
+ let passage = context;
+ let text = `${focus}\n${tasks[input.level]} Yanıtınızı örnekteki bilgilerle gerekçelendiriniz. ${variation}${input.kind === 'short' ? ' Kısa ve öz yanıt veriniz.' : ''}`;
  if (scenarioTask) text += `\n${scenarioTask}`;
  let fontSize = 22;
  ({ passage, text, fontSize } = applyExamBepPresentation(input.mode, input.profile, { passage, text, fontSize }, concepts));
