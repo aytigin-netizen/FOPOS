@@ -328,11 +328,11 @@ const extras1: Task[] = [
      "Karşı görüşün metindeki ayrıma dayandırılması"]),
   // hB1
   reviewed("analyze",
-    "Şu iki argüman taslağını karşılaştırın: A taslağı, Gazali’nin notundaki aklın ilkelerinin yeniden kabul edilebilir göründüğü bilgisinden yola çıkarak aklın güvenin kaynağı olduğu sonucunu çıkarır. B taslağı ise güvenin kaynağının aydınlanma olduğu bilgisinden yola çıkarak aklın ilkelerinin yeniden kabulünün tek başına yeterli olmadığı sonucunu çıkarır. Her iki taslağın hangi öncül ve bir sonuç ilişkisine dayandığını açıklayınız; ikisi aynı şeyi mi söylüyor?",
-    "Örnek çözümleme: A taslağı — Öncül: aklın ilkelerinin yeniden kabul edilebilir görünmesi. Sonuç: akıl güvenin kaynağıdır. B taslağı — Öncül: güvenin kaynağının aydınlanma olması. Sonuç: aklın ilkelerinin yeniden kabulü tek başına yeterli değildir. İki taslak aynı şeyi söylemez: A taslağı, notun ayrımına göre eksiktir, çünkü güvenin kaynağı aydınlanmayla ilişkilendirilir; B taslağı eksik değildir, ancak notta aklın ilkelerinin korunduğu eklenmelidir. A ve B, aynı notun iki farklı vurgusunu farklı sonuçlara bağlar.",
-    ["İki taslağın farklı sonuçlarının belirlenmesi",
-     "A taslağının eksik bıraktığı yönün gösterilmesi",
-     "B taslağının koruması gereken yönün gösterilmesi"]),
+    "Augustinus, Gazali ve Kierkegaard notlarında inanç ile akıl arasındaki ilişkiye verilen rolleri karşılaştırınız. Her düşünürün notundan bir dayanak gösteriniz ve bu kısa notlardan üçünün bütün görüşleri hakkında kesin bir sonuç çıkarılıp çıkarılamayacağını açıklayınız.",
+    "Augustinus notunda inanç anlamaya açılan başlangıçtır; anlamanın gereksiz olduğu söylenmez. Gazali notunda aklın ilkeleri yeniden kabul edilebilir görünür; güvenin yeniden kazanılması ayrıca gönle verilen aydınlanmayla ilişkilendirilir. Kierkegaard notunda inanç, düşüncenin kuşatamadığı bir paradoks olarak sunulur; bu, her gerekçesiz iddianın doğru olduğu anlamına gelmez. Üç not inancın akla indirgenemeyeceğini farklı biçimlerde gösterir; ancak metin açıkça bu notların düşünürlerin bütün görüşlerini kapsamadığını belirtir. Bu nedenle karşılaştırma yalnız verilen notlarla sınırlı tutulmalıdır.",
+    ["Augustinus ve Kierkegaard notlarının anlamlandırılması",
+     "Gazali notunda akıl ile aydınlanmanın rollerinin ayrılması",
+     "Karşılaştırmanın kaynak notlarının kapsamıyla sınırlandırılması"]),
   // hB2
   reviewed("analyze",
     "Önce kendi argümanınızı kurunuz: Gazali’nin bilgi notundan yararlanarak inancın anlamayı başlatıp bitirmesi arasındaki ilişkiye ilişkin görüşünüzü bir öncül ve bir sonuçla yazınız. Sonra bu argümanın hangi örtük öncüle dayandığını çözümleyiniz; örtük öncülün doğru olup olmadığını tartışınız.",
