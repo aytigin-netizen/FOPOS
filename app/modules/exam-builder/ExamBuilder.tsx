@@ -612,7 +612,7 @@ export default function ExamBuilder({
       setOperationMessage("Bu eski sorunun varyant kaydı yok. Tür veya düzey değiştirmek için sınavı yeniden oluşturunuz.");
       return;
     }
-    setQuestions((qs) => qs.map((q) => {
+    const next = questions.map((q) => {
       if (q.id !== id) return q;
       const changed = rescoreQuestion({ ...q, ...patch, ...(patch.criterion !== undefined ? { scoringCriteria: undefined } : {}) }, patch.points ?? q.points);
       if (engine && (patch.kind || patch.level)) {
@@ -620,7 +620,14 @@ export default function ExamBuilder({
         return { ...changed, ...engine.generate({ unitCode: q.unitCode, outcomeCode: q.outcomeCode, ordinal, kind: changed.kind, level: changed.level, points: changed.points, datasetVersion, mode, profile: bep }) };
       }
       return changed;
-    }));
+    });
+    try {
+      assertNoExamQuestionRepetitions(next);
+    } catch (error) {
+      setOperationMessage(operationErrorMessage(error, "Düzenleme soru tekrarına yol açıyor."));
+      return;
+    }
+    setQuestions(next);
     invalidateApproval();
   }
   function remove(id: string) {
@@ -650,30 +657,32 @@ export default function ExamBuilder({
       throw new Error(`“${o.unitCode}” kodlu doğrulanmış ünite bulunamadı.`);
     const i = shown.length,
       skill = textSkills[i % textSkills.length];
-    setQuestions((qs) => {
-      const usedOrdinals = new Set(qs.filter(q => q.booklet === booklet && q.outcomeCode === o.code).map(q => q.contentOrdinal));
-      let ordinal = 0;
-      while (usedOrdinals.has(ordinal)) ordinal += 1;
-      return [
-        ...qs,
-        {
-          id: createId(),
-          booklet,
-          unitCode: u.code,
-          outcomeCode: o.code,
-          datasetVersion,
-          kind: "text",
-          level: skill.level,
-          passage: passageVariant(u, i),
-          text: textQuestion(u, i),
-          answer: "Beklenen cevabı buraya yazınız.",
-          criterion:
-            "Metni anlama, çıkarım ve alan gerekçelendirmesi birlikte değerlendirilir.",
-          points: 0,
-          ...(engine ? engine.generate({unitCode:u.code, outcomeCode:o.code, ordinal, kind:"text", level:skill.level, points:0, datasetVersion, mode, profile:bep}) : {}),
-        },
-      ];
-    });
+    const usedOrdinals = new Set(questions.filter(q => q.booklet === booklet && q.outcomeCode === o.code).map(q => q.contentOrdinal));
+    let ordinal = 0;
+    while (usedOrdinals.has(ordinal)) ordinal += 1;
+    const added: Question = {
+      id: createId(),
+      booklet,
+      unitCode: u.code,
+      outcomeCode: o.code,
+      datasetVersion,
+      kind: "text",
+      level: skill.level,
+      passage: passageVariant(u, i),
+      text: textQuestion(u, i),
+      answer: "Beklenen cevabı buraya yazınız.",
+      criterion: "Metni anlama, çıkarım ve alan gerekçelendirmesi birlikte değerlendirilir.",
+      points: 0,
+      ...(engine ? engine.generate({unitCode:u.code, outcomeCode:o.code, ordinal, kind:"text", level:skill.level, points:0, datasetVersion, mode, profile:bep}) : {}),
+    };
+    const next = [...questions, added];
+    try {
+      assertNoExamQuestionRepetitions(next);
+    } catch (error) {
+      setOperationMessage(operationErrorMessage(error, "Yeni soru mevcut sınavda tekrar oluşturuyor."));
+      return;
+    }
+    setQuestions(next);
     invalidateApproval();
   }
   function balance() {
