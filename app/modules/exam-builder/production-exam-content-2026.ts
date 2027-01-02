@@ -274,8 +274,10 @@ export function createProductionExamContent(
         ? `\nVaka değerlendirmesi: ${expectedComponent} Dayanaklar: ${content.facts.join("; ")}. İlişki: ${content.causal}\nÖneri ve olası etkileri: ${content.solution} Değerlendirmenin sınırı: ${content.counter} Etkiyi sınama yolu: ${content.check}`
         : "";
     const focus = `İnceleme odağı: ${component.description}`;
-    const passage = input.kind === "text" ? content.context : "";
-    let text = `${input.kind === "text" ? "" : `${content.context}\n`}${focus}\n${task} Yanıtınızı örnekteki bilgilerle gerekçelendiriniz. ${variation}${input.kind === "short" ? " Kısa ve öz yanıt veriniz." : ""}`;
+    // Kaynak bağlam soru türünden bağımsızdır; soru kökü yalnızca görevi taşır.
+    // Aksi hâlde short/open/scenario türlerinde aynı bağlam her sorunun içine gömülür.
+    const passage = content.context;
+    let text = `${focus}\n${task} Yanıtınızı örnekteki bilgilerle gerekçelendiriniz. ${variation}${input.kind === "short" ? " Kısa ve öz yanıt veriniz." : ""}`;
     if (scenarioTask) text += `\n${scenarioTask}`;
     const fontSize = 22;
     const conceptsForBep = content.concepts.join(", ");
