@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { assertNoExamQuestionRepetitions, findExamQuestionRepetitions } from '../app/modules/exam-builder/exam-question-diversity.ts';
 import { createProductionExamContent } from '../app/modules/exam-builder/production-exam-content-2026.ts';
+import { generateSociologyExamContent } from '../app/modules/exam-builder/sociology-exam-content-2026.ts';
+import { sociology2026Package } from '../src/curriculum-packages/sociology-2026.ts';
 import { readFileSync } from 'node:fs';
 
 test('11. sınıf örneği: farklı ifadelerle yinelenen felsefi soru kurma görevi yakalanır', () => {
@@ -92,4 +94,25 @@ test('sınav üreticisi A ve B kitapçıklarında tekrar denetimini zorunlu uygu
   const source = readFileSync(new URL('../app/modules/exam-builder/ExamBuilder.tsx', import.meta.url), 'utf8');
   assert.match(source, /assertNoExamQuestionRepetitions\(created\)/u);
   assert.match(source, /assertNoExamQuestionRepetitions\(bQuestions\)/u);
+});
+
+
+test('Sosyoloji motoru da tüm soru türlerinde ortak bağlamı ayrı passage alanında tutar', () => {
+  const unit = sociology2026Package.units.find(item => item.outcomes.some(outcome => outcome.code === 'SOS.11.1.1'));
+  assert.ok(unit);
+  for (const kind of ['text', 'short', 'open', 'scenario']) {
+    const result = generateSociologyExamContent({
+      unitCode: unit.code,
+      outcomeCode: 'SOS.11.1.1',
+      ordinal: 0,
+      kind,
+      level: 'understand',
+      points: 10,
+      datasetVersion: sociology2026Package.manifest.datasetVersion,
+      mode: 'standard',
+      profile: 'reading',
+    });
+    assert.ok(result.passage.length > 40);
+    assert.ok(!result.text.includes(result.passage));
+  }
 });
